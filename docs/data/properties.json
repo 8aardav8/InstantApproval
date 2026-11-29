@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T22:50:32.375574+00:00",
+  "generatedAt": "2026-11-29T03:25:42.698136+00:00",
   "listings": [
     {
       "id": "6401-church-road-east-saint-louis-il-62-207",
@@ -277,7 +277,7 @@
       "id": "5-denovion-ct-cahokia-il-62-206",
       "address": "5 Denovion Ct. Cahokia IL 62,206",
       "onMarketDate": "11/18/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "11/28/2026",
       "area": "IL - East St Louis",
       "down": "$3,000",
       "monthly": "$850",
@@ -285,7 +285,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "874",
-      "status": "Available",
+      "status": "Pending",
       "livability": 4,
       "lat": 38.5670718,
       "lng": -90.1973506
