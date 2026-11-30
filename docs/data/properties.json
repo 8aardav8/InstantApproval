@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-11-30T22:29:04.890888+00:00",
+  "generatedAt": "2026-11-30T22:30:01.374805+00:00",
   "listings": [
+    {
+      "id": "1637-east-prairie-street-decatur-il-62-521",
+      "address": "1637 East Prairie Street Decatur IL 62,521",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1_XBPO-0iSVZBTTrbvcwe2gz6aoebSdg9?usp=drive_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8427894,
+      "lng": -88.93449849999999
+    },
     {
       "id": "6401-church-road-east-saint-louis-il-62-207",
       "address": "6401 Church Road East Saint Louis IL 62,207",
