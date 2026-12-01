@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:18:44.090917+00:00",
+  "generatedAt": "2026-12-01T23:19:22.663448+00:00",
   "listings": [
     {
       "id": "13-cox-st-johnstown-pa-15905",
@@ -9726,16 +9726,17 @@
       "id": "46-eckhard-ave-wood-river-il-62095",
       "address": "46 Eckhard Ave Wood River, IL 62095",
       "onMarketDate": "9/8/2026",
-      "lastUpdate": "10/8/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - East St Louis",
-      "down": "$2,500",
-      "monthly": "$875",
+      "down": "$2,250",
+      "monthly": "$850",
       "picsLink": "https://photos.app.goo.gl/AiAiEpYBD1Qtp8Ao8",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-01",
       "lat": 38.8675585,
       "lng": -90.099903
     },
