@@ -357,6 +357,7 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .action-row { display: flex; gap: 10px; margin-bottom: 10px; }
 .btn-primary, .btn-outline {
   flex: 1; text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; text-decoration: none; font-size: 14px; cursor: pointer; border: none;
+  font-family: inherit; line-height: 1.4; /* <button> and <a> render alike (Aaron 2026-12-01: uniform font on all buttons) */
 }
 .btn-primary { background: var(--blue); color: #fff; }
 .btn-outline { background: #fff; border: 1px solid var(--border); color: #111827; }
@@ -1491,7 +1492,7 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .featured-arrow.hidden { display: none; }
 
 /* Property page layout (Aaron 2026-12-01): big stacked buttons the size of Reserve; banners on the photo. */
-.btn-big { padding: 12px; font-size: 15px; border-radius: 10px; } /* height like "Photo link not working?" (Aaron 2026-12-01) */
+.btn-big { padding: 12px; border-radius: 10px; } /* same height and 14px text as every other button (Aaron 2026-12-01) */
 .detail-ribbons .card-ribbon { font-size: 14px; padding: 6px 12px; }
 .detail-ribbons { border-radius: 0 0 12px 12px; overflow: hidden; }
 #view-detail .detail-photo { display: block; }
