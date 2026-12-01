@@ -737,11 +737,11 @@ function featuredCardStep(row) {
   const card = row.querySelector(".card");
   return card ? card.getBoundingClientRect().width + 12 : row.clientWidth;
 }
-function updateFeaturedArrows() {
-  const row = document.getElementById("featured-row");
-  const section = document.getElementById("featured-deals");
-  if (!row || !section) return;
-  const prev = section.querySelector(".featured-prev"), next = section.querySelector(".featured-next"), count = document.getElementById("featured-count");
+// Arrows and "1–2 of 5" for any slider section (Featured Deals, Similar Homes).
+function updateSliderArrows(section) {
+  const row = section && section.querySelector(".featured-row");
+  if (!row) return;
+  const prev = section.querySelector(".featured-prev"), next = section.querySelector(".featured-next"), count = section.querySelector(".featured-count");
   const total = row.querySelectorAll(".card").length;
   const overflow = row.scrollWidth > row.clientWidth + 2;
   if (!overflow) { prev.classList.add("hidden"); next.classList.add("hidden"); count.textContent = ""; return; }
@@ -753,16 +753,17 @@ function updateFeaturedArrows() {
   prev.classList.toggle("hidden", row.scrollLeft <= 2);
   next.classList.toggle("hidden", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
 }
-function initFeaturedArrows() {
-  const section = document.getElementById("featured-deals");
-  const row = document.getElementById("featured-row");
-  if (!section || !row || section.dataset.arrowsReady) return;
+function initSliderArrows(section) {
+  const row = section && section.querySelector(".featured-row");
+  if (!row || section.dataset.arrowsReady) return;
   section.dataset.arrowsReady = "1";
   section.querySelector(".featured-prev").addEventListener("click", () => row.scrollBy({ left: -featuredCardStep(row), behavior: "smooth" }));
   section.querySelector(".featured-next").addEventListener("click", () => row.scrollBy({ left: featuredCardStep(row), behavior: "smooth" }));
-  row.addEventListener("scroll", () => requestAnimationFrame(updateFeaturedArrows), { passive: true });
-  window.addEventListener("resize", updateFeaturedArrows);
+  row.addEventListener("scroll", () => requestAnimationFrame(() => updateSliderArrows(section)), { passive: true });
+  window.addEventListener("resize", () => updateSliderArrows(section));
 }
+function updateFeaturedArrows() { updateSliderArrows(document.getElementById("featured-deals")); }
+function initFeaturedArrows() { initSliderArrows(document.getElementById("featured-deals")); }
 
 // Featured Deals strip (2026-11-20). Every featured home that's Available,
 // whatever the visitor's filters say. Its own try/catch: a problem here must
@@ -1130,7 +1131,7 @@ function showDetail(id) {
       ${availableOnly ? `<div class="action-row hidden" id="reserve-row"><button type="button" class="btn-primary btn-big btn-reserve" onclick="openReserve('${listing.id}')">${ICON_KEY}Reserve This Home</button></div>` : ""}
       <div class="action-row">
         <button type="button" id="share-btn" class="btn-outline" onclick="shareListing('${listing.id}')">${ICON_LINK}Share</button>
-        <a class="btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing.address)}" target="_blank" rel="noopener">${ICON_DIRECTIONS}Get Directions</a>
+        <a class="btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing.address)}" target="_blank" rel="noopener">${ICON_DIRECTIONS}Directions</a>
       </div>
       ${detailField("First Available", listing.onMarketDate)}
       ${listing.picsLink && listing.picsLink.trim()
@@ -1144,6 +1145,14 @@ function showDetail(id) {
       ${detailField("Sq Ft", listing.sqft)}
       ${detailField("Last Updated", listing.lastUpdate)}
       <div id="admin-info-section" class="admin-info-section hidden"></div>
+      <section id="similar-homes" class="featured-deals similar-homes hidden" aria-label="Similar homes">
+        <div class="featured-head"><h2 class="featured-title">Similar Homes</h2><span class="featured-count"></span></div>
+        <div class="featured-wrap">
+          <button type="button" class="featured-arrow featured-prev hidden" aria-label="Previous similar homes">‹</button>
+          <div class="featured-row"></div>
+          <button type="button" class="featured-arrow featured-next hidden" aria-label="More similar homes">›</button>
+        </div>
+      </section>
     </div>
   `;
   // The card-size photo first (usually already loaded, so it shows at once),
@@ -1157,6 +1166,50 @@ function showDetail(id) {
 
   renderAdminSection(listing);
   if (availableOnly) showReserveButtonIfOpen();
+  renderSimilarHomes(listing);
+}
+
+// Similar Homes slider on every property page (Aaron 2026-12-01): Available
+// homes in the same area, down payment at most $500 more, monthly at most $100
+// more, beds and baths the same or more. Nearest first. A home missing a number
+// the rule needs is left out, never guessed. Decoration only: any problem just
+// hides the slider (RULE-000072).
+const SIMILAR_MAX = 12;
+function similarHomes(listing) {
+  const down = parseMoney(listing.down), monthly = parseMoney(listing.monthly);
+  const beds = parseFloat(listing.beds), baths = parseFloat(listing.baths);
+  if (!listing.area) return [];
+  const dist = (l) => (listing.lat != null && l.lat != null ? (l.lat - listing.lat) ** 2 + ((l.lng - listing.lng) * Math.cos((listing.lat * Math.PI) / 180)) ** 2 : Infinity);
+  return (ALL_LISTINGS || [])
+    .filter((l) => {
+      if (l.id === listing.id || l.status !== "Available" || l.area !== listing.area) return false;
+      const d = parseMoney(l.down), m = parseMoney(l.monthly), b = parseFloat(l.beds), ba = parseFloat(l.baths);
+      if (down !== null && (d === null || d > down + 500)) return false;
+      if (monthly !== null && (m === null || m > monthly + 100)) return false;
+      if (!isNaN(beds) && (isNaN(b) || b < beds)) return false;
+      if (!isNaN(baths) && (isNaN(ba) || ba < baths)) return false;
+      return true;
+    })
+    .sort((a, b) => dist(a) - dist(b))
+    .slice(0, SIMILAR_MAX);
+}
+function renderSimilarHomes(listing) {
+  const section = document.getElementById("similar-homes");
+  if (!section) return;
+  try {
+    const row = section.querySelector(".featured-row"), list = similarHomes(listing);
+    row.innerHTML = "";
+    for (const l of list) {
+      const card = buildListingCard(l);
+      card.addEventListener("click", () => window.scrollTo(0, 0)); // runs after showDetail opens that home
+      row.appendChild(card);
+    }
+    section.classList.toggle("hidden", list.length === 0);
+    initSliderArrows(section);
+    requestAnimationFrame(() => updateSliderArrows(section));
+  } catch (e) {
+    section.classList.add("hidden");
+  }
 }
 
 // ---------- "Reserve this home" (2026-11-13) ----------
