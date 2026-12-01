@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:12:07.412412+00:00",
+  "generatedAt": "2026-12-01T23:16:28.616731+00:00",
   "listings": [
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
@@ -8891,10 +8891,10 @@
       "id": "2028-e-prairie-ave-saint-louis-mo-63107",
       "address": "2028 E Prairie Ave, Saint Louis, MO 63107",
       "onMarketDate": "3/30/2026",
-      "lastUpdate": "11/22/2026",
+      "lastUpdate": "11/30/2026",
       "area": "MO - St. Louis",
       "down": "$1,500",
-      "monthly": "$545",
+      "monthly": "$530",
       "picsLink": "https://drive.google.com/drive/folders/1y3U6ha7rp7O13sJOQ9X-VWqcAcWxsuUj?usp=drive_link",
       "beds": "1",
       "baths": "1",
@@ -8902,7 +8902,7 @@
       "status": "Available",
       "livability": 2,
       "banner": "Cleanout Completed",
-      "priceReducedOn": "2026-11-23",
+      "priceReducedOn": "2026-12-01",
       "lat": 38.6726451,
       "lng": -90.211823
     },
