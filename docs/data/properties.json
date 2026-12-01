@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-01T23:07:25.725253+00:00",
+  "generatedAt": "2026-12-01T23:07:56.717857+00:00",
   "listings": [
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
       "address": "1036 W Wood St Coal Township PA 17,866",
       "onMarketDate": "11/30/2026",
       "lastUpdate": "11/30/2026",
-      "area": "",
-      "down": "",
-      "monthly": "",
+      "area": "PA",
+      "down": "$3,000",
+      "monthly": "$799",
       "picsLink": "https://drive.google.com/drive/folders/1BdUJ14OpR_C9eP27z7I3-rTCXg521i8c?usp=sharing",
       "beds": "",
       "baths": "",
