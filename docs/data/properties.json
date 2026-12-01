@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:19:59.561115+00:00",
+  "generatedAt": "2026-12-01T23:20:41.211364+00:00",
   "listings": [
     {
       "id": "13-cox-st-johnstown-pa-15905",
@@ -28659,9 +28659,9 @@
       "id": "1578-n-union-st-decatur-il-62526",
       "address": "1578 N Union St, Decatur, IL 62526",
       "onMarketDate": "11/3/2026",
-      "lastUpdate": "11/11/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
+      "down": "$1,000",
       "monthly": "$650",
       "picsLink": "https://photos.app.goo.gl/1V24sHZAY8QzwphGA",
       "beds": "2",
@@ -28669,6 +28669,7 @@
       "sqft": "1081",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-01",
       "lat": 39.8581785,
       "lng": -88.95890539999999
     },
