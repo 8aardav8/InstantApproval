@@ -1489,3 +1489,9 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .featured-prev { left: -6px; }
 .featured-next { right: -6px; }
 .featured-arrow.hidden { display: none; }
+
+/* Property page layout (Aaron 2026-12-01): big stacked buttons the size of Reserve; banners on the photo. */
+.btn-big { padding: 16px 12px; font-size: 16px; border-radius: 12px; }
+.detail-ribbons .card-ribbon { font-size: 14px; padding: 6px 12px; }
+.detail-ribbons { border-radius: 0 0 12px 12px; overflow: hidden; }
+#view-detail .detail-photo { display: block; }

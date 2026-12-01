@@ -690,6 +690,16 @@ function priceReducedLabel(listing) {
   if (ageDays < 0 || ageDays >= PRICE_REDUCED_DAYS) return "";
   return `Price reduced ${m}/${d}`;
 }
+// The same banners on the property page, along the bottom of the photo (Aaron 2026-12-01).
+function detailRibbonsHtml(listing) {
+  try {
+    const r = [];
+    if (listing.banner) r.push(["card-ribbon-custom", listing.banner]);
+    const reduced = priceReducedLabel(listing);
+    if (reduced) r.push(["card-ribbon-reduced", reduced]);
+    return r.length ? `<div class="card-ribbons detail-ribbons">${r.map(([c, t]) => `<div class="card-ribbon ${c}">${escapeHtml(t)}</div>`).join("")}</div>` : "";
+  } catch (e) { return ""; } // decoration only; never stop the page from showing
+}
 function decorateListingCard(card, photoWrap, listing) {
   try {
     if (listing.featured && listing.status === "Available") {
@@ -1068,11 +1078,12 @@ function showDetail(id) {
   const ICON_CAMERA = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
   const ICON_DIRECTIONS = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><polygon points="12 2 19 21 12 17 5 21 12 2"/></svg>';
   const ICON_BACK = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg>';
+  const ICON_KEY = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px;margin-right:6px"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 21 2"/><path d="m16 7 3 3"/><path d="m19 4 2 2"/></svg>';
   const ICON_CALENDAR = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
 
   const availableOnly = listing.status === "Available";
   const inquireBtn = availableOnly
-    ? `<a class="btn-primary" href="${inquireLink(listing)}">${ICON_CHAT}Inquire</a>` : "";
+    ? `<a class="btn-primary btn-big" href="${inquireLink(listing)}">${ICON_CHAT}Inquire About This Home</a>` : "";
   // Fixed 2026-08-21: this used to be a <button onclick="window.location.href=...">,
   // inconsistent with Inquire/Share (both plain <a href>) -- Aaron flagged it as
   // "didn't work like the others did." Same <a> pattern now, all three.
@@ -1090,7 +1101,7 @@ function showDetail(id) {
   // (see below), so it needs to flex to share the row rather than force
   // its own full-width block, same as Inquire/Share above it.
   const scheduleBtn = availableOnly
-    ? `<button type="button" class="btn-primary" onclick="goToGetStartedFor('${listing.id}')">${ICON_CALENDAR}Schedule a Viewing</button>` : "";
+    ? `<button type="button" class="btn-primary btn-big" onclick="goToGetStartedFor('${listing.id}')">${ICON_CALENDAR}Schedule a Viewing</button>` : "";
   // Livability deliberately NOT shown here -- per Aaron's 2026-08-21 request,
   // it stays on the card only, not on the detail/properties page.
 
@@ -1106,27 +1117,21 @@ function showDetail(id) {
            header bar rather than floating over the photo like it used to.
            Same container the heart button already correctly floats in. -->
       <button class="detail-back" onclick="backToList()">${ICON_BACK}</button>
+      ${detailRibbonsHtml(listing)}
       <button type="button" class="detail-heart${isFavorited(listing.id) ? " favorited" : ""}" data-listing-id="${listing.id}" aria-label="Save to favorites" onclick="toggleFavorite('${listing.id}'); syncFavoriteHearts('${listing.id}')">${ICON_HEART}</button>
     </div>
     <div class="detail-body">
       <div class="detail-status">${escapeHtml(listing.status)}</div>
       <div class="detail-address">${escapeHtml(listing.address)}</div>
+      <!-- Layout 2026-12-01 (Aaron): Inquire, Schedule and Reserve are full-width
+           buttons of the same size, stacked; Share and Get Directions share one row. -->
+      ${inquireBtn ? `<div class="action-row">${inquireBtn}</div>` : ""}
+      ${scheduleBtn ? `<div class="action-row">${scheduleBtn}</div>` : ""}
+      ${availableOnly ? `<div class="action-row hidden" id="reserve-row"><button type="button" class="btn-primary btn-big btn-reserve" onclick="openReserve('${listing.id}')">${ICON_KEY}Reserve this home</button></div>` : ""}
       <div class="action-row">
-        ${inquireBtn}
         <button type="button" id="share-btn" class="btn-outline" onclick="shareListing('${listing.id}')">${ICON_LINK}Share</button>
-      </div>
-      <!-- Get Directions + Schedule a Viewing share a row, added
-           2026-08-29 per Aaron's direct request -- same .action-row flex
-           pattern as Inquire/Share above (both dropped btn-full so they
-           flex to share the space instead of each forcing its own
-           full-width block). scheduleBtn can be an empty string for a
-           Sold/Pending listing, in which case Get Directions alone just
-           naturally fills the row via its own flex: 1. -->
-      <div class="action-row">
         <a class="btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing.address)}" target="_blank" rel="noopener">${ICON_DIRECTIONS}Get Directions</a>
-        ${scheduleBtn}
       </div>
-      ${availableOnly ? `<div class="action-row hidden" id="reserve-row"><button type="button" class="btn-primary btn-reserve" onclick="openReserve('${listing.id}')">Reserve this home</button></div>` : ""}
       ${detailField("First Available", listing.onMarketDate)}
       ${listing.picsLink && listing.picsLink.trim()
         ? `<div class="detail-field"><span>Photo Link</span><span class="value"><a href="${escapeHtml(listing.picsLink)}" target="_blank" rel="noopener">${escapeHtml(listing.picsLink)}</a></span></div>`
