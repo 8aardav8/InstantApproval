@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:24:11.306111+00:00",
+  "generatedAt": "2026-12-01T23:24:57.021768+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -345,7 +345,7 @@
       "id": "5-denovion-ct-cahokia-il-62-206",
       "address": "5 Denovion Ct. Cahokia IL 62,206",
       "onMarketDate": "11/18/2026",
-      "lastUpdate": "11/28/2026",
+      "lastUpdate": "12/1/2026",
       "area": "IL - East St Louis",
       "down": "$3,000",
       "monthly": "$850",
@@ -353,7 +353,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "874",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 4,
       "lat": 38.5670718,
       "lng": -90.1973506
@@ -1847,7 +1847,7 @@
       "id": "4228-johnson-ct-jackson-ms-39209",
       "address": "4228 Johnson Ct. Jackson ,MS 39209",
       "onMarketDate": "10/8/2026",
-      "lastUpdate": "10/8/2026",
+      "lastUpdate": "12/1/2026",
       "area": "MS",
       "down": "$3,000",
       "monthly": "$1,067",
