@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:59:42.686585+00:00",
+  "generatedAt": "2026-12-01T23:00:56.485887+00:00",
   "listings": [
     {
       "id": "1637-east-prairie-street-decatur-il-62-521",
@@ -1982,7 +1982,7 @@
       "id": "9853-green-valley-dr-st-louis-mo-63136",
       "address": "9853 Green Valley Dr, St Louis, MO 63136",
       "onMarketDate": "10/3/2026",
-      "lastUpdate": "10/28/2026",
+      "lastUpdate": "11/30/2026",
       "area": "MO - St. Louis",
       "down": "$1,000",
       "monthly": "$550",
@@ -32701,16 +32701,17 @@
       "id": "233-n-11th-st-belleville-il-62220",
       "address": "233 N 11th St, Belleville, IL 62220",
       "onMarketDate": "8/6/2026",
-      "lastUpdate": "11/15/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - East St Louis",
       "down": "$1,300",
-      "monthly": "$915",
+      "monthly": "$900",
       "picsLink": "https://photos.app.goo.gl/UtPBaj2sRCVZFQWY9",
       "beds": "2",
       "baths": "1",
       "sqft": "1639",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-01",
       "lat": 38.5180956,
       "lng": -89.9965211
     },
