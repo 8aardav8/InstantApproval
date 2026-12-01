@@ -1127,7 +1127,7 @@ function showDetail(id) {
            buttons of the same size, stacked; Share and Get Directions share one row. -->
       ${inquireBtn ? `<div class="action-row">${inquireBtn}</div>` : ""}
       ${scheduleBtn ? `<div class="action-row">${scheduleBtn}</div>` : ""}
-      ${availableOnly ? `<div class="action-row hidden" id="reserve-row"><button type="button" class="btn-primary btn-big btn-reserve" onclick="openReserve('${listing.id}')">${ICON_KEY}Reserve this home</button></div>` : ""}
+      ${availableOnly ? `<div class="action-row hidden" id="reserve-row"><button type="button" class="btn-primary btn-big btn-reserve" onclick="openReserve('${listing.id}')">${ICON_KEY}Reserve This Home</button></div>` : ""}
       <div class="action-row">
         <button type="button" id="share-btn" class="btn-outline" onclick="shareListing('${listing.id}')">${ICON_LINK}Share</button>
         <a class="btn-outline" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(listing.address)}" target="_blank" rel="noopener">${ICON_DIRECTIONS}Get Directions</a>
