@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:24:57.021768+00:00",
+  "generatedAt": "2026-12-01T23:25:39.404096+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -6481,7 +6481,7 @@
       "id": "4627-maffitt-ave-saint-louis-mo-63113",
       "address": "4627 Maffitt Ave, Saint Louis, MO 63113",
       "onMarketDate": "3/19/2026",
-      "lastUpdate": "11/11/2026",
+      "lastUpdate": "12/1/2026",
       "area": "MO - St. Louis",
       "down": "$1,000",
       "monthly": "$450",
@@ -9336,7 +9336,7 @@
       "id": "1405-n-54th-street-east-saint-louis-il-62204",
       "address": "1405 N 54th Street, East Saint Louis, IL 62204",
       "onMarketDate": "5/28/2026",
-      "lastUpdate": "9/9/2026",
+      "lastUpdate": "12/1/2026",
       "area": "IL - East St Louis",
       "down": "$2,000",
       "monthly": "$795",
@@ -32060,7 +32060,7 @@
       "id": "5445-robin-ave-saint-louis-mo-63120",
       "address": "5445 Robin Ave, Saint Louis, MO 63120",
       "onMarketDate": "",
-      "lastUpdate": "11/26/2026",
+      "lastUpdate": "12/1/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$895",
@@ -32068,7 +32068,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 3,
       "priceReducedOn": "2026-11-26",
       "lat": 38.701756,
