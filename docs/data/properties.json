@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:07:56.717857+00:00",
+  "generatedAt": "2026-12-01T23:08:28.361477+00:00",
   "listings": [
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
@@ -10,8 +10,8 @@
       "down": "$3,000",
       "monthly": "$799",
       "picsLink": "https://drive.google.com/drive/folders/1BdUJ14OpR_C9eP27z7I3-rTCXg521i8c?usp=sharing",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
