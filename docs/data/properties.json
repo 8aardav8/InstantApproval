@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:31:15.105285+00:00",
+  "generatedAt": "2026-12-01T22:57:19.459531+00:00",
   "listings": [
     {
       "id": "1637-east-prairie-street-decatur-il-62-521",
@@ -1590,7 +1590,7 @@
       "id": "4121-clara-place-saint-louis-mo-63115",
       "address": "4121 Clara Place Saint Louis MO 63115",
       "onMarketDate": "10/13/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "11/30/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$775",
@@ -1598,7 +1598,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "789",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 3,
       "lat": 38.6798101,
       "lng": -90.24821399999999
