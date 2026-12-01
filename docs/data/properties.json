@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-01T23:05:58.730788+00:00",
+  "generatedAt": "2026-12-01T23:06:54.735200+00:00",
   "listings": [
+    {
+      "id": "1036-w-wood-st-coal-township-pa-17-866",
+      "address": "1036 W Wood St Coal Township PA 17,866",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.7866621,
+      "lng": -76.5690402
+    },
     {
       "id": "1637-east-prairie-street-decatur-il-62-521",
       "address": "1637 East Prairie Street Decatur IL 62,521",
