@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:01:48.920431+00:00",
+  "generatedAt": "2026-12-01T23:05:58.730788+00:00",
   "listings": [
     {
       "id": "1637-east-prairie-street-decatur-il-62-521",
@@ -1113,7 +1113,7 @@
       "id": "660-e-van-buren-ave-decatur-il-62526",
       "address": "660 E Van Buren Ave Decatur IL 62526",
       "onMarketDate": "10/26/2026",
-      "lastUpdate": "11/20/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -1121,7 +1121,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "792",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "priceReducedOn": "2026-11-23",
       "lat": 39.8744419,
@@ -19300,7 +19300,7 @@
       "id": "1753-mcgee-st-jackson-ms-39204",
       "address": "1753 McGee St, Jackson, MS 39204",
       "onMarketDate": "9/11/2026",
-      "lastUpdate": "11/16/2026",
+      "lastUpdate": "11/30/2026",
       "area": "MS",
       "down": "$1,000",
       "monthly": "$650",
@@ -19308,7 +19308,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "876",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 32.2839594,
       "lng": -90.22112100000001
