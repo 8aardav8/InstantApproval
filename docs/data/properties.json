@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:23:42.247411+00:00",
+  "generatedAt": "2026-12-01T23:24:11.306111+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -32607,12 +32607,12 @@
       "onMarketDate": "12/1/2026",
       "lastUpdate": "12/1/2026",
       "area": "IL - East St Louis",
-      "down": "$2,000",
-      "monthly": "$750",
+      "down": "$3,000",
+      "monthly": "$1,050",
       "picsLink": "https://drive.google.com/drive/folders/1xSsc6ccHj7xApABJ9z3jQK28MPRQsCiQ?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "720",
       "status": "Available",
       "livability": 3,
       "lat": 38.8597436,
