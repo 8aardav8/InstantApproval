@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:11:37.542360+00:00",
+  "generatedAt": "2026-12-01T23:12:07.412412+00:00",
   "listings": [
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
@@ -23249,14 +23249,15 @@
       "onMarketDate": "11/30/2026",
       "lastUpdate": "11/30/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
-      "monthly": "$950",
+      "down": "$1,500",
+      "monthly": "$825",
       "picsLink": "https://drive.google.com/drive/folders/1oF-XwMlaNq1Ms4H9MWFT44X_Dn6ZvruI?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-01",
       "lat": 38.7065286,
       "lng": -90.13048289999999
     },
