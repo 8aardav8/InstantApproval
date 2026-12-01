@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:22:18.443139+00:00",
+  "generatedAt": "2026-12-01T23:23:06.644989+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -10,9 +10,9 @@
       "down": "$2,500",
       "monthly": "$850",
       "picsLink": "https://share.icloud.com/photos/045Rpu7OiN2Q6M8leVVCjV7ug",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "768",
       "status": "Available",
       "livability": 0,
       "lat": 43.0738659,
@@ -32613,7 +32613,7 @@
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
       "lat": 38.8597436,
       "lng": -90.07853519999999
