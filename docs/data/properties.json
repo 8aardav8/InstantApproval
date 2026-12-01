@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T22:58:50.455594+00:00",
+  "generatedAt": "2026-12-01T22:59:42.686585+00:00",
   "listings": [
     {
       "id": "1637-east-prairie-street-decatur-il-62-521",
@@ -1990,7 +1990,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "768",
-      "status": "Available",
+      "status": "Sold",
       "livability": 3,
       "lat": 38.7480552,
       "lng": -90.2634951
@@ -7202,8 +7202,8 @@
       "onMarketDate": "3/19/1900",
       "lastUpdate": "11/30/2026",
       "area": "IL - Rural",
-      "down": "$1,500",
-      "monthly": "$875",
+      "down": "$3,000",
+      "monthly": "$1,000",
       "picsLink": "https://photos.app.goo.gl/PBYeGCFe7SNRCRB28",
       "beds": "2",
       "baths": "1",
@@ -17649,7 +17649,7 @@
       "id": "1645-e-walnut-st-decatur-il-62526",
       "address": "1645 E Walnut St, Decatur, IL 62526",
       "onMarketDate": "10/3/2026",
-      "lastUpdate": "11/19/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - Decatur",
       "down": "$1,000",
       "monthly": "$225",
