@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-01T23:17:44.426874+00:00",
+  "generatedAt": "2026-12-01T23:18:14.553449+00:00",
   "listings": [
+    {
+      "id": "13-cox-st-johnstown-pa-15905",
+      "address": "13 Cox St Johnstown PA 15905",
+      "onMarketDate": "11/30/2026",
+      "lastUpdate": "11/30/2026",
+      "area": "PA",
+      "down": "$3,000",
+      "monthly": "$995",
+      "picsLink": "https://drive.google.com/drive/folders/1y29cZ9VNutGRvhk8ly5b7nKAaTaalZub?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.310714,
+      "lng": -78.93106999999999
+    },
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
       "address": "1036 W Wood St Coal Township PA 17,866",
