@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T23:08:28.361477+00:00",
+  "generatedAt": "2026-12-01T23:09:20.378088+00:00",
   "listings": [
     {
       "id": "1036-w-wood-st-coal-township-pa-17-866",
@@ -6152,16 +6152,17 @@
       "id": "1714-s-livingston-st-peoria-il-61605",
       "address": "1714 S Livingston St. Peoria IL 61605",
       "onMarketDate": "6/20/2026",
-      "lastUpdate": "9/6/2026",
+      "lastUpdate": "11/30/2026",
       "area": "IL - Peoria",
-      "down": "$1,500",
+      "down": "$1,000",
       "monthly": "$717",
       "picsLink": "https://drive.google.com/drive/folders/1XbXCkq1KCWa_9Fu7xHEFOIxN6WzWtttE?usp=drive_link",
       "beds": "3",
       "baths": "1",
       "sqft": "1050",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-01",
       "lat": 40.6689733,
       "lng": -89.62787259999999
     },
