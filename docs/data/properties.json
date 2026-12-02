@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-02T22:34:29.570896+00:00",
+  "generatedAt": "2026-12-02T22:34:59.320559+00:00",
   "listings": [
+    {
+      "id": "3709-herrick-st-flint-mi-48-532",
+      "address": "3709 Herrick St. Flint MI 48,532",
+      "onMarketDate": "12/1/2026",
+      "lastUpdate": "12/1/2026",
+      "area": "MI",
+      "down": "$3,000",
+      "monthly": "$925",
+      "picsLink": "https://drive.google.com/drive/folders/1cAvHp_CXzYjJDRmv_OkMoXWzS9O5zibT?usp=drive_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 42.99804049999999,
+      "lng": -83.7348114
+    },
     {
       "id": "105-baggott-street-zeigler-il-62-999",
       "address": "105 Baggott Street Zeigler IL 62,999",
