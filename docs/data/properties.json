@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:38:37.621211+00:00",
+  "generatedAt": "2026-12-02T22:39:22.871271+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -6710,17 +6710,18 @@
     {
       "id": "235-s-whitesboro-st-galesburg-il-61401",
       "address": "235 S Whitesboro St, Galesburg, IL 61401",
-      "onMarketDate": "7/10/2026",
-      "lastUpdate": "11/23/2026",
+      "onMarketDate": "12/2/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Rural",
       "down": "$2,000",
-      "monthly": "$725",
-      "picsLink": "https://drive.google.com/drive/folders/1VwwHyrFP7qtUpGH16WdVh6Hb3HiOezxn?usp=sharing",
+      "monthly": "$695",
+      "picsLink": "https://drive.google.com/drive/folders/1Df0rKxdNJh_RA4nUZ6ZVV3fydvXGANyJ?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-02",
       "lat": 40.9446412,
       "lng": -90.3514525
     },
