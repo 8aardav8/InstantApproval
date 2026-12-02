@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:28:11.442996+00:00",
+  "generatedAt": "2026-12-02T22:28:43.211301+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -925,16 +925,17 @@
       "id": "1373-n-university-avenue-decatur-il-62526",
       "address": "1373 N University Avenue Decatur IL 62526",
       "onMarketDate": "11/3/2026",
-      "lastUpdate": "11/16/2026",
+      "lastUpdate": "12/1/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
-      "monthly": "$775",
+      "monthly": "$750",
       "picsLink": "https://drive.google.com/drive/folders/1bcwQssrUM34yKCqb_Ektqyc3EZ5BTJeY?usp=sharing",
       "beds": "2",
       "baths": "2",
       "sqft": "624",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-02",
       "lat": 39.85609040000001,
       "lng": -88.9754463
     },
