@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:41:23.712517+00:00",
+  "generatedAt": "2026-12-02T22:41:52.125244+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -7395,10 +7395,10 @@
       "id": "1263-w-green-st-decatur-il-62522",
       "address": "1263 W Green St Decatur IL 62522",
       "onMarketDate": "8/25/2026",
-      "lastUpdate": "11/7/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
-      "monthly": "$995",
+      "monthly": "$875",
       "picsLink": "https://photos.google.com/u/8/share/AF1QipOQq2wB57Wy3cktzFS0p3n4bcJ0owr9ENOQX129SGsR-oynSl71Gx46GEIFpVKsfw?key=Um5HNzBxb3hDR2FKYzFSbWQxd3RSaE5QVHJ1aWlR",
       "beds": "3",
       "baths": "1",
@@ -7407,6 +7407,7 @@
       "livability": 0,
       "featured": true,
       "banner": "Huge Triple Lot",
+      "priceReducedOn": "2026-12-02",
       "lat": 39.8479765,
       "lng": -88.97648889999999
     },
