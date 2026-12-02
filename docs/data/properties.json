@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-02T22:29:51.960661+00:00",
+  "generatedAt": "2026-12-02T22:30:18.112008+00:00",
   "listings": [
+    {
+      "id": "118-kingston-pl-johnstown-pa-15-901",
+      "address": "118 Kingston Pl Johnstown PA 15,901",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1Ik6KTmFArbnGtgr-50AN9ZeTyCYMg4dZ?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.3247527,
+      "lng": -78.9118069
+    },
     {
       "id": "1733-polly-st-flint-mi-48-505",
       "address": "1733 Polly St Flint MI 48,505",
