@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:40:45.082831+00:00",
+  "generatedAt": "2026-12-02T22:41:23.712517+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -8420,16 +8420,17 @@
       "id": "1344-e-condit-st-decatur-il-62521",
       "address": "1344 E Condit St Decatur IL 62521",
       "onMarketDate": "8/27/2026",
-      "lastUpdate": "10/15/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
-      "monthly": "$795",
+      "monthly": "$725",
       "picsLink": "https://photos.app.goo.gl/YJD4RkvJiQgkEsCG7",
       "beds": "3",
       "baths": "1",
       "sqft": "980",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-02",
       "lat": 39.8533299,
       "lng": -88.938214
     },
