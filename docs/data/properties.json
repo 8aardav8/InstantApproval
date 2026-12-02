@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:28:43.211301+00:00",
+  "generatedAt": "2026-12-02T22:29:16.483088+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -4130,16 +4130,17 @@
       "id": "2616-e-logan-st-decatur-il-62526",
       "address": "2616 E Logan St, Decatur, IL 62526",
       "onMarketDate": "10/29/2026",
-      "lastUpdate": "11/17/2026",
+      "lastUpdate": "12/1/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
-      "monthly": "$795",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/folders/13U1i-4brlXC3Q_jPx_Lz3QLb-NBsHlqY?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-02",
       "lat": 39.8619141,
       "lng": -88.9187341
     },
