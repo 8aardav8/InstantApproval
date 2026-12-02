@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-02T22:32:46.127466+00:00",
+  "generatedAt": "2026-12-02T22:33:02.402468+00:00",
   "listings": [
+    {
+      "id": "105-baggott-street-zeigler-il-62-999",
+      "address": "105 Baggott Street Zeigler IL 62,999",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.app.goo.gl/jRRYGSNUHqGpQM5g",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.8964085,
+      "lng": -89.04923219999999
+    },
     {
       "id": "118-kingston-pl-johnstown-pa-15-901",
       "address": "118 Kingston Pl Johnstown PA 15,901",
