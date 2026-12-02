@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T03:15:06.396662+00:00",
+  "generatedAt": "2026-12-02T04:26:54.220708+00:00",
   "listings": [
     {
       "id": "1733-polly-st-flint-mi-48-505",
@@ -18299,7 +18299,7 @@
       "id": "6331-windham-ave-saint-louis-mo-63120",
       "address": "6331 Windham Ave, Saint Louis, MO 63120",
       "onMarketDate": "11/5/2026",
-      "lastUpdate": "11/9/2026",
+      "lastUpdate": "12/1/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$995",
@@ -18307,7 +18307,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 2,
       "lat": 38.7001358,
       "lng": -90.2658555
