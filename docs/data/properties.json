@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:41:52.125244+00:00",
+  "generatedAt": "2026-12-02T23:06:54.016849+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -31491,7 +31491,7 @@
       "id": "3422-lucas-and-hunt-rd-saint-louis-mo-63121",
       "address": "3422 Lucas And Hunt Rd, Saint Louis, MO 63121",
       "onMarketDate": "9/4/2026",
-      "lastUpdate": "11/24/2026",
+      "lastUpdate": "12/2/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$795",
@@ -31499,7 +31499,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 3,
       "lat": 38.69907080000001,
       "lng": -90.2942046
