@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:36:39.830852+00:00",
+  "generatedAt": "2026-12-02T22:37:01.661020+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -1799,7 +1799,7 @@
       "onMarketDate": "10/11/2026",
       "lastUpdate": "12/2/2026",
       "area": "IL - Rural",
-      "down": "$1,500",
+      "down": "$1,000",
       "monthly": "$690",
       "picsLink": "https://drive.google.com/drive/folders/13W4zvmpnv77CE1x_aJxzDPw5g83oMG_q?usp=drive_link",
       "beds": "2",
@@ -1807,6 +1807,7 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-02",
       "lat": 40.3918429,
       "lng": -90.1563285
     },
