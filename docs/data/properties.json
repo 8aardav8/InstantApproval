@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-03T22:32:45.301874+00:00",
+  "generatedAt": "2026-12-03T22:33:30.107380+00:00",
   "listings": [
+    {
+      "id": "1614-e-locust-st-decatur-il-62521",
+      "address": "1614 E Locust St Decatur, IL 62521",
+      "onMarketDate": "12/3/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1krWJ0rknDi6nqLKrWO2wQFD6lYQqRVYy",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.85659649999999,
+      "lng": -88.93462029999999
+    },
     {
       "id": "3709-herrick-st-flint-mi-48-532",
       "address": "3709 Herrick St. Flint MI 48,532",
