@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:52:05.621553+00:00",
+  "generatedAt": "2026-12-03T22:52:52.149422+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -4440,7 +4440,7 @@
       "id": "1828-e-main-st-decatur-il-62521",
       "address": "1828 E Main St Decatur IL 62521",
       "onMarketDate": "11/8/2026",
-      "lastUpdate": "11/25/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$750",
@@ -4448,7 +4448,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1050",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "priceReducedOn": "2026-11-25",
       "lat": 39.8423253,
