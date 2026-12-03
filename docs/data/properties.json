@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:07:09.350750+00:00",
+  "generatedAt": "2026-12-03T01:25:13.559829+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -1337,7 +1337,7 @@
       "id": "4519-june-ave-saint-louis-mo-63121",
       "address": "4519 June Ave, Saint Louis, MO 63121",
       "onMarketDate": "10/23/2026",
-      "lastUpdate": "11/5/2026",
+      "lastUpdate": "12/2/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$910",
@@ -1345,7 +1345,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "925",
-      "status": "Available",
+      "status": "Pending",
       "livability": 4,
       "lat": 38.7035343,
       "lng": -90.2745866
