@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:52:52.149422+00:00",
+  "generatedAt": "2026-12-03T22:53:25.971706+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -9633,7 +9633,7 @@
       "id": "319-w-corbin-st-bethalto-il-62010",
       "address": "319 W Corbin St, Bethalto, IL 62010",
       "onMarketDate": "6/7/2026",
-      "lastUpdate": "9/15/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - East St Louis",
       "down": "$2,000",
       "monthly": "$685",
@@ -9641,7 +9641,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 3,
       "lat": 38.9115903,
       "lng": -90.0447164
