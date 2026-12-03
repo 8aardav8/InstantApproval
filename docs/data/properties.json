@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:50:59.500254+00:00",
+  "generatedAt": "2026-12-03T22:51:30.427292+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -7,11 +7,11 @@
       "onMarketDate": "12/3/2026",
       "lastUpdate": "12/3/2026",
       "area": "IL - Decatur",
-      "down": "",
-      "monthly": "",
+      "down": "$2,000",
+      "monthly": "$915",
       "picsLink": "https://drive.google.com/drive/folders/1iD6CovgB4stuomGTR9gdvHtTYXkqL5CI",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
