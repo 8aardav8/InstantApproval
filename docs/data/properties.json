@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:23:16.174796+00:00",
+  "generatedAt": "2026-12-03T22:24:07.841453+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -7423,7 +7423,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "780",
-      "status": "Off Market",
+      "status": "Available",
       "livability": 3,
       "lat": 38.5828558,
       "lng": -90.1149453
@@ -8697,15 +8697,14 @@
       "onMarketDate": "10/21/2026",
       "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
-      "down": "$2,400",
-      "monthly": "$750",
+      "down": "$2,000",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/folders/1pDYiCECy2AY2WbqFfNXIJHsAlXSOxH58?usp=share_link",
       "beds": "2",
       "baths": "1",
       "sqft": "1000",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-26",
       "lat": 39.8386355,
       "lng": -88.9395508
     },
