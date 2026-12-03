@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:08:29.362662+00:00",
+  "generatedAt": "2026-12-03T22:20:08.492231+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -13510,7 +13510,7 @@
       "id": "1305-e-whitmer-st-decatur-il-62521",
       "address": "1305 E Whitmer St Decatur IL 62521",
       "onMarketDate": "2/27/2026",
-      "lastUpdate": "10/29/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$880",
@@ -13518,7 +13518,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1560",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8350634,
       "lng": -88.9388685
