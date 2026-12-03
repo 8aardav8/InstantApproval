@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-03T22:50:29.211773+00:00",
+  "generatedAt": "2026-12-03T22:50:59.500254+00:00",
   "listings": [
+    {
+      "id": "1390-n-27th-st-decatur-il-62521",
+      "address": "1390 N 27th St Decatur, IL 62521",
+      "onMarketDate": "12/3/2026",
+      "lastUpdate": "12/3/2026",
+      "area": "IL - Decatur",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1iD6CovgB4stuomGTR9gdvHtTYXkqL5CI",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8572414,
+      "lng": -88.9167389
+    },
     {
       "id": "1614-e-locust-st-decatur-il-62521",
       "address": "1614 E Locust St Decatur, IL 62521",
