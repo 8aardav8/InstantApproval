@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:25:26.546376+00:00",
+  "generatedAt": "2026-12-03T22:25:52.805923+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -11044,7 +11044,7 @@
       "id": "32-connoly-dr-saint-louis-mo-63135",
       "address": "32 Connoly Dr, Saint Louis MO 63135",
       "onMarketDate": "5/27/2026",
-      "lastUpdate": "7/30/2026",
+      "lastUpdate": "12/2/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$675",
@@ -11052,7 +11052,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "864",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 2,
       "lat": 38.7698729,
       "lng": -90.31714269999999
