@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:51:30.427292+00:00",
+  "generatedAt": "2026-12-03T22:52:05.621553+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -20960,16 +20960,17 @@
       "id": "556-wimmer-pl-east-saint-louis-il-62205",
       "address": "556 Wimmer Pl, East Saint Louis, IL 62205",
       "onMarketDate": "9/6/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - East St Louis",
       "down": "$1,000",
-      "monthly": "$525",
+      "monthly": "$510",
       "picsLink": "https://photos.app.goo.gl/ss8egR5B38ttgQDR7",
       "beds": "2",
       "baths": "1",
       "sqft": "800",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-03",
       "lat": 38.6174799,
       "lng": -90.13559699999999
     },
