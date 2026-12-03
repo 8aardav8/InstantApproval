@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:20:08.492231+00:00",
+  "generatedAt": "2026-12-03T22:20:56.816505+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -17244,7 +17244,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
       "lat": 38.5775989,
       "lng": -90.1203737
@@ -23360,7 +23360,7 @@
       "id": "10044-green-valley-drive-stl-mo-63136",
       "address": "10044 GREEN VALLEY DRIVE STL MO 63136",
       "onMarketDate": "10/30/2025",
-      "lastUpdate": "11/13/2026",
+      "lastUpdate": "12/2/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$850",
@@ -32120,7 +32120,7 @@
       "id": "5445-robin-ave-saint-louis-mo-63120",
       "address": "5445 Robin Ave, Saint Louis, MO 63120",
       "onMarketDate": "",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/2/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$895",
@@ -32128,7 +32128,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
       "priceReducedOn": "2026-11-26",
       "lat": 38.701756,
