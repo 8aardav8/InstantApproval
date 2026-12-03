@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:22:29.187163+00:00",
+  "generatedAt": "2026-12-03T22:23:16.174796+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -1080,7 +1080,7 @@
       "id": "1822-e-decatur-st-decatur-il-62-521",
       "address": "1822 E. Decatur St. Decatur IL 62,521",
       "onMarketDate": "10/29/2026",
-      "lastUpdate": "10/29/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$850",
@@ -1088,7 +1088,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "880",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8377552,
       "lng": -88.93190279999999
@@ -8695,7 +8695,7 @@
       "id": "1237-e-johns-ave-decatur-il-62521",
       "address": "1237 E Johns Ave, Decatur, IL 62521",
       "onMarketDate": "10/21/2026",
-      "lastUpdate": "11/25/2026",
+      "lastUpdate": "12/2/2026",
       "area": "IL - Decatur",
       "down": "$2,400",
       "monthly": "$750",
