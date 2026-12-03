@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T22:26:54.854029+00:00",
+  "generatedAt": "2026-12-03T22:32:45.301874+00:00",
   "listings": [
     {
       "id": "3709-herrick-st-flint-mi-48-532",
@@ -873,7 +873,7 @@
       "id": "1132-e-oak-st-springfield-il-62-703",
       "address": "1132 E Oak St Springfield IL 62,703",
       "onMarketDate": "11/4/2026",
-      "lastUpdate": "11/4/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - Rural",
       "down": "$2,500",
       "monthly": "$895",
@@ -881,7 +881,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "746",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.7801746,
       "lng": -89.63967749999999
