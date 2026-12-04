@@ -348,7 +348,7 @@ const balReq = (paid, due = '2099-01-01') => [{ uid: 'DEP', request_type: 'DEPOS
   eq('health: all good -> one short morning line', [r.problems, w.telegrams.length, /all good/.test(w.telegrams[0] || '')], [[], 1, true]);
   const w2 = world(); await health(w2, PROD, { daily: false });
   eq('health: all good off the morning run -> silent', w2.telegrams.length, 0); }
-{ const w = world(); w.subs = []; w.siteJs = '<html>'; w.esigTplStatus = 401; const r = await health(w, { ...PROD, SQUARE_WEBHOOK_SIGNATURE_KEY: '' }, { daily: false });
+{ const w = world(); w.subs = []; w.siteJs = '// app code without the button'; w.esigTplStatus = 401; const r = await health(w, { ...PROD, SQUARE_WEBHOOK_SIGNATURE_KEY: '' }, { daily: false });
   eq('health: webhook gone, site lost the button, eSignatures token bad, key missing -> all reported', [r.problems.some((x) => x.includes('webhook')), r.problems.some((x) => x.includes('no longer has the Reserve button')), r.problems.some((x) => x.includes('eSignatures')), r.problems.some((x) => x.includes('SQUARE_WEBHOOK_SIGNATURE_KEY')), w.telegrams.length === 1 && w.telegrams[0].startsWith('🩺')], [true, true, true, true, true]); }
 { // The same alert at most once per 3 hours (11/13: a test schedule repeated one every minute).
   const kv = new Map(); const KV = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } };
@@ -364,6 +364,8 @@ const balReq = (paid, due = '2099-01-01') => [{ uid: 'DEP', request_type: 'DEPOS
   eq('health: webhook switched off -> problem', r.problems.some((x) => x.includes('switched off')), true); }
 { const w = world(); w.subs[0].event_types = ['invoice.created']; eq('health: webhook no longer sends payments -> problem', (await health(w, PROD, { daily: false })).problems.length, 1); }
 { const w = world(); w.siteJs = 'fetch("/reserve-request")'; eq('health: site lost the button code -> problem', (await health(w, PROD, { daily: false })).problems.some((x) => x.includes('no longer has the Reserve button')), true); }
+{ const w = world(); w.siteJs = '<html>error page</html>'; const p = (await health(w, PROD, { daily: false })).problems; // 2026-12-04 false alarm
+  eq('health: an error page instead of the code -> "didn\'t load", not "lost the button"', [p.some((x) => x.includes("didn't load")), p.some((x) => x.includes('no longer has'))], [true, false]); }
 { const w = world(); w.siteJs = 'openReserve('; eq('health: site lost the request call -> problem', (await health(w, PROD, { daily: false })).problems.length, 1); }
 { const w = world(); const r = await health(w, baseEnv, { daily: false });
   eq('health: buttons public while Square is sandbox -> problem', r.problems.some((x) => x.includes('SANDBOX')), true); }

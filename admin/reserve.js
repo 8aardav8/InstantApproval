@@ -778,8 +778,14 @@ export function createReserve(deps) {
       } catch (e) { problems.push(`eSignatures isn't answering: ${String(e).slice(0, 160)}`); }
     }
     try {
-      const js = await (await fetch(`${SITE_ORIGIN}/js/app.js?health=${now}`)).text();
-      if (!js.includes("openReserve(") || !js.includes("/reserve-request")) problems.push("The website's code no longer has the Reserve button.");
+      // 2026-12-04: a false "no longer has the Reserve button" came from a bad load (the error page has no app code).
+      // A load that isn't 200 or isn't the app is retried once, and reported as a load problem, not a missing button.
+      const load = async () => { const r = await fetch(`${SITE_ORIGIN}/js/app.js?health=${Date.now()}`); return { status: r.status, js: r.ok ? await r.text() : "" }; };
+      const isApp = (x) => x.status === 200 && x.js.trim() !== "" && !/^\s*</.test(x.js); // an HTML error page is not the app
+      let got = await load();
+      if (!isApp(got)) { await new Promise((ok) => setTimeout(ok, 5000)); got = await load(); }
+      if (!isApp(got)) problems.push(`The website's code didn't load (status ${got.status}). Checked twice.`);
+      else if (!got.js.includes("openReserve(") || !got.js.includes("/reserve-request")) problems.push("The website's code no longer has the Reserve button.");
     } catch (e) { problems.push(`The website didn't load: ${String(e).slice(0, 160)}`); }
 
     let token, layout;
