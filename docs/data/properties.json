@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:31:52.089171+00:00",
+  "generatedAt": "2026-12-04T22:32:31.350215+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -243,7 +243,7 @@
       "id": "2109-e-prairie-decatur-il-62-521",
       "address": "2109 E Prairie Decatur IL 62,521",
       "onMarketDate": "11/25/2026",
-      "lastUpdate": "11/25/2026",
+      "lastUpdate": "12/4/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -251,7 +251,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1022",
-      "status": "Available",
+      "status": "Pending",
       "livability": null,
       "lat": 39.8430414,
       "lng": -88.9277405
@@ -737,7 +737,7 @@
       "id": "2002-country-squire-dr-urbana-il-61-802",
       "address": "2002 Country Squire Dr Urbana IL 61,802",
       "onMarketDate": "11/10/2026",
-      "lastUpdate": "11/10/2026",
+      "lastUpdate": "12/4/2026",
       "area": "IL - Rural",
       "down": "$5,000",
       "monthly": "$1,675",
@@ -745,7 +745,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "1665",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 40.1026662,
       "lng": -88.1836481
