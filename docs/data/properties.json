@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T23:32:29.911297+00:00",
+  "generatedAt": "2026-12-04T00:00:37.390171+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -6850,7 +6850,7 @@
       "id": "5811-helen-ave-st-louis-mo-63136",
       "address": "5811 Helen Ave. St. Louis MO 63136",
       "onMarketDate": "6/8/2026",
-      "lastUpdate": "11/23/2026",
+      "lastUpdate": "12/3/2026",
       "area": "MO - St. Louis",
       "down": "$2,800",
       "monthly": "$900",
@@ -6858,7 +6858,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Pending",
       "livability": 2,
       "priceReducedOn": "2026-11-24",
       "lat": 38.71739720000001,
