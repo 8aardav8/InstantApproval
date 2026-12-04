@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T04:35:08.508770+00:00",
+  "generatedAt": "2026-12-04T04:41:40.017524+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -30948,16 +30948,17 @@
       "id": "924-elias-ave-saint-louis-mo-63147",
       "address": "924 Elias Ave, Saint Louis, MO 63147",
       "onMarketDate": "",
-      "lastUpdate": "",
+      "lastUpdate": "12/3/2026",
       "area": "MO - St. Louis",
-      "down": "$3,500",
-      "monthly": "$1,250",
-      "picsLink": "https://photos.app.goo.gl/Xqhp5KTUeo8AZfgTA",
+      "down": "$3,000",
+      "monthly": "$1,075",
+      "picsLink": "https://share.icloud.com/photos/090J4lEt0x60L3G6aMZIfmLZg",
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-03",
       "lat": 38.7212783,
       "lng": -90.23294419999999
     },
