@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:30:12.179585+00:00",
+  "generatedAt": "2026-12-04T22:31:17.182640+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -73,7 +73,7 @@
       "id": "118-kingston-pl-johnstown-pa-15-901",
       "address": "118 Kingston Pl Johnstown PA 15,901",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/3/2026",
       "area": "PA",
       "down": "$1,995",
       "monthly": "$749",
@@ -4115,7 +4115,7 @@
       "id": "3119-lens-ave-norfolk-va-23509",
       "address": "3119 Lens Ave, Norfolk, VA 23509",
       "onMarketDate": "8/5/2026",
-      "lastUpdate": "11/28/2026",
+      "lastUpdate": "12/3/2026",
       "area": "Virginia",
       "down": "$10,000",
       "monthly": "$2,395",
@@ -4123,7 +4123,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 36.8750807,
       "lng": -76.2572641
