@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:29:33.375692+00:00",
+  "generatedAt": "2026-12-04T22:30:12.179585+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -39,7 +39,7 @@
       "id": "3709-herrick-st-flint-mi-48-532",
       "address": "3709 Herrick St. Flint MI 48,532",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/3/2026",
       "area": "MI",
       "down": "$3,000",
       "monthly": "$925",
@@ -47,7 +47,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "850",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 42.99804049999999,
       "lng": -83.7348114
