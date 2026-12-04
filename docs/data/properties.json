@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:42:58.374235+00:00",
+  "generatedAt": "2026-12-04T22:43:59.686544+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -13961,7 +13961,7 @@
       "baths": "1",
       "sqft": "1093",
       "status": "Sold",
-      "livability": 0,
+      "livability": 2,
       "lat": 38.9019137,
       "lng": -90.1357099
     },
@@ -13978,7 +13978,7 @@
       "baths": "1",
       "sqft": "1500",
       "status": "Sold",
-      "livability": 0,
+      "livability": 4,
       "lat": 38.5437174,
       "lng": -90.0306531
     },
