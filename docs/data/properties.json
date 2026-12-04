@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T21:24:52.720465+00:00",
+  "generatedAt": "2026-12-04T22:29:20.155035+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -1251,7 +1251,7 @@
       "id": "660-e-van-buren-ave-decatur-il-62526",
       "address": "660 E Van Buren Ave Decatur IL 62526",
       "onMarketDate": "10/26/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -1259,7 +1259,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "792",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "priceReducedOn": "2026-11-23",
       "lat": 39.8744419,
@@ -32701,11 +32701,11 @@
       "id": "110-12th-st-wood-river-il-62095",
       "address": "110 12th St, Wood River, IL 62095",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/3/2026",
       "area": "IL - East St Louis",
       "down": "$3,000",
       "monthly": "$1,050",
-      "picsLink": "https://drive.google.com/drive/folders/1xSsc6ccHj7xApABJ9z3jQK28MPRQsCiQ?usp=drive_link",
+      "picsLink": "https://drive.google.com/drive/folders/1xSsc6ccHj7xApABJ9z3jQK28MPRQsCiQ",
       "beds": "2",
       "baths": "1",
       "sqft": "720",
