@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T14:30:34.378124+00:00",
+  "generatedAt": "2026-12-05T16:27:25.014325+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -8644,7 +8644,7 @@
       "id": "4221-dardenne-dr-saint-louis-mo-63120",
       "address": "4221 Dardenne Dr, Saint Louis, MO 63120",
       "onMarketDate": "10/2/2025",
-      "lastUpdate": "11/21/2026",
+      "lastUpdate": "12/5/2026",
       "area": "MO - St. Louis",
       "down": "$1,500",
       "monthly": "$675",
@@ -8652,7 +8652,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 2,
       "lat": 38.6919153,
       "lng": -90.27335289999999
