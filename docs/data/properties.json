@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T16:27:48.774675+00:00",
+  "generatedAt": "2026-12-05T19:53:57.007261+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -23071,7 +23071,7 @@
       "id": "5621-sunbury-ave-saint-louis-mo-63136",
       "address": "5621 Sunbury Ave, Saint Louis, MO 63136",
       "onMarketDate": "8/12/2026",
-      "lastUpdate": "10/16/2026",
+      "lastUpdate": "12/5/2026",
       "area": "MO - St. Louis",
       "down": "$2,500",
       "monthly": "$850",
@@ -23079,7 +23079,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 3,
       "lat": 38.7208018,
       "lng": -90.2757568
