@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-06T22:40:14.605874+00:00",
+  "generatedAt": "2026-12-06T22:41:21.016330+00:00",
   "listings": [
     {
-      "id": "431-n-21st-st",
-      "address": "431 N 21st St",
+      "id": "431-n-21st-st-east-st-louis-il-62205",
+      "address": "431 N 21st St, East St Louis, IL 62205",
       "onMarketDate": "12/6/2026",
       "lastUpdate": "12/6/2026",
-      "area": "MO - St. Louis",
+      "area": "IL - East St Louis",
       "down": "",
       "monthly": "",
       "picsLink": "https://drive.google.com/drive/folders/1pO34rGr4Xr5wxk792OlJxW5N2QOQ8MOf?usp=sharing",
@@ -15,8 +15,8 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "lat": 40.2512784,
-      "lng": -76.9221309
+      "lat": 38.6129988,
+      "lng": -90.1346982
     },
     {
       "id": "1390-n-27th-st-decatur-il-62521",
