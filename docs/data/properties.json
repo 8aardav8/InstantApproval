@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:09:19.145195+00:00",
+  "generatedAt": "2026-12-06T21:50:13.327001+00:00",
   "listings": [
     {
       "id": "431-n-21st-st",
@@ -8775,23 +8775,6 @@
       "livability": 0,
       "lat": 39.8430331,
       "lng": -88.9175288
-    },
-    {
-      "id": "319-west-corbin-st-bethalto-il-62010",
-      "address": "319 West Corbin St Bethalto IL 62010",
-      "onMarketDate": "6/24/2026",
-      "lastUpdate": "6/24/2026",
-      "area": "IL - East St Louis",
-      "down": "$2,500",
-      "monthly": "$895",
-      "picsLink": "https://drive.google.com/drive/folders/1iFPPjn4Ky_yd-ocEbJYdmFkaOgL74byw?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
-      "status": "Available",
-      "livability": 2,
-      "lat": 38.9115903,
-      "lng": -90.0447164
     },
     {
       "id": "208-carol-drive-birmingham-al-35215",
