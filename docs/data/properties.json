@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T04:46:46.759275+00:00",
+  "generatedAt": "2026-12-06T06:18:07.692480+00:00",
   "listings": [
     {
       "id": "1390-n-27th-st-decatur-il-62521",
@@ -6739,7 +6739,6 @@
       "livability": 3,
       "featured": true,
       "banner": "20-Year Payment",
-      "priceReducedOn": "2026-11-22",
       "lat": 38.6283928,
       "lng": -90.0917846
     },
@@ -23190,7 +23189,7 @@
       "id": "614-fremont-st-saint-louis-mo-63147",
       "address": "614 Fremont St, Saint Louis, MO 63147",
       "onMarketDate": "4/9/2025",
-      "lastUpdate": "10/27/2026",
+      "lastUpdate": "12/5/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$795",
