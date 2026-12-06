@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T22:43:49.433015+00:00",
+  "generatedAt": "2026-12-06T22:44:32.553898+00:00",
   "listings": [
     {
       "id": "431-n-21st-st-east-st-louis-il-62205",
@@ -10,8 +10,8 @@
       "down": "$3,000",
       "monthly": "$900",
       "picsLink": "https://drive.google.com/drive/folders/1pO34rGr4Xr5wxk792OlJxW5N2QOQ8MOf?usp=sharing",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
