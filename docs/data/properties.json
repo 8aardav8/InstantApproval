@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T17:57:55.348293+00:00",
+  "generatedAt": "2026-12-06T21:02:25.010530+00:00",
   "listings": [
     {
       "id": "431-n-21st-st",
@@ -4526,7 +4526,7 @@
       "id": "1532-5th-st-madison-il-62060",
       "address": "1532 5th St, Madison, IL 62060",
       "onMarketDate": "7/24/2026",
-      "lastUpdate": "11/19/2026",
+      "lastUpdate": "12/6/2026",
       "area": "IL - East St Louis",
       "down": "$750",
       "monthly": "$600",
@@ -4534,7 +4534,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 2,
       "lat": 38.6812525,
       "lng": -90.1562988
