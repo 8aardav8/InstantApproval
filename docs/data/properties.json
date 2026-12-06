@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-06T14:32:05.138596+00:00",
+  "generatedAt": "2026-12-06T16:30:06.615168+00:00",
   "listings": [
+    {
+      "id": "431-n-21st-st",
+      "address": "431 N 21st St",
+      "onMarketDate": "12/6/2026",
+      "lastUpdate": "12/6/2026",
+      "area": "MO - St. Louis",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1pO34rGr4Xr5wxk792OlJxW5N2QOQ8MOf?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.2512784,
+      "lng": -76.9221309
+    },
     {
       "id": "1390-n-27th-st-decatur-il-62521",
       "address": "1390 N 27th St Decatur, IL 62521",
