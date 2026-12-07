@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:44:33.199436+00:00",
+  "generatedAt": "2026-12-07T22:45:10.200902+00:00",
   "listings": [
     {
       "id": "1015-n-monroe-st-decatur-il-62-522",
@@ -1709,7 +1709,7 @@
       "id": "205-e-jackson-ave-flint-mi-48505",
       "address": "205 E Jackson Ave Flint MI 48505",
       "onMarketDate": "10/15/2026",
-      "lastUpdate": "11/23/2026",
+      "lastUpdate": "12/6/2026",
       "area": "MI",
       "down": "$3,000",
       "monthly": "$825",
@@ -3021,7 +3021,7 @@
       "id": "2128-fordney-st-saginaw-mi-48601",
       "address": "2128 Fordney St, Saginaw MI 48601",
       "onMarketDate": "9/15/2026",
-      "lastUpdate": "10/26/2026",
+      "lastUpdate": "12/6/2026",
       "area": "MI",
       "down": "$4,000",
       "monthly": "$1,150",
@@ -3029,7 +3029,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 43.4068607,
       "lng": -83.9612247
