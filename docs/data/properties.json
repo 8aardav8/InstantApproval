@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:26:08.995419+00:00",
+  "generatedAt": "2026-12-07T22:27:15.574913+00:00",
   "listings": [
     {
       "id": "422-w-thomas-st-danville-va-24-540",
@@ -10,9 +10,9 @@
       "down": "$3,750",
       "monthly": "$1,350",
       "picsLink": "",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "2",
+      "sqft": "1394",
       "status": "Available",
       "livability": 0,
       "lat": 36.5990949,
@@ -6413,11 +6413,11 @@
       "id": "1637-w-cushing-st-decatur-il-62526",
       "address": "1637 W Cushing St, Decatur, IL 62526",
       "onMarketDate": "11/1/2025",
-      "lastUpdate": "10/8/2026",
+      "lastUpdate": "12/4/2026",
       "area": "IL - Decatur",
       "down": "$1,000",
       "monthly": "$395",
-      "picsLink": "https://drive.google.com/drive/folders/1QWIWGza6IjC3PBqb0C_PuioxIj1CDMfP",
+      "picsLink": "https://drive.google.com/drive/folders/1rJyCKajJ0sMFXqEysIKrC6JcWJZ_3Taa?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "",
