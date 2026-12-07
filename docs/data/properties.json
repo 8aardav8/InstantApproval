@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:51:43.186665+00:00",
+  "generatedAt": "2026-12-07T22:52:29.812629+00:00",
   "listings": [
     {
       "id": "1127-26th-st-newport-news-va-23607",
@@ -7,11 +7,11 @@
       "onMarketDate": "12/6",
       "lastUpdate": "12/6",
       "area": "Virginia",
-      "down": "",
-      "monthly": "",
+      "down": "$5,000",
+      "monthly": "$1,495",
       "picsLink": "https://drive.google.com/drive/folders/1ZKuB2PZpyHIvPIHfygQhCKQEZvJUp5lp",
-      "beds": "",
-      "baths": "",
+      "beds": "3",
+      "baths": "2",
       "sqft": "",
       "status": "Available",
       "livability": 0,
