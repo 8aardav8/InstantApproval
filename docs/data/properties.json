@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:32:11.830368+00:00",
+  "generatedAt": "2026-12-07T22:32:52.668273+00:00",
   "listings": [
+    {
+      "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
+      "address": "1516 Spruce St, Ashland, Pa 17921 Ashland PA 17,921",
+      "onMarketDate": "12/4/2026",
+      "lastUpdate": "12/4/2026",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/11CUSGRxUN8hGZMMuwzJpvObVBxWNo_Aa?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.7797864,
+      "lng": -76.349136
+    },
     {
       "id": "422-w-thomas-st-danville-va-24-540",
       "address": "422 W Thomas St Danville VA 24,540",
