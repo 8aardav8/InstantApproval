@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:35:21.886656+00:00",
+  "generatedAt": "2026-12-07T22:35:55.356802+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -192,7 +192,7 @@
       "id": "1036-w-wood-st-coal-township-pa-17-866",
       "address": "1036 W Wood St Coal Township PA 17,866",
       "onMarketDate": "11/30/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/4/2026",
       "area": "PA",
       "down": "$3,000",
       "monthly": "$799",
@@ -200,7 +200,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.7866621,
       "lng": -76.5690402
