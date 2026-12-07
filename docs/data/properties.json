@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:12:44.368043+00:00",
+  "generatedAt": "2026-12-07T23:13:21.788401+00:00",
   "listings": [
+    {
+      "id": "300-lummis-rd-suffolk-va-23434",
+      "address": "300 Lummis Rd, Suffolk, VA 23434",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$4,000",
+      "monthly": "$1,195",
+      "picsLink": "https://youtu.be/PVvkXfwuMzM",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.6951315,
+      "lng": -76.6994682
+    },
     {
       "id": "400-linden-ave-suffolk-va-23434",
       "address": "400 Linden Ave, Suffolk, VA 23434",
