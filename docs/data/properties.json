@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:48:09.926856+00:00",
+  "generatedAt": "2026-12-07T22:48:40.475604+00:00",
   "listings": [
     {
       "id": "1545-oklahoma-ave-flint-mi-48-506",
@@ -12,7 +12,7 @@
       "picsLink": "https://photos.icloud.com/shared/album/02erdVhaXE0eRjK7sVcbcj9_g",
       "beds": "3",
       "baths": "1",
-      "sqft": "",
+      "sqft": "900",
       "status": "Available",
       "livability": 0,
       "lat": 43.042432,
@@ -2280,7 +2280,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 38.3193183,
       "lng": -88.9000767
