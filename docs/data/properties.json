@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:18:36.941559+00:00",
+  "generatedAt": "2026-12-07T23:19:14.312682+00:00",
   "listings": [
+    {
+      "id": "17352-pittman-rd-boykins-va-23827",
+      "address": "17352 Pittman Rd, Boykins, VA 23827",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$2,500",
+      "monthly": "$995",
+      "picsLink": "https://photos.app.goo.gl/1X5pcBy46i4cwvdGA",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.5792542,
+      "lng": -77.210973
+    },
     {
       "id": "203-girard-st-danville-va-24540",
       "address": "203 Girard St, Danville, VA 24540",
