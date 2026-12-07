@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:09:12.306642+00:00",
+  "generatedAt": "2026-12-07T23:09:45.829871+00:00",
   "listings": [
     {
       "id": "541-wilson-st-suffolk-va-23434",
@@ -12,7 +12,7 @@
       "picsLink": "https://drive.google.com/drive/folders/1ya494s1lsZif-GI4trG8AjOcuSWYtbxR",
       "beds": "",
       "baths": "",
-      "sqft": "",
+      "sqft": "783",
       "status": "Available",
       "livability": 0,
       "lat": 36.7262741,
@@ -34425,16 +34425,16 @@
     {
       "id": "605-main-st-west-point-va-23181",
       "address": "605 Main St, West Point, VA 23181",
-      "onMarketDate": "",
-      "lastUpdate": "",
+      "onMarketDate": "12/6/2026",
+      "lastUpdate": "12/6/2026",
       "area": "Virginia",
       "down": "$8,000",
       "monthly": "$1,795",
-      "picsLink": "",
+      "picsLink": "https://drive.google.com/drive/folders/16HGieOgfdB22nOGdEeQOMINt6sR6MRz0",
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 37.5310181,
       "lng": -76.796336
