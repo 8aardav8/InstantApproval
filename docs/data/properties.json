@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-07T22:23:23.157092+00:00",
+  "generatedAt": "2026-12-07T22:26:08.995419+00:00",
   "listings": [
     {
       "id": "422-w-thomas-st-danville-va-24-540",
       "address": "422 W Thomas St Danville VA 24,540",
-      "onMarketDate": "",
-      "lastUpdate": "",
-      "area": "",
-      "down": "",
-      "monthly": "",
+      "onMarketDate": "12/4/2026",
+      "lastUpdate": "12/4/2026",
+      "area": "Virginia",
+      "down": "$3,750",
+      "monthly": "$1,350",
       "picsLink": "",
       "beds": "",
       "baths": "",
