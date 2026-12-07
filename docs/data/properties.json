@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:55:21.646047+00:00",
+  "generatedAt": "2026-12-07T22:55:59.394637+00:00",
   "listings": [
+    {
+      "id": "300-advocate-ct-newport-news-va-23608",
+      "address": "300 Advocate Ct, Newport News, VA 23608",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.137426,
+      "lng": -76.53784379999999
+    },
     {
       "id": "710-hamilton-ave-portsmouth-va-23707",
       "address": "710 Hamilton Ave, Portsmouth, VA 23707",
@@ -18737,7 +18754,7 @@
       "lng": -76.9208779
     },
     {
-      "id": "300-advocate-ct-newport-news-va-23608",
+      "id": "300-advocate-ct-newport-news-va-23608-11",
       "address": "300 Advocate Ct, Newport News, VA 23608",
       "onMarketDate": "",
       "lastUpdate": "2/14/2026",
@@ -23177,7 +23194,7 @@
       "lng": -90.23168539999999
     },
     {
-      "id": "1110-bailey-ln-benton-il-62812-11",
+      "id": "1110-bailey-ln-benton-il-62812-12",
       "address": "1110 Bailey Ln, Benton, IL 62812",
       "onMarketDate": "5/7/2025",
       "lastUpdate": "11/10/2025",
@@ -23535,7 +23552,7 @@
       "lng": -90.262946
     },
     {
-      "id": "428-w-washington-st-macomb-il-61455-12",
+      "id": "428-w-washington-st-macomb-il-61455-13",
       "address": "428 W Washington St, Macomb, IL 61455",
       "onMarketDate": "9/3/2025",
       "lastUpdate": "11/1/2025",
@@ -23824,7 +23841,7 @@
       "lng": -90.2280344
     },
     {
-      "id": "222-grampian-rd-st-louis-mo-63137-13",
+      "id": "222-grampian-rd-st-louis-mo-63137-14",
       "address": "222 Grampian Rd, St. Louis, MO 63137",
       "onMarketDate": "10/15/2025",
       "lastUpdate": "10/24/2025",
@@ -23994,7 +24011,7 @@
       "lng": -90.2479005
     },
     {
-      "id": "5639-wilborn-dr-saint-louis-mo-63136-14",
+      "id": "5639-wilborn-dr-saint-louis-mo-63136-15",
       "address": "5639 Wilborn Dr, Saint Louis, MO 63136",
       "onMarketDate": "9/17/2025",
       "lastUpdate": "10/13/2026",
@@ -24607,7 +24624,7 @@
       "lng": -90.11135039999999
     },
     {
-      "id": "2421-w-garden-st-peoria-il-61605-15",
+      "id": "2421-w-garden-st-peoria-il-61605-16",
       "address": "2421 W Garden St, Peoria, IL 61605",
       "onMarketDate": "7/16/2025",
       "lastUpdate": "9/29/2025",
@@ -27720,7 +27737,7 @@
       "lng": -89.6148923
     },
     {
-      "id": "1235-e-walnut-st-decatur-il-62526-16",
+      "id": "1235-e-walnut-st-decatur-il-62526-17",
       "address": "1235 E Walnut St, Decatur, IL 62526",
       "onMarketDate": "7/11/2025",
       "lastUpdate": "",
@@ -31326,7 +31343,7 @@
       "lng": -90.26489509999999
     },
     {
-      "id": "1105-shawnee-st-mount-vernon-il-62864-17",
+      "id": "1105-shawnee-st-mount-vernon-il-62864-18",
       "address": "1105 Shawnee St, Mount Vernon, IL 62864",
       "onMarketDate": "",
       "lastUpdate": "",
@@ -31921,7 +31938,7 @@
       "lng": -90.13800909999999
     },
     {
-      "id": "6725-schofield-pl-saint-louis-mo-63133-18",
+      "id": "6725-schofield-pl-saint-louis-mo-63133-19",
       "address": "6725 Schofield Pl, Saint Louis, MO 63133",
       "onMarketDate": "",
       "lastUpdate": "",
@@ -32653,7 +32670,7 @@
       "lng": -90.1931504
     },
     {
-      "id": "3-pohlman-ln-saint-louis-mo-63136-19",
+      "id": "3-pohlman-ln-saint-louis-mo-63136-20",
       "address": "3 Pohlman Ln, Saint Louis, MO 63136",
       "onMarketDate": "",
       "lastUpdate": "11/30/2026",
@@ -33198,7 +33215,7 @@
       "lng": -90.0194786
     },
     {
-      "id": "14-s-beard-st-danville-il-61832-20",
+      "id": "14-s-beard-st-danville-il-61832-21",
       "address": "14 S Beard St, Danville, IL 61832",
       "onMarketDate": "",
       "lastUpdate": "",
@@ -34405,7 +34422,7 @@
       "lng": -76.33330959999999
     },
     {
-      "id": "1127-31st-st-newport-news-va-23607-21",
+      "id": "1127-31st-st-newport-news-va-23607-22",
       "address": "1127 31st St, Newport News, VA 23607",
       "onMarketDate": "",
       "lastUpdate": "",
@@ -34541,7 +34558,7 @@
       "lng": -76.3411186
     },
     {
-      "id": "5338-claxton-ave-saint-louis-mo-63120-22",
+      "id": "5338-claxton-ave-saint-louis-mo-63120-23",
       "address": "5338 Claxton Ave, Saint Louis, MO 63120",
       "onMarketDate": "",
       "lastUpdate": "",
@@ -34592,7 +34609,7 @@
       "lng": -76.56196550000001
     },
     {
-      "id": "108-n-10th-st-suffolk-va-23434-23",
+      "id": "108-n-10th-st-suffolk-va-23434-24",
       "address": "108 N 10th St, Suffolk, VA 23434",
       "onMarketDate": "",
       "lastUpdate": "",
