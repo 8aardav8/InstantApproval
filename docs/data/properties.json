@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:37:18.298819+00:00",
+  "generatedAt": "2026-12-07T22:38:06.241182+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -2459,7 +2459,7 @@
       "id": "1444-e-clay-st-decatur-il-62521",
       "address": "1444 E Clay St Decatur, IL 62521",
       "onMarketDate": "9/25/2026",
-      "lastUpdate": "11/20/2026",
+      "lastUpdate": "12/6/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -2467,7 +2467,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8400137,
       "lng": -88.93715209999999
@@ -2936,7 +2936,7 @@
       "id": "807-w-illinois-st-oblong-il-62449",
       "address": "807 W Illinois St, Oblong IL 62449",
       "onMarketDate": "9/15/2026",
-      "lastUpdate": "9/15/2026",
+      "lastUpdate": "12/6/2026",
       "area": "IL - Rural",
       "down": "$3,000",
       "monthly": "$855",
@@ -2944,7 +2944,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.0029093,
       "lng": -87.917425
