@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:43:23.850154+00:00",
+  "generatedAt": "2026-12-07T22:43:46.863400+00:00",
   "listings": [
     {
       "id": "1015-n-monroe-st-decatur-il-62-522",
@@ -10,9 +10,9 @@
       "down": "$3,000",
       "monthly": "$1,050",
       "picsLink": "https://drive.google.com/drive/folders/1OomtZ5M5nyYWgAwoA8MBLgQZTICL0J9Z?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1.5",
+      "sqft": "1117",
       "status": "Available",
       "livability": 0,
       "lat": 39.8513816,
