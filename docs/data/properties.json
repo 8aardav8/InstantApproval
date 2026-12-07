@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:11:34.383393+00:00",
+  "generatedAt": "2026-12-07T23:12:20.521348+00:00",
   "listings": [
     {
       "id": "400-linden-ave-suffolk-va-23434",
@@ -8,10 +8,10 @@
       "lastUpdate": "12/6",
       "area": "Virginia",
       "down": "$4,000",
-      "monthly": "",
+      "monthly": "$1,095",
       "picsLink": "https://youtu.be/sXBO5dacSLE",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
