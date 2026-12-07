@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:02:53.065145+00:00",
+  "generatedAt": "2026-12-07T23:03:29.945964+00:00",
   "listings": [
     {
       "id": "14557-old-courthouse-way-newport-news-va-23608",
@@ -8379,17 +8379,18 @@
     {
       "id": "655-ivy-ave-newport-news-va-23607",
       "address": "655 Ivy Ave, Newport News, VA 23607",
-      "onMarketDate": "6/22/2026",
-      "lastUpdate": "11/23/2026",
+      "onMarketDate": "12/6/2026",
+      "lastUpdate": "12/6/2026",
       "area": "Virginia",
-      "down": "$3,000",
+      "down": "$2,000",
       "monthly": "$1,250",
-      "picsLink": "https://photos.app.goo.gl/vsJTACUDt6tz4h3W8",
+      "picsLink": "https://drive.google.com/drive/folders/1-WxNKNdQ993YPpXtxdr2UVE_O2bcFVgn",
       "beds": "222",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-07",
       "lat": 36.971678,
       "lng": -76.4107324
     },
