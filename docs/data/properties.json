@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:42:23.788405+00:00",
+  "generatedAt": "2026-12-07T22:43:10.010998+00:00",
   "listings": [
+    {
+      "id": "1015-n-monroe-st-decatur-il-62-522",
+      "address": "1015 N Monroe St Decatur IL 62,522",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1OomtZ5M5nyYWgAwoA8MBLgQZTICL0J9Z?usp=drive_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8513816,
+      "lng": -88.9639095
+    },
     {
       "id": "1760-n-edward-st-decatur-il-62-526",
       "address": "1760 N Edward St Decatur IL 62,526",
