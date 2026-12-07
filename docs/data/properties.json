@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:08:15.226962+00:00",
+  "generatedAt": "2026-12-07T23:09:12.306642+00:00",
   "listings": [
+    {
+      "id": "541-wilson-st-suffolk-va-23434",
+      "address": "541 Wilson St, Suffolk, VA 23434",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$1,500",
+      "monthly": "$750",
+      "picsLink": "https://drive.google.com/drive/folders/1ya494s1lsZif-GI4trG8AjOcuSWYtbxR",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.7262741,
+      "lng": -76.5911184
+    },
     {
       "id": "448-tradd-st-suffolk-va-23434",
       "address": "448 Tradd St, Suffolk, VA 23434",
