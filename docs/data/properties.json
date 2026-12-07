@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:49:16.343123+00:00",
+  "generatedAt": "2026-12-07T22:49:49.006047+00:00",
   "listings": [
     {
       "id": "1545-oklahoma-ave-flint-mi-48-506",
@@ -2272,14 +2272,14 @@
       "id": "718-harrison-st-mt-vernon-il-62864",
       "address": "718 Harrison St Mt. Vernon IL 62864",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "10/19/2026",
+      "lastUpdate": "12/6/2026",
       "area": "IL - Rural",
-      "down": "$3,000",
-      "monthly": "$1,100",
+      "down": "$1,900",
+      "monthly": "$1,900",
       "picsLink": "https://www.dropbox.com/scl/fo/kn86g25rtcld56rtq0qwm/AJ1LXr0RmT98sYc-HCA5tJE?rlkey=8y4aydmwe999jf4fiedl3dlnl&st=2nzqyjug&e=1&dl=0",
       "beds": "2",
       "baths": "1",
-      "sqft": "",
+      "sqft": "920",
       "status": "Available",
       "livability": 0,
       "lat": 38.3193183,
