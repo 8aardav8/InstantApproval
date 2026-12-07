@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:39:23.889995+00:00",
+  "generatedAt": "2026-12-07T22:40:00.107986+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -19743,7 +19743,7 @@
       "id": "623-n-spruce-street-nokomis-il-62075",
       "address": "623 N spruce street Nokomis IL 62075",
       "onMarketDate": "12/19/2025",
-      "lastUpdate": "11/27/2026",
+      "lastUpdate": "12/6/2026",
       "area": "IL - Rural",
       "down": "$750",
       "monthly": "$572",
@@ -19751,7 +19751,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "840",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.3071125,
       "lng": -89.288837
