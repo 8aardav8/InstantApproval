@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:09:45.829871+00:00",
+  "generatedAt": "2026-12-07T23:10:17.492735+00:00",
   "listings": [
     {
       "id": "541-wilson-st-suffolk-va-23434",
@@ -34428,14 +34428,15 @@
       "onMarketDate": "12/6/2026",
       "lastUpdate": "12/6/2026",
       "area": "Virginia",
-      "down": "$8,000",
-      "monthly": "$1,795",
+      "down": "$3,500",
+      "monthly": "$1,300",
       "picsLink": "https://drive.google.com/drive/folders/16HGieOgfdB22nOGdEeQOMINt6sR6MRz0",
       "beds": "",
       "baths": "",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-07",
       "lat": 37.5310181,
       "lng": -76.796336
     },
