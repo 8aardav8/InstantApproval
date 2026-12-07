@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:06:58.021428+00:00",
+  "generatedAt": "2026-12-07T23:07:49.971809+00:00",
   "listings": [
+    {
+      "id": "448-tradd-st-suffolk-va-23434",
+      "address": "448 Tradd St, Suffolk, VA 23434",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$3,000",
+      "monthly": "$1,475",
+      "picsLink": "https://drive.google.com/drive/folders/1i3pQItb3s3WeHBkoI0HCDgRZ6yplGZ9s",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.7224449,
+      "lng": -76.5952753
+    },
     {
       "id": "221-223-225-spruce-st-suffolk-va-23434",
       "address": "221/223/225 Spruce St, Suffolk, VA 23434",
