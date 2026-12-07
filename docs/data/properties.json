@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T04:19:39.291880+00:00",
+  "generatedAt": "2026-12-07T08:52:42.660045+00:00",
   "listings": [
     {
       "id": "431-n-21st-st-east-st-louis-il-62205",
@@ -559,7 +559,6 @@
       "sqft": "",
       "status": "Sold",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 37.7295585,
       "lng": -88.5437366
     },
@@ -1243,7 +1242,6 @@
       "sqft": "936",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 39.8515167,
       "lng": -88.9666599
     },
@@ -1278,7 +1276,6 @@
       "sqft": "792",
       "status": "Sold",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 39.8744419,
       "lng": -88.94911119999999
     },
@@ -2420,7 +2417,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 39.8400137,
       "lng": -88.93715209999999
     },
@@ -2438,7 +2434,6 @@
       "sqft": "",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 39.3085461,
       "lng": -89.2818485
     },
@@ -6581,7 +6576,6 @@
       "sqft": "816",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.6253463,
       "lng": -90.08895919999999
     },
@@ -6633,7 +6627,6 @@
       "sqft": "928",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 40.6839298,
       "lng": -89.6145215
     },
@@ -6668,7 +6661,6 @@
       "sqft": "776",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-23",
       "lat": 40.6674076,
       "lng": -89.6319576
     },
@@ -7132,7 +7124,6 @@
       "sqft": "738",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.7069186,
       "lng": -90.25444569999999
     },
@@ -7885,7 +7876,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.6961536,
       "lng": -90.27947680000001
     },
@@ -8738,7 +8728,6 @@
       "sqft": "880",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.7371839,
       "lng": -90.3154249
     },
@@ -18537,7 +18526,6 @@
       "sqft": "720",
       "status": "Sold",
       "livability": 3,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.6897163,
       "lng": -90.290584
     },
@@ -24135,7 +24123,6 @@
       "sqft": "1000",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-11-23",
       "lat": 38.6886335,
       "lng": -90.29179309999999
     },
