@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:52:29.812629+00:00",
+  "generatedAt": "2026-12-07T22:53:16.386201+00:00",
   "listings": [
+    {
+      "id": "710-hamilton-ave-portsmouth-va-23707",
+      "address": "710 Hamilton Ave, Portsmouth, VA 23707",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1KqCXfu8ckD-sT_R4AWVZeoUwjABnEz3f",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.8422622,
+      "lng": -76.3401572
+    },
     {
       "id": "1127-26th-st-newport-news-va-23607",
       "address": "1127 26th St, Newport News, VA 23607",
