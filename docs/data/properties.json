@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:16:39.929622+00:00",
+  "generatedAt": "2026-12-07T22:17:23.678991+00:00",
   "listings": [
+    {
+      "id": "327-cooper-ave-johnstown-pa-15-906",
+      "address": "327 Cooper Ave Johnstown PA 15,906",
+      "onMarketDate": "12/4/2026",
+      "lastUpdate": "12/4/2026",
+      "area": "PA",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1uuctZjSWCCp7eG09tw_nOyq1QwZo7brF?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.3565425,
+      "lng": -78.9372053
+    },
     {
       "id": "431-n-21st-st-east-st-louis-il-62205",
       "address": "431 N 21st St, East St Louis, IL 62205",
