@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:40:43.819925+00:00",
+  "generatedAt": "2026-12-07T22:41:20.494318+00:00",
   "listings": [
+    {
+      "id": "1760-n-edward-st-decatur-il-62-526",
+      "address": "1760 N Edward St Decatur IL 62,526",
+      "onMarketDate": "12/6/2026",
+      "lastUpdate": "12/6/2026",
+      "area": "IL - Decatur",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1Uqrx3g3vq1kpb5ryKJ0kfJf621GLeZp6?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8605809,
+      "lng": -88.96050129999999
+    },
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
       "address": "1516 Spruce St, Ashland, Pa 17921 Ashland PA 17,921",
