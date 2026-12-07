@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:34:47.414626+00:00",
+  "generatedAt": "2026-12-07T22:35:21.886656+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -209,16 +209,17 @@
       "id": "1637-east-prairie-street-decatur-il-62-521",
       "address": "1637 East Prairie Street Decatur IL 62,521",
       "onMarketDate": "11/27/2026",
-      "lastUpdate": "11/27/2026",
+      "lastUpdate": "12/4/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
-      "monthly": "$1,000",
+      "monthly": "$955",
       "picsLink": "https://drive.google.com/drive/folders/1_XBPO-0iSVZBTTrbvcwe2gz6aoebSdg9?usp=drive_link",
       "beds": "3",
       "baths": "1",
       "sqft": "973",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-07",
       "lat": 39.8427894,
       "lng": -88.93449849999999
     },
