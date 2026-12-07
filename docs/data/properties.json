@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:15:50.764035+00:00",
+  "generatedAt": "2026-12-07T23:16:30.097154+00:00",
   "listings": [
+    {
+      "id": "1240-myrtle-ave-danville-va-24540",
+      "address": "1240 Myrtle Ave, Danville, VA 24540",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$3,000",
+      "monthly": "$1,175",
+      "picsLink": "https://drive.google.com/drive/folders/1XU1pYONuKtkBl-SOfwmxXWH3ieNxI3wL",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.6031208,
+      "lng": -79.38572529999999
+    },
     {
       "id": "312-hollywood-ave-suffolk-va-23434",
       "address": "312 Hollywood Ave, Suffolk, VA 23434",
