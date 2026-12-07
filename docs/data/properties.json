@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-07T23:05:20.860621+00:00",
+  "generatedAt": "2026-12-07T23:05:53.178869+00:00",
   "listings": [
     {
       "id": "221-223-225-spruce-st-suffolk-va-23434",
       "address": "221/223/225 Spruce St, Suffolk, VA 23434",
-      "onMarketDate": "",
-      "lastUpdate": "",
-      "area": "",
-      "down": "",
-      "monthly": "",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$5,000",
+      "monthly": "$1,850",
       "picsLink": "https://drive.google.com/drive/folders/1kmQtJD4DHuQ1k9W9Foe_hGlvRG0MqEq7",
       "beds": "",
       "baths": "",
