@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:59:05.726631+00:00",
+  "generatedAt": "2026-12-07T23:00:19.068807+00:00",
   "listings": [
+    {
+      "id": "5254-mary-ln-williamsburg-va-23188",
+      "address": "5254 Mary Ln, Williamsburg, VA 23188",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/15drIsbHbokuReR7tmDvYc0RJk3OProNl",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.3106398,
+      "lng": -76.73833479999999
+    },
     {
       "id": "300-advocate-ct-newport-news-va-23608",
       "address": "300 Advocate Ct, Newport News, VA 23608",
