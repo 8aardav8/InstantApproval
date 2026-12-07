@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:46:56.383684+00:00",
+  "generatedAt": "2026-12-07T22:47:36.303291+00:00",
   "listings": [
+    {
+      "id": "1545-oklahoma-ave-flint-mi-48-506",
+      "address": "1545 Oklahoma Ave Flint MI 48,506",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.icloud.com/shared/album/02erdVhaXE0eRjK7sVcbcj9_g",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 43.042432,
+      "lng": -83.67112449999999
+    },
     {
       "id": "1015-n-monroe-st-decatur-il-62-522",
       "address": "1015 N Monroe St Decatur IL 62,522",
