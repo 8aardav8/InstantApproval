@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:17:23.678991+00:00",
+  "generatedAt": "2026-12-07T22:17:45.444576+00:00",
   "listings": [
     {
       "id": "327-cooper-ave-johnstown-pa-15-906",
@@ -7,11 +7,11 @@
       "onMarketDate": "12/4/2026",
       "lastUpdate": "12/4/2026",
       "area": "PA",
-      "down": "",
-      "monthly": "",
+      "down": "$1,500",
+      "monthly": "$450",
       "picsLink": "https://drive.google.com/drive/folders/1uuctZjSWCCp7eG09tw_nOyq1QwZo7brF?usp=sharing",
-      "beds": "",
-      "baths": "",
+      "beds": "3",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
