@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:58:04.561248+00:00",
+  "generatedAt": "2026-12-07T22:59:05.726631+00:00",
   "listings": [
     {
       "id": "300-advocate-ct-newport-news-va-23608",
@@ -9,9 +9,9 @@
       "area": "Virginia",
       "down": "$6,000",
       "monthly": "$1,799",
-      "picsLink": "",
-      "beds": "",
-      "baths": "",
+      "picsLink": "https://drive.google.com/drive/folders/17eR0imhTI4AZWXlP5s43BrHewNySm79p",
+      "beds": "2",
+      "baths": "1.5",
       "sqft": "",
       "status": "Available",
       "livability": 0,
