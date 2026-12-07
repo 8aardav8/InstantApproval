@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:35:55.356802+00:00",
+  "generatedAt": "2026-12-07T22:36:45.906518+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -29220,7 +29220,7 @@
       "id": "1926-n-monroe-st-decatur-il-62526",
       "address": "1926 N Monroe St, Decatur, IL 62526",
       "onMarketDate": "11/19/2026",
-      "lastUpdate": "11/19/2026",
+      "lastUpdate": "12/5/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
       "monthly": "$750",
@@ -29228,7 +29228,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "816",
-      "status": "Sold",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8619454,
       "lng": -88.9636003
