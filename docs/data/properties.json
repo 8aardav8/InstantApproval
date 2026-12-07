@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:34:21.741583+00:00",
+  "generatedAt": "2026-12-07T22:34:47.414626+00:00",
   "listings": [
     {
       "id": "1516-spruce-st-ashland-pa-17921-ashland-pa-17-921",
@@ -5936,13 +5936,14 @@
       "lastUpdate": "12/4/2026",
       "area": "IL - Decatur",
       "down": "$1,000",
-      "monthly": "$725",
+      "monthly": "$650",
       "picsLink": "https://drive.google.com/file/d/1FJF3nSUXhYOilFG9BRtm62EYVgjiYQh-/view?usp=sharing",
       "beds": "2",
       "baths": "1",
-      "sqft": "",
+      "sqft": "980",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-07",
       "lat": 39.84404019999999,
       "lng": -88.91539639999999
     },
