@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:04:24.417602+00:00",
+  "generatedAt": "2026-12-07T23:05:20.860621+00:00",
   "listings": [
+    {
+      "id": "221-223-225-spruce-st-suffolk-va-23434",
+      "address": "221/223/225 Spruce St, Suffolk, VA 23434",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1kmQtJD4DHuQ1k9W9Foe_hGlvRG0MqEq7",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.723409,
+      "lng": -76.5796931
+    },
     {
       "id": "14557-old-courthouse-way-newport-news-va-23608",
       "address": "14557 Old Courthouse Way, Newport News, VA 23608",
