@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T22:41:20.494318+00:00",
+  "generatedAt": "2026-12-07T22:41:52.517389+00:00",
   "listings": [
     {
       "id": "1760-n-edward-st-decatur-il-62-526",
@@ -7,12 +7,12 @@
       "onMarketDate": "12/6/2026",
       "lastUpdate": "12/6/2026",
       "area": "IL - Decatur",
-      "down": "",
-      "monthly": "",
+      "down": "$1,000",
+      "monthly": "$795",
       "picsLink": "https://drive.google.com/drive/folders/1Uqrx3g3vq1kpb5ryKJ0kfJf621GLeZp6?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "1181",
       "status": "Available",
       "livability": 0,
       "lat": 39.8605809,
