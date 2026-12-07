@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T22:22:39.153735+00:00",
+  "generatedAt": "2026-12-07T22:23:23.157092+00:00",
   "listings": [
+    {
+      "id": "422-w-thomas-st-danville-va-24-540",
+      "address": "422 W Thomas St Danville VA 24,540",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.5990949,
+      "lng": -79.389952
+    },
     {
       "id": "327-cooper-ave-johnstown-pa-15-906",
       "address": "327 Cooper Ave Johnstown PA 15,906",
