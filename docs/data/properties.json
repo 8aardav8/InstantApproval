@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:01:34.552506+00:00",
+  "generatedAt": "2026-12-07T23:02:16.537536+00:00",
   "listings": [
+    {
+      "id": "14557-old-courthouse-way-newport-news-va-23608",
+      "address": "14557 Old Courthouse Way, Newport News, VA 23608",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1XTfKliHfP92xxaxSSEMrds2my6vb4FOu",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.1363279,
+      "lng": -76.5388431
+    },
     {
       "id": "5254-mary-ln-williamsburg-va-23188",
       "address": "5254 Mary Ln, Williamsburg, VA 23188",
