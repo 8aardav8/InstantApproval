@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:02:31.196236+00:00",
+  "generatedAt": "2026-12-07T23:02:53.065145+00:00",
   "listings": [
     {
       "id": "14557-old-courthouse-way-newport-news-va-23608",
@@ -10,8 +10,8 @@
       "down": "$6,000",
       "monthly": "$1,799",
       "picsLink": "https://drive.google.com/drive/folders/1XTfKliHfP92xxaxSSEMrds2my6vb4FOu",
-      "beds": "",
-      "baths": "",
+      "beds": "3",
+      "baths": "1.5",
       "sqft": "",
       "status": "Available",
       "livability": 0,
@@ -8388,7 +8388,7 @@
       "beds": "222",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 36.971678,
       "lng": -76.4107324
