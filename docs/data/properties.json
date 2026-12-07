@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-07T23:17:35.018445+00:00",
+  "generatedAt": "2026-12-07T23:18:15.780426+00:00",
   "listings": [
+    {
+      "id": "203-girard-st-danville-va-24540",
+      "address": "203 Girard St, Danville, VA 24540",
+      "onMarketDate": "12/6",
+      "lastUpdate": "12/6",
+      "area": "Virginia",
+      "down": "$4,000",
+      "monthly": "$1,250",
+      "picsLink": "https://photos.app.goo.gl/GJV2VqaqWWTUzPLx7",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.5994155,
+      "lng": -79.3779577
+    },
     {
       "id": "1240-myrtle-ave-danville-va-24540",
       "address": "1240 Myrtle Ave, Danville, VA 24540",
