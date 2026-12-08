@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:30:26.382030+00:00",
+  "generatedAt": "2026-12-08T17:28:36.054349+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -34005,16 +34005,17 @@
       "id": "2726-belt-ave-saint-louis-mo-63112",
       "address": "2726 Belt Ave, Saint Louis, MO 63112",
       "onMarketDate": "9/9/2026",
-      "lastUpdate": "10/16/2026",
+      "lastUpdate": "12/7/2026",
       "area": "MO - St. Louis",
       "down": "$1,000",
-      "monthly": "$625",
+      "monthly": "$550",
       "picsLink": "https://share.icloud.com/photos/0257r5HpoTCHHhPewBS_oHh9g",
       "beds": "1",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 38.6743933,
       "lng": -90.2687369
     },
