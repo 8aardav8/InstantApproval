@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-08T22:29:12.939382+00:00",
+  "generatedAt": "2026-12-08T22:29:56.078035+00:00",
   "listings": [
+    {
+      "id": "2107-w-wiswall-st-peoria-il-61605",
+      "address": "2107 W Wiswall St, Peoria, IL 61605",
+      "onMarketDate": "12/7/2026",
+      "lastUpdate": "12/7/2026",
+      "area": "IL - Peoria",
+      "down": "$2,000",
+      "monthly": "$975",
+      "picsLink": "https://drive.google.com/file/d/1hK-W9HJFzKNbALFcNrOUr81PX-l0EorG/view?usp=drive_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.6806576,
+      "lng": -89.62655339999999
+    },
     {
       "id": "17352-pittman-rd-boykins-va-23827",
       "address": "17352 Pittman Rd, Boykins, VA 23827",
