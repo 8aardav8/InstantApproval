@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:25:01.938665+00:00",
+  "generatedAt": "2026-12-08T22:25:40.180063+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -686,16 +686,17 @@
       "id": "1314-n-maple-ave-decatur-il-62-526",
       "address": "1314 N Maple Ave Decatur IL 62,526",
       "onMarketDate": "11/22/2026",
-      "lastUpdate": "11/22/2026",
+      "lastUpdate": "12/7/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
-      "monthly": "$835",
+      "down": "$1,500",
+      "monthly": "$815",
       "picsLink": "https://photos.app.goo.gl/zvy8QsZdj6VkvRcf7",
       "beds": "2",
       "baths": "1",
       "sqft": "776",
       "status": "Available",
       "livability": null,
+      "priceReducedOn": "2026-12-08",
       "lat": 39.8550824,
       "lng": -88.966605
     },
