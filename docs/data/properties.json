@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:29:56.078035+00:00",
+  "generatedAt": "2026-12-08T22:30:27.070778+00:00",
   "listings": [
     {
       "id": "2107-w-wiswall-st-peoria-il-61605",
@@ -10,9 +10,9 @@
       "down": "$2,000",
       "monthly": "$975",
       "picsLink": "https://drive.google.com/file/d/1hK-W9HJFzKNbALFcNrOUr81PX-l0EorG/view?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "1408",
       "status": "Available",
       "livability": 0,
       "lat": 40.6806576,
