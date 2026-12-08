@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:21:33.557883+00:00",
+  "generatedAt": "2026-12-08T22:25:01.938665+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -958,16 +958,17 @@
       "id": "204-s-5th-avenue-canton-il-61520",
       "address": "204 S 5th Avenue Canton IL 61520",
       "onMarketDate": "11/13/2026",
-      "lastUpdate": "11/13/2026",
+      "lastUpdate": "12/7/2026",
       "area": "IL - Rural",
-      "down": "$3,000",
-      "monthly": "$900",
+      "down": "$2,500",
+      "monthly": "$800",
       "picsLink": "https://drive.google.com/drive/folders/1DIK-ZPb3byuHDZrZ8o3kaZZpUa0CYgRZ?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "976",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 40.5532517,
       "lng": -90.0277256
     },
