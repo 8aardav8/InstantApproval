@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:25:40.180063+00:00",
+  "generatedAt": "2026-12-08T22:26:18.679280+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -635,16 +635,17 @@
       "id": "810-s-franklin-st-decatur-il-62-521",
       "address": "810 S Franklin St Decatur IL 62,521",
       "onMarketDate": "11/23/2026",
-      "lastUpdate": "11/23/2026",
+      "lastUpdate": "12/7/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
-      "monthly": "$450",
+      "down": "$1,500",
+      "monthly": "$425",
       "picsLink": "https://drive.google.com/drive/folders/1RUHWkYmQHaj3HdlfPSWuStCz9FuPIzjJ",
       "beds": "2",
       "baths": "1",
       "sqft": "872",
       "status": "Available",
       "livability": null,
+      "priceReducedOn": "2026-12-08",
       "lat": 39.8328469,
       "lng": -88.9525453
     },
