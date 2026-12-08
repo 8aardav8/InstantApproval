@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T23:20:22.193575+00:00",
+  "generatedAt": "2026-12-08T02:33:56.301616+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -21377,17 +21377,17 @@
       "id": "2123-rosebud-hillsdale-mo-63121",
       "address": "2123 Rosebud, Hillsdale, MO 63121",
       "onMarketDate": "9/25/2025",
-      "lastUpdate": "11/24/2026",
+      "lastUpdate": "12/7/2026",
       "area": "MO - St. Louis",
-      "down": "$1,250",
-      "monthly": "$675",
+      "down": "$1,000",
+      "monthly": "$625",
       "picsLink": "https://drive.google.com/drive/folders/1UKprkbTIqep3dkB96RvBiM38uBNc6uZf",
       "beds": "1",
       "baths": "1.5",
       "sqft": "704",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-11-24",
+      "priceReducedOn": "2026-12-07",
       "lat": 38.6878146,
       "lng": -90.2902709
     },
