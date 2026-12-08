@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:20:50.473105+00:00",
+  "generatedAt": "2026-12-08T22:21:33.557883+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -975,16 +975,17 @@
       "id": "1921-e-edwards-street-springfield-il-62-703",
       "address": "1921 E Edwards Street Springfield IL 62,703",
       "onMarketDate": "11/12/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "12/7/2026",
       "area": "IL - Rural",
       "down": "$3,000",
-      "monthly": "$1,200",
+      "monthly": "$1,150",
       "picsLink": "https://drive.google.com/drive/folders/1sLj_LAYLJusutdbFbXsscoLhWB1sff8w?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "1500",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 39.7960404,
       "lng": -89.6283356
     },
