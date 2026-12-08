@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T09:03:36.351629+00:00",
+  "generatedAt": "2026-12-08T09:15:37.157626+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -27233,16 +27233,17 @@
       "id": "6582-saint-louis-ave-saint-louis-mo-63121",
       "address": "6582 Saint Louis Ave, Saint Louis, MO 63121",
       "onMarketDate": "8/28/2026",
-      "lastUpdate": "10/16/2026",
+      "lastUpdate": "12/7/2026",
       "area": "MO - St. Louis",
       "down": "$1,000",
-      "monthly": "$625",
+      "monthly": "$600",
       "picsLink": "https://photos.app.goo.gl/ooN6hC8Vk28wf7Eu8",
       "beds": "2",
       "baths": "1",
       "sqft": "640",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-08",
       "lat": 38.6865438,
       "lng": -90.2906521
     },
