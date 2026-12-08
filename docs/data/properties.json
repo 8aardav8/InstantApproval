@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T06:06:28.810935+00:00",
+  "generatedAt": "2026-12-08T06:25:53.765593+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -7352,16 +7352,17 @@
       "id": "4546-pope-ave-st-louis-mo-63115",
       "address": "4546 Pope Ave, St. Louis, MO 63115",
       "onMarketDate": "2/7/2026",
-      "lastUpdate": "11/21/2026",
+      "lastUpdate": "12/7/2026",
       "area": "MO - St. Louis",
       "down": "$1,000",
-      "monthly": "$485",
+      "monthly": "$450",
       "picsLink": "https://photos.app.goo.gl/8Ghv6nTMPLF6yeF99",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-08",
       "lat": 38.6783088,
       "lng": -90.22924019999999
     },
