@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:32:56.804199+00:00",
+  "generatedAt": "2026-12-08T22:33:55.822371+00:00",
   "listings": [
     {
       "id": "211-n-seba-st-hurst-il-62949",
@@ -2548,16 +2548,17 @@
       "id": "718-harrison-st-mt-vernon-il-62864",
       "address": "718 Harrison St Mt. Vernon IL 62864",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/7/2026",
+      "lastUpdate": "12/8/2026",
       "area": "IL - Rural",
       "down": "$1,900",
-      "monthly": "$1,900",
+      "monthly": "$975",
       "picsLink": "https://www.dropbox.com/scl/fo/kn86g25rtcld56rtq0qwm/AJ1LXr0RmT98sYc-HCA5tJE?rlkey=8y4aydmwe999jf4fiedl3dlnl&st=2nzqyjug&e=1&dl=0",
       "beds": "2",
       "baths": "1",
       "sqft": "920",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 38.3193183,
       "lng": -88.9000767
     },
@@ -3042,7 +3043,7 @@
       "id": "234-home-ave-decatur-il-62522",
       "address": "234 Home Ave Decatur IL 62522",
       "onMarketDate": "9/21/2026",
-      "lastUpdate": "10/29/2026",
+      "lastUpdate": "12/8/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$955",
@@ -3050,7 +3051,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "960",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8429905,
       "lng": -88.97049450000002
