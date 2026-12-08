@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:16:50.797805+00:00",
+  "generatedAt": "2026-12-08T06:06:14.558075+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -1308,7 +1308,6 @@
       "sqft": "1124",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-24",
       "lat": 39.8604886,
       "lng": -88.9595575
     },
@@ -2127,7 +2126,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-24",
       "lat": 38.0196268,
       "lng": -89.2443861
     },
@@ -5195,7 +5193,6 @@
       "sqft": "926",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-11-24",
       "lat": 39.8633379,
       "lng": -88.96252659999999
     },
@@ -7212,7 +7209,6 @@
       "sqft": "",
       "status": "Pending",
       "livability": 2,
-      "priceReducedOn": "2026-11-24",
       "lat": 38.71739720000001,
       "lng": -90.2590575
     },
@@ -7492,7 +7488,7 @@
       "id": "1333-walton-ave-saint-louis-mo-63113",
       "address": "1333 Walton Ave, Saint Louis, MO 63113",
       "onMarketDate": "8/26/2024",
-      "lastUpdate": "11/21/2026",
+      "lastUpdate": "12/7/2026",
       "area": "MO - St. Louis",
       "down": "$4,200",
       "monthly": "$0",
@@ -8117,7 +8113,6 @@
       "sqft": "",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-11-24",
       "lat": 33.5273552,
       "lng": -86.8778403
     },
@@ -24758,7 +24753,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-11-24",
       "lat": 38.7006293,
       "lng": -90.26086869999999
     },
