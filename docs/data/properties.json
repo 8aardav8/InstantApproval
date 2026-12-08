@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:20:07.886197+00:00",
+  "generatedAt": "2026-12-08T22:20:50.473105+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -1079,14 +1079,15 @@
       "onMarketDate": "11/10/2026",
       "lastUpdate": "11/10/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
-      "monthly": "$875",
+      "down": "$1,500",
+      "monthly": "$850",
       "picsLink": "https://drive.google.com/drive/folders/1eoqG3KR15QyAmIt4MSK18qZ5hAmtUIC9?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "826",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 39.8387183,
       "lng": -88.933973
     },
@@ -1659,7 +1660,7 @@
       "onMarketDate": "10/25/2026",
       "lastUpdate": "12/7/2026",
       "area": "IL - Peoria",
-      "down": "$3,000",
+      "down": "$2,500",
       "monthly": "$800",
       "picsLink": "https://drive.google.com/drive/folders/1Wgp083tXlYH7B5DQr5qFhDzwwGYMYtm3?usp=drive_link",
       "beds": "2",
@@ -1667,6 +1668,7 @@
       "sqft": "792",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 40.6676312,
       "lng": -89.6402595
     },
