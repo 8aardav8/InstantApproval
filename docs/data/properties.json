@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T22:26:18.679280+00:00",
+  "generatedAt": "2026-12-08T22:26:59.223391+00:00",
   "listings": [
     {
       "id": "17352-pittman-rd-boykins-va-23827",
@@ -6965,16 +6965,17 @@
       "id": "422-s-louisa-st-peoria-il-61605",
       "address": "422 S Louisa St, Peoria, IL 61605",
       "onMarketDate": "12/1/2025",
-      "lastUpdate": "11/22/2026",
+      "lastUpdate": "12/7/2026",
       "area": "IL - Peoria",
       "down": "$1,000",
-      "monthly": "$365",
+      "monthly": "$350",
       "picsLink": "https://photos.app.goo.gl/uQ8iNE9QxChUzWRD8",
       "beds": "2",
       "baths": "1.5",
       "sqft": "928",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-08",
       "lat": 40.6839298,
       "lng": -89.6145215
     },
