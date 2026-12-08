@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-08T22:31:50.868429+00:00",
+  "generatedAt": "2026-12-08T22:32:23.898239+00:00",
   "listings": [
+    {
+      "id": "211-n-seba-st-hurst-il-62949",
+      "address": "211 N Seba St, Hurst, IL 62949",
+      "onMarketDate": "12/8/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1ELORfbyQqI3FeJztm_MSLf1YhHQKUdu9?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.8325922,
+      "lng": -89.1431387
+    },
     {
       "id": "2107-w-wiswall-st-peoria-il-61605",
       "address": "2107 W Wiswall St, Peoria, IL 61605",
