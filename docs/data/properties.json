@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:09:51.218116+00:00",
+  "generatedAt": "2026-12-09T22:10:36.645438+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -498,16 +498,17 @@
       "id": "1733-polly-st-flint-mi-48-505",
       "address": "1733 Polly St Flint MI 48,505",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/8/2026",
       "area": "MI",
-      "down": "$2,500",
-      "monthly": "$850",
+      "down": "$1,500",
+      "monthly": "$750",
       "picsLink": "https://share.icloud.com/photos/045Rpu7OiN2Q6M8leVVCjV7ug",
       "beds": "2",
       "baths": "1",
       "sqft": "768",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-09",
       "lat": 43.0738659,
       "lng": -83.66831049999999
     },
