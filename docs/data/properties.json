@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:08:03.240948+00:00",
+  "generatedAt": "2026-12-09T22:08:33.292892+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -10,9 +10,9 @@
       "down": "$3,000",
       "monthly": "$950",
       "picsLink": "https://drive.google.com/drive/folders/113vyAHv6qlXTIRa4YdZJVI7ZFAs7tJar",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "2",
+      "sqft": "888",
       "status": "Available",
       "livability": 0,
       "lat": 38.708809,
@@ -2821,7 +2821,7 @@
       "id": "524-albert-st-nokomis-il-62075",
       "address": "524 Albert St Nokomis, IL 62075",
       "onMarketDate": "9/25/2026",
-      "lastUpdate": "11/24/2026",
+      "lastUpdate": "12/8/2026",
       "area": "IL - Rural",
       "down": "$3,000",
       "monthly": "$995",
@@ -2829,7 +2829,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.3085461,
       "lng": -89.2818485
