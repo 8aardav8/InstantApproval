@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:13:24.427625+00:00",
+  "generatedAt": "2026-12-09T22:14:09.953958+00:00",
   "listings": [
     {
       "id": "657-s-14th-st-saginaw-mi-48601",
@@ -192,7 +192,7 @@
       "id": "448-tradd-st-suffolk-va-23434",
       "address": "448 Tradd St, Suffolk, VA 23434",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/8/2026",
       "area": "Virginia",
       "down": "$3,000",
       "monthly": "$1,475",
@@ -200,7 +200,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 36.7224449,
       "lng": -76.5952753
@@ -260,7 +260,7 @@
       "id": "300-advocate-ct-newport-news-va-23608",
       "address": "300 Advocate Ct, Newport News, VA 23608",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/8/2026",
       "area": "Virginia",
       "down": "$6,000",
       "monthly": "$1,799",
@@ -268,7 +268,7 @@
       "beds": "2",
       "baths": "1.5",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 37.137426,
       "lng": -76.53784379999999
@@ -10394,7 +10394,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "870",
-      "status": "Sold",
+      "status": "Available",
       "livability": 2,
       "lat": 38.7111379,
       "lng": -90.1268343
