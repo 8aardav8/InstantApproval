@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:08:33.292892+00:00",
+  "generatedAt": "2026-12-09T22:09:14.731465+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -43,7 +43,7 @@
       "area": "IL - Peoria",
       "down": "$2,000",
       "monthly": "$975",
-      "picsLink": "https://drive.google.com/file/d/1hK-W9HJFzKNbALFcNrOUr81PX-l0EorG/view?usp=drive_link",
+      "picsLink": "https://drive.google.com/drive/folders/1OMYWAGZnONs_JhsPvk2KwImdMP_pTU_b",
       "beds": "3",
       "baths": "1",
       "sqft": "1408",
@@ -28791,7 +28791,7 @@
       "id": "1375-n-maple-ave-decatur-il-62526",
       "address": "1375 N Maple Ave, Decatur, IL 62526",
       "onMarketDate": "11/8/2026",
-      "lastUpdate": "11/11/2026",
+      "lastUpdate": "12/8/2026",
       "area": "IL - Decatur",
       "down": "$4,000",
       "monthly": "$1,200",
@@ -28799,7 +28799,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "1512",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8555832,
       "lng": -88.96701619999999
