@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-09T22:07:22.731948+00:00",
+  "generatedAt": "2026-12-09T22:08:03.240948+00:00",
   "listings": [
+    {
+      "id": "5516-acme-ave-saint-louis-mo-63136",
+      "address": "5516 Acme Ave., Saint Louis, MO 63136",
+      "onMarketDate": "12/8/2026",
+      "lastUpdate": "12/8/2026",
+      "area": "MO - St. Louis",
+      "down": "$3,000",
+      "monthly": "$950",
+      "picsLink": "https://drive.google.com/drive/folders/113vyAHv6qlXTIRa4YdZJVI7ZFAs7tJar",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.708809,
+      "lng": -90.2591236
+    },
     {
       "id": "211-n-seba-st-hurst-il-62949",
       "address": "211 N Seba St, Hurst, IL 62949",
