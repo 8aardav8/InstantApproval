@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:11:39.444153+00:00",
+  "generatedAt": "2026-12-09T22:12:22.325632+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -18754,17 +18754,18 @@
     {
       "id": "1061-w-decatur-st-decatur-il-62522",
       "address": "1061 W Decatur St, Decatur, IL 62522",
-      "onMarketDate": "7/7/2025",
+      "onMarketDate": "12/8/2026",
       "lastUpdate": "12/8/2026",
       "area": "IL - Decatur",
-      "down": "$1,300",
-      "monthly": "$525",
+      "down": "$1,000",
+      "monthly": "$500",
       "picsLink": "https://photos.app.goo.gl/EtyJvUCr9buPn6Zv5",
       "beds": "2",
       "baths": "1",
       "sqft": "828",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-09",
       "lat": 39.8378704,
       "lng": -88.971362
     },
