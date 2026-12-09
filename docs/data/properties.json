@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:09:14.731465+00:00",
+  "generatedAt": "2026-12-09T22:09:51.218116+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -2344,16 +2344,17 @@
       "id": "4228-johnson-ct-jackson-ms-39209",
       "address": "4228 Johnson Ct. Jackson ,MS 39209",
       "onMarketDate": "10/8/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/8/2026",
       "area": "MS",
-      "down": "$3,000",
-      "monthly": "$1,067",
+      "down": "$2,500",
+      "monthly": "$995",
       "picsLink": "https://drive.google.com/drive/folders/1FuhSffTVxBTf7kBdYN9Yxk34ntYAxVN0",
       "beds": "3",
       "baths": "2",
       "sqft": "1683",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-09",
       "lat": 32.3282376,
       "lng": -90.23693589999999
     },
