@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T00:40:08.174591+00:00",
+  "generatedAt": "2026-12-09T06:15:20.139312+00:00",
   "listings": [
     {
       "id": "211-n-seba-st-hurst-il-62949",
@@ -4843,7 +4843,6 @@
       "sqft": "1050",
       "status": "Sold",
       "livability": 0,
-      "priceReducedOn": "2026-11-25",
       "lat": 39.8423253,
       "lng": -88.9319474
     },
