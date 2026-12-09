@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T22:10:36.645438+00:00",
+  "generatedAt": "2026-12-09T22:11:09.161070+00:00",
   "listings": [
     {
       "id": "5516-acme-ave-saint-louis-mo-63136",
@@ -18763,7 +18763,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "828",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8378704,
       "lng": -88.971362
@@ -26616,7 +26616,7 @@
       "id": "5338-claxton-ave-saint-louis-mo-63120",
       "address": "5338 Claxton Ave, Saint Louis, MO 63120",
       "onMarketDate": "8/11/2025",
-      "lastUpdate": "10/23/2026",
+      "lastUpdate": "12/8/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$1,195",
