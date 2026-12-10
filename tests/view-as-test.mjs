@@ -68,6 +68,6 @@ eq('Reserve treats the pass as signed out', r.status, r2.status);
 r = await call('/sync-visitor', { favoriteChanges: [{ address: '9 Y Ave', action: 'add' }] }, { 'X-IAH-Session': realSession(), 'X-IAH-View-Only': '1' });
 eq('a forged view-only header can\'t change a real visit', favs(), '12 X St | 9 Y Ave');
 const forged = (() => { const p = b64(JSON.stringify({ p: ANN, exp: Date.now() + 3600e3, ro: 1 })); return `${p}.${createHmac('sha256', `${SECRET}:session-v1`).update(p).digest('base64url')}`; })();
-eq('a pass signed with the wrong key is not a view pass', (await call('/my-info', {}, { 'X-IAH-Session': forged.replace(/.$/, 'A') })).status, 401);
+eq('a pass signed with the wrong key is not a view pass', (await call('/my-info', {}, { 'X-IAH-Session': forged.replace(/.$/, (c) => (c === 'A' ? 'Q' : 'A')) })).status, 401);
 console.log(fail ? `\n${fail} failed` : '\nall passed');
 process.exit(fail ? 1 : 0);

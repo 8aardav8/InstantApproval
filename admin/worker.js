@@ -1,5 +1,6 @@
 import { createReserve } from "./reserve.js";
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
+import { followupTarget } from "./followups.js";
 import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow } from "./layout.js";
 // Instant-Approval Home Financing -- Admin API + Login-Gate Lead Capture
 // (Cloudflare Worker)
@@ -6308,12 +6309,12 @@ async function handleQuoTriageWebhook(request, env) {
   if (row) {
     try {
       const accessToken = await getSheetsAccessToken(env);
-      const range = encodeURIComponent("Pending Follow-ups!A:G");
-      const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${DB_SHEET_ID}/values/${range}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+      const target = await followupTarget(DB_SHEET_ID, accessToken, [nowIso(), ...row]);
+      const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${DB_SHEET_ID}/values/${encodeURIComponent(target.range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
       const appendRes = await fetch(appendUrl, {
         method: "POST",
         headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ values: [[nowIso(), ...row]] }),
+        body: JSON.stringify({ values: [target.row] }),
       });
       if (!appendRes.ok) {
         // Log-and-continue, not throw -- Quo doesn't need a 500 for this;
