@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:22:39.080331+00:00",
+  "generatedAt": "2026-12-10T22:23:18.225105+00:00",
   "listings": [
     {
       "id": "6019-emma-ave-saint-louis-mo-63136",
@@ -7,12 +7,12 @@
       "onMarketDate": "12/9/2026",
       "lastUpdate": "12/9/2026",
       "area": "MO - St. Louis",
-      "down": "",
-      "monthly": "",
+      "down": "$2,500",
+      "monthly": "$900",
       "picsLink": "https://drive.google.com/drive/folders/11xKNARxg25iamIAHc_1X648KKBb8pYdm?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "1632",
       "status": "Available",
       "livability": 0,
       "lat": 38.7058584,
