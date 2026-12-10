@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-10T22:22:04.123549+00:00",
+  "generatedAt": "2026-12-10T22:22:39.080331+00:00",
   "listings": [
+    {
+      "id": "6019-emma-ave-saint-louis-mo-63136",
+      "address": "6019 Emma Ave, Saint Louis, MO 63136",
+      "onMarketDate": "12/9/2026",
+      "lastUpdate": "12/9/2026",
+      "area": "MO - St. Louis",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/11xKNARxg25iamIAHc_1X648KKBb8pYdm?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.7058584,
+      "lng": -90.2544022
+    },
     {
       "id": "657-s-14th-st-saginaw-mi-48601",
       "address": "657 S 14th St, Saginaw, MI 48601",
