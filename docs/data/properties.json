@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:30:44.832676+00:00",
+  "generatedAt": "2026-12-10T22:31:25.874144+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -5639,7 +5639,7 @@
       "id": "1311-n-51st-st-east-st-louis-il-62204",
       "address": "1311 N. 51st St., East St. Louis, IL 62204",
       "onMarketDate": "7/28/2026",
-      "lastUpdate": "11/23/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - East St Louis",
       "down": "$400",
       "monthly": "$375",
@@ -5647,7 +5647,7 @@
       "beds": "1",
       "baths": "1",
       "sqft": "700",
-      "status": "Sold",
+      "status": "Available",
       "livability": 2,
       "lat": 38.6253761,
       "lng": -90.09656509999999
@@ -8008,7 +8008,7 @@
       "id": "5319-wilborn-dr-st-louis-mo-63136",
       "address": "5319 Wilborn Dr., St. Louis, MO 63136",
       "onMarketDate": "7/6/2026",
-      "lastUpdate": "11/21/2026",
+      "lastUpdate": "12/10/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$795",
@@ -8016,7 +8016,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 2,
       "lat": 38.70526660000001,
       "lng": -90.2638734
