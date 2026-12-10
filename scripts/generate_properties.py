@@ -337,8 +337,43 @@ def pics_link_or_blank(value, listing_id):
     return ""
 
 
-def main():
-    client, creds = get_client()
+# Google allows a limited number of Sheet reads per minute, shared with other
+# jobs on the same service account. On 2026-12-10 one refusal (429) failed the
+# whole run and emailed Aaron. Same waits as watch-scripts/sheets.ts.
+RETRY_WAITS = (15, 30, 60)
+RETRY_STATUSES = {429, 500, 502, 503}
+
+
+class TagLookupError(Exception):
+    def __init__(self, status):
+        super().__init__(f"column tag lookup failed ({status})")
+        self.status = status
+
+
+def is_temporary(e):
+    if isinstance(e, TagLookupError):
+        return e.status in RETRY_STATUSES
+    if isinstance(e, gspread.exceptions.APIError):
+        return e.response.status_code in RETRY_STATUSES
+    return False
+
+
+def with_retry(read, sleep=time.sleep):
+    """Runs read(); waits and runs ALL of it again on a temporary Google error.
+    Anything else (permission, missing tab, bad layout) fails at once."""
+    for wait in (*RETRY_WAITS, None):
+        try:
+            return read()
+        except (TagLookupError, gspread.exceptions.APIError) as e:
+            if wait is None or not is_temporary(e):
+                raise
+            log(f"Google Sheets is busy or over its read limit; trying again in {wait}s.")
+            sleep(wait)
+
+
+def read_sheet(client, creds):
+    """Values and column tags, read together: a retry repeats both, so a column
+    moved during the wait can't pair old values with new positions."""
     sh = client.open_by_key(SHEET_ID)
     ws = sh.get_worksheet_by_id(PROPS_GID)  # by gid, so a renamed tab still works (TASK-000844)
     all_values = ws.get_all_values()
@@ -354,12 +389,18 @@ def main():
                 "fields": "sheets(properties(sheetId),data(columnMetadata(developerMetadata(metadataKey,location))))"},
     )
     if meta.status_code != 200:
-        raise SystemExit(f"FATAL: column tag lookup failed ({meta.status_code}). Refusing to publish.")
+        raise TagLookupError(meta.status_code)
     tags = [{"developerMetadata": dm}
             for sheet in meta.json().get("sheets", [])
             for d in sheet.get("data", [])
             for cm in d.get("columnMetadata", [])
             for dm in cm.get("developerMetadata", [])]
+    return all_values, tags
+
+
+def main():
+    client, creds = get_client()
+    all_values, tags = with_retry(lambda: read_sheet(client, creds))
     all_values[0] = canonical_header_row(all_values[0], tags)
     optional_idx = optional_tag_positions(tags)
     featured_idx = optional_idx.get("featured")

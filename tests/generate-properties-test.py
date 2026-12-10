@@ -43,4 +43,25 @@ eq("unchanged: keeps the date", g.price_reduced_on(P("$1,500", "$800", "2026-11-
 eq("14 days later: gone", g.price_reduced_on(P("$1,500", "$800", "2026-11-07"), "$1,500", "$800", "2026-11-21"), None)
 eq("price goes back up: gone", g.price_reduced_on(P("$1,500", "$800", "2026-11-20"), "$2,000", "$800", "2026-11-21"), None)
 eq("blank price: no banner", g.price_reduced_on(P("", "$800"), "$1,500", "$800", "2026-11-21"), None)
+# Google read limit (2026-12-10): wait and re-read instead of failing the run.
+class FakeResp:
+    def __init__(self, code): self.status_code = code; self.text = "busy"
+    def json(self): return {"error": {"code": self.status_code, "message": "busy", "status": "X"}}
+def run_retry(errors):
+    """read() raises each error in turn, then succeeds. Returns (result, waits, reads)."""
+    waits, reads, todo = [], [], list(errors)
+    def read():
+        reads.append(1)
+        if todo: raise todo.pop(0)
+        return "data"
+    try: result = g.with_retry(read, sleep=waits.append)
+    except Exception as e: result = type(e).__name__
+    return result, waits, len(reads)
+api = lambda code: g.gspread.exceptions.APIError(FakeResp(code))
+eq("no error: one read, no wait", run_retry([]), ("data", [], 1))
+eq("429 once: waits 15s, reads again", run_retry([api(429)]), ("data", [15], 2))
+eq("429 on the tag lookup retries too", run_retry([g.TagLookupError(429), api(503)]), ("data", [15, 30], 3))
+eq("still refused after every wait: fails", run_retry([api(429)] * 4), ("APIError", [15, 30, 60], 4))
+eq("no permission (403): fails at once", run_retry([api(403)]), ("APIError", [], 1))
+eq("tag lookup 403: fails at once", run_retry([g.TagLookupError(403)]), ("TagLookupError", [], 1))
 print(f"\n{fails} failed"); sys.exit(1 if fails else 0)
