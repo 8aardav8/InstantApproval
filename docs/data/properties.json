@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:21:32.517511+00:00",
+  "generatedAt": "2026-12-10T22:22:04.123549+00:00",
   "listings": [
     {
       "id": "657-s-14th-st-saginaw-mi-48601",
@@ -533,7 +533,7 @@
       "id": "13-cox-st-johnstown-pa-15905",
       "address": "13 Cox St Johnstown PA 15905",
       "onMarketDate": "11/30/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/9/2026",
       "area": "PA",
       "down": "$3,000",
       "monthly": "$995",
@@ -541,7 +541,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.310714,
       "lng": -78.93106999999999
