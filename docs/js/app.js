@@ -1284,7 +1284,7 @@ async function openReserve(listingId) {
     data = { ok: false, message: "Couldn't reach the server. Please try again." };
   }
   if (!data.ok) {
-    box.innerHTML = `<h3 class="reserve-title">Reserve this home</h3><p class="reserve-message">${reserveMessageHtml(data.message || "Something went wrong.")}</p><div class="id-lightbox-actions"><button type="button" class="btn-outline" onclick="closeReserve()">Close</button></div>`;
+    box.innerHTML = `<h3 class="reserve-title">Reserve This Home</h3><p class="reserve-message">${reserveMessageHtml(data.message || "Something went wrong.")}</p><div class="id-lightbox-actions"><button type="button" class="btn-outline" onclick="closeReserve()">Close</button></div>`;
     return;
   }
   box.innerHTML = `

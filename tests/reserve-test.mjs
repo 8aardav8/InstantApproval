@@ -99,7 +99,7 @@ function world({ shown = A, appts = [], status = 'Available', down = '$3,000', a
       'App: Logins': [L_H, loginRow(PHONE, 'Pat Example', shown), loginRow(PHONE2, 'Sam Second', A)],
       'Square Deposits': [D_H],
     },
-    square: [], telegrams: [], invoices: {}, n: 0, esig: [], sqState: {}, subs: [{ enabled: true, notification_url: 'https://worker.example.com/square-webhook', event_types: ['invoice.payment_made'] }], siteJs: 'openReserve( ... /reserve-request', esigTplStatus: 200,
+    square: [], telegrams: [], invoices: {}, n: 0, keys: {}, gone: {}, esig: [], sqState: {}, subs: [{ enabled: true, notification_url: 'https://worker.example.com/square-webhook', event_types: ['invoice.payment_made'] }], siteJs: 'openReserve( ... /reserve-request', esigTplStatus: 200,
   };
   const grid = (title) => w.tabs[title];
   const colIdx = (letters) => [...letters].reduce((n, ch) => n * 26 + ch.charCodeAt(0) - 64, 0) - 1;
@@ -130,7 +130,11 @@ function world({ shown = A, appts = [], status = 'Available', down = '$3,000', a
         body.values[0].forEach((v, k) => { const r = p.r1 - 1; while (g.length <= r) g.push([]); g[r][p.c1 + k] = v; });
         return json({});
       }
-      if (p.r1 === undefined) return json({ values: g });
+      if (p.r1 === undefined) {
+        const out = json({ values: g }); // what it held at this moment
+        if (w.meet && p.title === 'Square Deposits') await w.meet(); // both requests read before either goes on
+        return out;
+      }
       const out = []; for (let r = p.r1; r <= p.r2; r++) out.push((g[r - 1] || []).slice(p.c1, p.c2 + 1));
       return json({ values: out.some((x) => x.length) ? out : undefined });
     }
@@ -139,11 +143,15 @@ function world({ shown = A, appts = [], status = 'Available', down = '$3,000', a
       if (url.pathname === '/v2/locations/LOC1') return json({ location: { status: 'ACTIVE', timezone: 'Pacific/Kiritimati' } });
       if (url.pathname === '/v2/webhooks/subscriptions') return json({ subscriptions: w.subs });
       if (url.pathname === '/v2/customers/search') return json({ customers: [] });
+      // Like the real Square: the same key gives back the first answer.
+      const once = (make) => json(w.keys[url.pathname + body.idempotency_key] ||= make());
+      if (w.hiccup && url.pathname === '/v2/invoices') { w.hiccup--; return json({ errors: [{ code: 'CONFLICT' }] }, 409); }
       if (url.pathname === '/v2/customers') return json({ customer: { id: 'CUST1' } });
-      if (url.pathname === '/v2/orders') { w.lastOrder = body.order; return json({ order: { id: 'ORD1' } }); }
-      if (url.pathname === '/v2/invoices') { const id = `INV${++w.n}`; w.invoices[id] = body.invoice; return json({ invoice: { id, version: 0 } }); }
+      if (url.pathname === '/v2/orders') { w.lastOrder = body.order; return once(() => ({ order: { id: `ORD${w.o = (w.o || 0) + 1}` } })); }
+      if (url.pathname === '/v2/invoices') return once(() => { const id = `INV${++w.n}`; w.invoices[id] = body.invoice; return { invoice: { id, version: 0 } }; });
       if (/\/attachments$/.test(url.pathname)) return json({ attachment: { id: 'ATT' } });
       if (/\/publish$/.test(url.pathname)) return json({ invoice: { id: 'x', status: 'UNPAID', public_url: 'https://pay.example/inv' } });
+      if (w.gone[url.pathname.split('/').pop()]) return json({ errors: [{ code: 'NOT_FOUND' }] }, 404);
       if (/^\/v2\/invoices\/[^/]+$/.test(url.pathname) && init.method === 'PUT') { w.dueMoves = (w.dueMoves || []).concat([body.invoice.payment_requests[0]]); return json({ invoice: {} }); }
       if (/^\/v2\/invoices\/[^/]+$/.test(url.pathname) && w.sqState[url.pathname.split('/').pop()]) return json({ invoice: { id: url.pathname.split('/').pop(), version: 1, public_url: 'https://pay.example/inv', ...w.sqState[url.pathname.split('/').pop()] } });
       if (/^\/v2\/invoices\/[^/]+$/.test(url.pathname)) return json({ invoice: { version: 1, public_url: 'https://pay.example/inv', payment_requests: [{ uid: 'DEP', request_type: 'DEPOSIT', due_date: '2026-11-13' }, { uid: 'BAL', request_type: 'BALANCE', due_date: '2000-01-01', reminders: [{ uid: 'R1', relative_scheduled_days: -6, status: 'SENT' }, { uid: 'R2', relative_scheduled_days: -3, status: 'PENDING' }] }] } });
@@ -217,6 +225,19 @@ let paidWorld;
   paidWorld = w; }
 { const w = world(); await call(w, '/reserve-request', { listingId: LID, inspected: true }, { env: { ...baseEnv, RESERVE_AUTO_SEND: 'true' } });
   eq('auto-send on: invoice published, logged Sent', [w.square.some((x) => x.endsWith('/publish')), depRow(w)[2]], [true, 'Sent']); }
+
+// Two requests at once (dropped connection and a second tap, or two tabs): both read the tab before either has written its row (L111).
+for (const auto of ['false', 'true']) { const w = world(), go = () => call(w, '/reserve-request', { listingId: LID, inspected: true }, { env: { ...baseEnv, RESERVE_AUTO_SEND: auto } });
+  let here = 0, open; const both = new Promise((r) => { open = r; }); w.meet = () => { if (++here === 2) open(); return both; };
+  const r = await Promise.all([go(), go()]);
+  eq(`two requests at once (auto-send ${auto}): the test really had both read first`, here, 2);
+  eq(`two requests at once (auto-send ${auto}): one invoice, one row, both told ok`, [r.map((x) => x.data.ok), Object.keys(w.invoices).length, w.tabs['Square Deposits'].length, depRow(w)[2]], [[true, true], 1, 2, auto === 'true' ? 'Sent' : 'Draft']); }
+{ const w = world(); w.hiccup = 1; const r = await call(w, '/reserve-request', { listingId: LID, inspected: true });
+  eq('Square busy once: tried again, one invoice', [r.data.ok, Object.keys(w.invoices).length], [true, 1]); }
+{ const w = world(), go = () => call(w, '/reserve-request', { listingId: LID, inspected: true }); await go(); depRow(w)[2] = 'Canceled'; await go();
+  eq('after a canceled invoice the buyer gets a new one', [Object.keys(w.invoices), depRow(w, 2)[1]], [['INV1', 'INV2'], 'INV2']); }
+{ const w = world(), go = () => call(w, '/reserve-request', { listingId: LID, inspected: true }); await go(); w.tabs['Square Deposits'].pop(); w.gone.INV1 = 1; await go();
+  eq('row removed and invoice deleted in Square: a new invoice, not the deleted one', [Object.keys(w.invoices), depRow(w)[1]], [['INV1', 'INV2'], 'INV2']); }
 
 // ---------- webhook ----------
 const sign = (raw) => createHmac('sha256', 'whkey').update('https://worker.example.com/square-webhook' + raw).digest('base64');

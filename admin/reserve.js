@@ -258,6 +258,13 @@ function colLetter(i) {
 
 // ---------- handlers ----------
 
+// The same request always gives the same key, and Square answers a repeated key with the first result instead of making another (L111,
+// 2026-12-10: a random key per call meant two requests at once made two invoices).
+export async function stableKey(...parts) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(JSON.stringify(parts))));
+  return [...h].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 40);
+}
+
 export function createReserve(deps) {
   const { SHEET_ID, getSheetsAccessToken, jsonResponse, verifySessionToken, verifyIdToken, slugify, toE164, AARON_TELEGRAM_CHAT_ID } = deps;
   const SHEETS = `https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}`;
@@ -325,6 +332,14 @@ export function createReserve(deps) {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(`square ${path} ${res.status}: ${JSON.stringify(data.errors || data)}`);
     return data;
+  }
+
+  // For calls with a stable key: safe to repeat when Square is busy, including with the buyer's own other request.
+  async function squareOnce(env, path, body) {
+    for (let i = 0; ; i++) {
+      try { return await square(env, "POST", path, body); }
+      catch (e) { if (i >= 2 || !/ (409|429|5\d\d): /.test(String(e))) throw e; await new Promise((r) => setTimeout(r, 700 * (i + 1))); }
+    }
   }
 
   // Who is asking. A buyer's signed session is the identity. Aaron's admin
@@ -448,15 +463,20 @@ export function createReserve(deps) {
     let invoice;
     try {
       const customerId = await findOrCreateCustomer(env, r.buyer);
-      const order = await square(env, "POST", "/v2/orders", {
-        idempotency_key: crypto.randomUUID(),
-        order: { location_id: env.SQUARE_LOCATION_ID, customer_id: customerId, reference_id: (r.listing.rowId || "").slice(0, 40),
-          line_items: [{ name: `Upfront amount: ${r.listing.address}`.slice(0, 512), quantity: "1", base_price_money: { amount: r.downCents, currency: "USD" } }] },
-      });
-      invoice = (await square(env, "POST", "/v2/invoices", {
-        idempotency_key: crypto.randomUUID(),
-        invoice: buildInvoice({ locationId: env.SQUARE_LOCATION_ID, orderId: order.order.id, customerId, buyer: r.buyer, listing: r.listing, downCents: r.downCents, terms: r.terms, isIL: r.isIL, timeZone: await locationTimeZone(env) }),
-      })).invoice;
+      const timeZone = await locationTimeZone(env);
+      // Earlier requests for this home count, so a new one after a canceled invoice is new.
+      const earlier = depRows.slice(1).filter((x) => x[dep.phone] === who.phone && normAddr(x[dep.address]) === normAddr(r.listing.address) && x[dep.env] === envName).length;
+      const make = async (salt) => {
+      const orderBody = { location_id: env.SQUARE_LOCATION_ID, customer_id: customerId, reference_id: (r.listing.rowId || "").slice(0, 40),
+          line_items: [{ name: `Upfront amount: ${r.listing.address}`.slice(0, 512), quantity: "1", base_price_money: { amount: r.downCents, currency: "USD" } }] };
+      const order = await squareOnce(env, "/v2/orders", { idempotency_key: await stableKey("order", who.phone, earlier, salt, invoiceDate(0, Date.now(), timeZone), orderBody), order: orderBody });
+      const invoiceBody = buildInvoice({ locationId: env.SQUARE_LOCATION_ID, orderId: order.order.id, customerId, buyer: r.buyer, listing: r.listing, downCents: r.downCents, terms: r.terms, isIL: r.isIL, timeZone });
+      return (await squareOnce(env, "/v2/invoices", { idempotency_key: await stableKey("invoice", who.phone, earlier, salt, invoiceBody), invoice: invoiceBody })).invoice;
+      };
+      invoice = await make("");
+      // A repeated key can give back an invoice that was deleted or canceled in Square since. Then make a really new one.
+      const alive = await square(env, "GET", `/v2/invoices/${invoice.id}`).then((x) => x.invoice.status !== "CANCELED", (e) => !/ 404: /.test(String(e)));
+      if (!alive) invoice = await make(crypto.randomUUID());
     } catch (e) {
       await telegram(env, `⚠️ Reserve request FAILED at Square: ${r.buyer.name} ${who.phone}, ${r.listing.address}, deposit ${fmtMoney(r.terms.deposit)}.\n${String(e).slice(0, 500)}`);
       return jsonResponse({ ok: false, message: MSG.needsCall, detail: String(e) }, 502);
@@ -469,7 +489,8 @@ export function createReserve(deps) {
     if (autoSend(env)) {
       try {
         const cur = (await square(env, "GET", `/v2/invoices/${invoice.id}`)).invoice;
-        const pub = (await square(env, "POST", `/v2/invoices/${invoice.id}/publish`, { idempotency_key: crypto.randomUUID(), version: cur.version })).invoice;
+        const pub = cur.status && cur.status !== "DRAFT" ? cur // the buyer's other request already sent it
+          : (await squareOnce(env, `/v2/invoices/${invoice.id}/publish`, { idempotency_key: await stableKey("publish", invoice.id, cur.version), version: cur.version })).invoice;
         status = "Sent"; publicUrl = pub.public_url || "";
       } catch (e) { problems.push(`send: ${String(e).slice(0, 200)}`); }
     }
@@ -520,8 +541,8 @@ export function createReserve(deps) {
       return c.id;
     }
     const [given, ...rest] = (buyer.name || "Buyer").split(/\s+/);
-    return (await square(env, "POST", "/v2/customers", {
-      idempotency_key: crypto.randomUUID(), given_name: given, family_name: rest.join(" ") || undefined,
+    return (await squareOnce(env, "/v2/customers", {
+      idempotency_key: await stableKey("customer", buyer.phone, buyer.name, buyer.email, new Date().toISOString().slice(0, 10)), given_name: given, family_name: rest.join(" ") || undefined,
       email_address: buyer.email, phone_number: buyer.phone,
     })).customer.id;
   }
@@ -533,7 +554,7 @@ export function createReserve(deps) {
     const type = img.headers.get("Content-Type") || "";
     if (!img.ok || !type.startsWith("image/")) throw new Error(`street view ${img.status} ${type}`);
     const fd = new FormData();
-    fd.append("request", JSON.stringify({ idempotency_key: crypto.randomUUID(), description: "Property photo" }));
+    fd.append("request", JSON.stringify({ idempotency_key: await stableKey("photo", invoiceId), description: "Property photo" }));
     fd.append("image_file", new Blob([await img.arrayBuffer()], { type: type.split(";")[0] }), "property.jpg");
     const res = await fetch(`${SQUARE_HOSTS[squareEnv(env)]}/v2/invoices/${invoiceId}/attachments`, {
       method: "POST", headers: { Authorization: `Bearer ${env.SQUARE_TOKEN}`, "Square-Version": SQUARE_VERSION }, body: fd,
@@ -549,6 +570,7 @@ export function createReserve(deps) {
       const row = rowsSeen + 1 + attempt;
       const range = `${tabRef}!A${row}:${colLetter(values.length - 1)}${row}`;
       const existing = (await gfetch(token, `/values/${encodeURIComponent(range)}`)).values;
+      if (existing && existing.length && existing[0][keyIdx] === keyValue) return row; // the buyer's other request already logged it
       if (existing && existing.length && existing[0].some((v) => v)) continue;
       await gfetch(token, `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, { method: "PUT", body: JSON.stringify({ range, values: [values] }) });
       const back = ((await gfetch(token, `/values/${encodeURIComponent(range)}`)).values || [[]])[0] || [];
