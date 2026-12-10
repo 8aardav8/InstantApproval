@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:29:00.470955+00:00",
+  "generatedAt": "2026-12-10T22:30:05.458897+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -687,7 +687,7 @@
       "id": "1817-nebraska-ave-flint-mi-48-506",
       "address": "1817 Nebraska Ave Flint MI 48,506",
       "onMarketDate": "11/25/2026",
-      "lastUpdate": "12/7/2026",
+      "lastUpdate": "12/9/2026",
       "area": "MI",
       "down": "$2,500",
       "monthly": "$875",
@@ -17066,7 +17066,7 @@
       "id": "1509-e-william-st-decatur-il-62521",
       "address": "1509 E William St, Decatur IL 62521",
       "onMarketDate": "10/28/2026",
-      "lastUpdate": "11/27/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - Decatur",
       "down": "$1,500",
       "monthly": "$625",
@@ -17074,7 +17074,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.843885,
       "lng": -88.9361352
