@@ -1,4 +1,5 @@
 import { createReserve } from "./reserve.js";
+import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow } from "./layout.js";
 // Instant-Approval Home Financing -- Admin API + Login-Gate Lead Capture
 // (Cloudflare Worker)

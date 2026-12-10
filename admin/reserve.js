@@ -1,3 +1,4 @@
+import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 // ---------- "Reserve this home": Square deposit invoices (2026-11-13) ----------
 // Aaron: "a button on each property page if it's available that allows the
 // person to reserve that property by paying a 50% nonrefundable deposit,
