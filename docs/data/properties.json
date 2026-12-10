@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:30:05.458897+00:00",
+  "generatedAt": "2026-12-10T22:30:44.832676+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -56,7 +56,7 @@
       "id": "5516-acme-ave-saint-louis-mo-63136",
       "address": "5516 Acme Ave., Saint Louis, MO 63136",
       "onMarketDate": "12/8/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/9/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$950",
@@ -690,13 +690,14 @@
       "lastUpdate": "12/9/2026",
       "area": "MI",
       "down": "$2,500",
-      "monthly": "$875",
+      "monthly": "$850",
       "picsLink": "https://photos.app.goo.gl/GHMze3H3MRMyUPEC7",
       "beds": "2",
       "baths": "1",
       "sqft": "748",
       "status": "Available",
       "livability": null,
+      "priceReducedOn": "2026-12-10",
       "lat": 43.02739589999999,
       "lng": -83.6652483
     },
