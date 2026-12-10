@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-10T22:33:28.234311+00:00",
+  "generatedAt": "2026-12-10T22:47:46.101656+00:00",
   "listings": [
+    {
+      "id": "503-s-market-hartford",
+      "address": "503 S Market. Hartford",
+      "onMarketDate": "12/10/2026",
+      "lastUpdate": "12/10/2026",
+      "area": "MO - St. Louis",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.app.goo.gl/xcLddDfSnPMQEiYS6",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 41.7330543,
+      "lng": -72.68791809999999
+    },
     {
       "id": "305-north-7th-street-cahokia-il-62201",
       "address": "305 North 7th Street, Cahokia, IL 62201",
