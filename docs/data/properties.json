@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T05:03:29.644061+00:00",
+  "generatedAt": "2026-12-10T14:30:26.867144+00:00",
   "listings": [
     {
       "id": "657-s-14th-st-saginaw-mi-48601",
@@ -26219,7 +26219,6 @@
       "sqft": "1296",
       "status": "Available",
       "livability": 5,
-      "priceReducedOn": "2026-11-26",
       "lat": 39.8494153,
       "lng": -88.9747923
     },
@@ -32581,7 +32580,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-11-26",
       "lat": 38.701756,
       "lng": -90.2494164
     },
