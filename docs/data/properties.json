@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:40:43.879752+00:00",
+  "generatedAt": "2026-12-10T05:03:15.537008+00:00",
   "listings": [
     {
       "id": "657-s-14th-st-saginaw-mi-48601",
@@ -4937,7 +4937,7 @@
       "id": "1532-5th-st-madison-il-62060",
       "address": "1532 5th St, Madison, IL 62060",
       "onMarketDate": "7/24/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - East St Louis",
       "down": "$750",
       "monthly": "$600",
@@ -4945,7 +4945,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Available",
       "livability": 2,
       "lat": 38.6812525,
       "lng": -90.1562988
