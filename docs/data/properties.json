@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:23:36.822746+00:00",
+  "generatedAt": "2026-12-10T22:23:54.512588+00:00",
   "listings": [
     {
       "id": "6019-emma-ave-saint-louis-mo-63136",
@@ -13422,13 +13422,14 @@
       "lastUpdate": "11/19/2026",
       "area": "IL - Rural",
       "down": "$2,000",
-      "monthly": "$495",
+      "monthly": "$475",
       "picsLink": "https://drive.google.com/drive/folders/1rVuxw1QzCfWcgaDlYae6C9tC6vOywz3B?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-10",
       "lat": 38.5149244,
       "lng": -89.1480447
     },
