@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:25:17.852788+00:00",
+  "generatedAt": "2026-12-10T22:25:43.162733+00:00",
   "listings": [
     {
       "id": "6019-emma-ave-saint-louis-mo-63136",
@@ -3608,17 +3608,17 @@
       "id": "1709-s-faraday-peoria-il-61605",
       "address": "1709 S Faraday Peoria IL 61605",
       "onMarketDate": "9/7/2026",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - Peoria",
       "down": "$1,500",
-      "monthly": "$685",
+      "monthly": "$665",
       "picsLink": "https://drive.google.com/drive/folders/1a6vja29i4eC5IH0vNf153IqzArq9ocgw?usp=drive_link",
       "beds": "3",
       "baths": "2",
       "sqft": "1268",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-03",
+      "priceReducedOn": "2026-12-10",
       "lat": 40.6691609,
       "lng": -89.6259517
     },
