@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:32:14.258928+00:00",
+  "generatedAt": "2026-12-10T22:33:02.649363+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -2793,16 +2793,17 @@
       "id": "765-w-division-street-decatur-il-62526",
       "address": "765 W. Division Street Decatur IL 62526",
       "onMarketDate": "9/27/2026",
-      "lastUpdate": "11/16/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Decatur",
-      "down": "$2,500",
-      "monthly": "$850",
+      "down": "$2,400",
+      "monthly": "$825",
       "picsLink": "https://drive.google.com/drive/folders/1sHMk5ijHLd_HGLE69K2Dn_Xg-g0Lrnst?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-10",
       "lat": 39.858581,
       "lng": -88.96639189999999
     },
