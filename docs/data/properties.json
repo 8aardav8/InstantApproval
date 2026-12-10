@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:27:40.809438+00:00",
+  "generatedAt": "2026-12-10T22:28:26.771108+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -4172,16 +4172,17 @@
       "id": "5050-hallows-avenue-east-st-louis-il-62204",
       "address": "5050 Hallows Avenue East St. Louis IL 62204",
       "onMarketDate": "8/22/2026",
-      "lastUpdate": "8/22/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
-      "monthly": "$800",
+      "down": "$2,000",
+      "monthly": "$795",
       "picsLink": "https://drive.google.com/drive/u/0/folders/1W7q81FEI6-g0hQKknV9d36RRp9lROG7t",
       "beds": "2",
       "baths": "2",
       "sqft": "1025",
       "status": "Available",
       "livability": 1,
+      "priceReducedOn": "2026-12-10",
       "lat": 38.6266439,
       "lng": -90.0965477
     },
