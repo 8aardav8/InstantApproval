@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:26:39.805893+00:00",
+  "generatedAt": "2026-12-10T22:27:40.809438+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -9403,16 +9403,17 @@
       "id": "541-n-27th-st-east-saint-louis-il-62205",
       "address": "541 N 27th St, East Saint Louis, IL 62205",
       "onMarketDate": "8/29/2026",
-      "lastUpdate": "8/29/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
-      "monthly": "$787",
+      "down": "$2,000",
+      "monthly": "$681",
       "picsLink": "https://drive.google.com/drive/folders/1DqWMMx3i3gkRm8yNk1J23DiCi82yXTJB?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "1066",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-10",
       "lat": 38.6133316,
       "lng": -90.1264183
     },
