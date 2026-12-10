@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-10T22:25:43.162733+00:00",
+  "generatedAt": "2026-12-10T22:26:39.805893+00:00",
   "listings": [
+    {
+      "id": "305-north-7th-street-cahokia-il-62201",
+      "address": "305 North 7th Street, Cahokia, IL 62201",
+      "onMarketDate": "12/9/2026",
+      "lastUpdate": "12/9/2026",
+      "area": "IL - East St Louis",
+      "down": "$2,000",
+      "monthly": "$643",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.6257734,
+      "lng": -90.155113
+    },
     {
       "id": "6019-emma-ave-saint-louis-mo-63136",
       "address": "6019 Emma Ave, Saint Louis, MO 63136",
