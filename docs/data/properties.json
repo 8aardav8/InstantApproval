@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:28:26.771108+00:00",
+  "generatedAt": "2026-12-10T22:29:00.470955+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -15550,16 +15550,17 @@
       "id": "989-w-packard-st-decatur-il-62522",
       "address": "989 W Packard St, Decatur, IL 62522",
       "onMarketDate": "8/19/2026",
-      "lastUpdate": "8/19/2026",
+      "lastUpdate": "12/9/2026",
       "area": "IL - Decatur",
-      "down": "$3,000",
-      "monthly": "$918",
+      "down": "$2,000",
+      "monthly": "$681",
       "picsLink": "https://photos.app.goo.gl/uMsLd1fX1DBHxZaR7",
       "beds": "3",
       "baths": "1.5",
       "sqft": "890",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-10",
       "lat": 39.8520637,
       "lng": -88.97021199999999
     },
