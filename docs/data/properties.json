@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:31:25.874144+00:00",
+  "generatedAt": "2026-12-10T22:32:14.258928+00:00",
   "listings": [
     {
       "id": "305-north-7th-street-cahokia-il-62201",
@@ -945,9 +945,9 @@
       "id": "346-n-18th-street-decatur-il-62521",
       "address": "346 N 18th Street, Decatur IL 62521",
       "onMarketDate": "11/16/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
+      "down": "$1,500",
       "monthly": "$825",
       "picsLink": "https://drive.google.com/drive/folders/195Y84JSsjOyqitqrxNWqXicHFggna08t?usp=sharing",
       "beds": "4",
@@ -955,6 +955,7 @@
       "sqft": "1053",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-10",
       "lat": 39.8449998,
       "lng": -88.9324286
     },
@@ -1185,7 +1186,7 @@
       "id": "1690-e-johns-st-decatur-il-62-526",
       "address": "1690 E. Johns St. Decatur IL 62,526",
       "onMarketDate": "11/10/2026",
-      "lastUpdate": "11/10/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Decatur",
       "down": "$1,500",
       "monthly": "$850",
@@ -1193,7 +1194,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "826",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "priceReducedOn": "2026-12-08",
       "lat": 39.8387183,
