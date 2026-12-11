@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:36:00.742857+00:00",
+  "generatedAt": "2026-12-11T22:36:56.164875+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -14613,7 +14613,7 @@
       "baths": "1",
       "sqft": "804",
       "status": "Sold",
-      "livability": 0,
+      "livability": 4,
       "lat": 38.6790972,
       "lng": -90.15562489999999
     },
