@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:22:16.015645+00:00",
+  "generatedAt": "2026-12-11T22:22:46.953697+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -261,16 +261,17 @@
       "id": "300-lummis-rd-suffolk-va-23434",
       "address": "300 Lummis Rd, Suffolk, VA 23434",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/11/2026",
       "area": "Virginia",
-      "down": "$4,000",
-      "monthly": "$1,195",
+      "down": "$3,500",
+      "monthly": "$1,095",
       "picsLink": "https://youtu.be/PVvkXfwuMzM",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-11",
       "lat": 36.6951315,
       "lng": -76.6994682
     },
