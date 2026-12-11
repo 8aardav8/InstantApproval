@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:19:49.475677+00:00",
+  "generatedAt": "2026-12-11T22:20:25.110067+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -12,7 +12,7 @@
       "picsLink": "https://drive.google.com/drive/folders/1RVmxKDTqKfR9Uai1_c2WTotjJygV3xwK?usp=share_link",
       "beds": "3",
       "baths": "1",
-      "sqft": "",
+      "sqft": "1400",
       "status": "Available",
       "livability": 0,
       "lat": 38.5689846,
@@ -27344,7 +27344,7 @@
       "id": "2012-w-marquette-st-peoria-il-61605",
       "address": "2012 W Marquette St, Peoria, IL 61605",
       "onMarketDate": "12/10/2026",
-      "lastUpdate": "12/10/2026",
+      "lastUpdate": "12/11/2026",
       "area": "IL - Peoria",
       "down": "$2,000",
       "monthly": "$7,000",
@@ -27352,7 +27352,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "830",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.6766029,
       "lng": -89.625406
