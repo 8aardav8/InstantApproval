@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T22:48:05.435143+00:00",
+  "generatedAt": "2026-12-11T06:28:07.951827+00:00",
   "listings": [
     {
       "id": "503-s-market-hartford",
@@ -15102,7 +15102,6 @@
       "sqft": "1008",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-11-27",
       "lat": 38.6972981,
       "lng": -90.24321300000001
     },
@@ -17487,7 +17486,6 @@
       "sqft": "700",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-11-27",
       "lat": 38.7026127,
       "lng": -90.2470697
     },
@@ -22049,7 +22047,6 @@
       "sqft": "1870",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-11-27",
       "lat": 38.7150544,
       "lng": -90.2301641
     },
