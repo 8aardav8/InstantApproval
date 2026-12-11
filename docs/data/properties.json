@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:12:59.682480+00:00",
+  "generatedAt": "2026-12-11T22:13:59.935668+00:00",
   "listings": [
     {
       "id": "1011-e-prairie-st-decatur-il-62521",
@@ -12,7 +12,7 @@
       "picsLink": "https://photos.app.goo.gl/CiLEB4Cws5BHdLje9",
       "beds": "2",
       "baths": "1",
-      "sqft": "",
+      "sqft": "3000",
       "status": "Available",
       "livability": 0,
       "lat": 39.8426053,
@@ -27,9 +27,9 @@
       "down": "$3,000",
       "monthly": "$1,200",
       "picsLink": "https://drive.google.com/drive/folders/1SMbG1_SdFCIplBLPgu6ieIcXyjw9hnTF?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "852",
       "status": "Available",
       "livability": 0,
       "lat": 42.4334809,
