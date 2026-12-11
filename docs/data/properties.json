@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-11T22:19:12.526167+00:00",
+  "generatedAt": "2026-12-11T22:19:27.812811+00:00",
   "listings": [
+    {
+      "id": "5400-church-rd-east-st-louis-il-62-207",
+      "address": "5400 Church Rd East St Louis IL 62,207",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1RVmxKDTqKfR9Uai1_c2WTotjJygV3xwK?usp=share_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.5689846,
+      "lng": -90.1215568
+    },
     {
       "id": "2511-ne-madison-ave-peoria-il-61-603",
       "address": "2511 NE Madison Ave Peoria IL 61,603",
