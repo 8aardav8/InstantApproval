@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:15:18.720011+00:00",
+  "generatedAt": "2026-12-11T22:16:15.835724+00:00",
   "listings": [
     {
       "id": "1011-e-prairie-st-decatur-il-62521",
@@ -2913,7 +2913,7 @@
       "id": "1444-e-clay-st-decatur-il-62521",
       "address": "1444 E Clay St Decatur, IL 62521",
       "onMarketDate": "9/25/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -2921,7 +2921,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8400137,
       "lng": -88.93715209999999
@@ -27071,16 +27071,17 @@
       "id": "623-s-sycamore-ave-decatur-il-62522",
       "address": "623 S Sycamore Ave, Decatur, IL 62522",
       "onMarketDate": "12/10/2026",
-      "lastUpdate": "8/1/2025",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Decatur",
-      "down": "$2,500",
-      "monthly": "$895",
-      "picsLink": "https://drive.google.com/drive/folders/1dnN_JE6BROMa_",
+      "down": "$2,000",
+      "monthly": "$850",
+      "picsLink": "https://drive.google.com/drive/folders/1dnN_JE6BROMa_vad-wpSkbjvH9mdIu2c?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "774",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-11",
       "lat": 39.83412209999999,
       "lng": -88.975177
     },
