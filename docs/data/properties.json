@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:20:25.110067+00:00",
+  "generatedAt": "2026-12-11T22:20:57.237922+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -396,16 +396,17 @@
       "id": "710-hamilton-ave-portsmouth-va-23707",
       "address": "710 Hamilton Ave, Portsmouth, VA 23707",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/11/2026",
       "area": "Virginia",
-      "down": "$182,000",
-      "monthly": "$45,000",
+      "down": "$3,500",
+      "monthly": "$1,330",
       "picsLink": "https://drive.google.com/drive/folders/1KqCXfu8ckD-sT_R4AWVZeoUwjABnEz3f",
       "beds": "",
       "baths": "",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-11",
       "lat": 36.8422622,
       "lng": -76.3401572
     },
