@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-11T22:10:36.560830+00:00",
+  "generatedAt": "2026-12-11T22:11:17.150202+00:00",
   "listings": [
+    {
+      "id": "19172-andover-st-highland-park-mi-48203",
+      "address": "19172 Andover St, Highland Park, MI 48203",
+      "onMarketDate": "12/10/2026",
+      "lastUpdate": "12/10/2026",
+      "area": "MI",
+      "down": "$3,000",
+      "monthly": "$1,200",
+      "picsLink": "https://drive.google.com/drive/folders/1SMbG1_SdFCIplBLPgu6ieIcXyjw9hnTF?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 42.4334809,
+      "lng": -83.09888169999999
+    },
     {
       "id": "503-s-market-hartford",
       "address": "503 S Market. Hartford",
