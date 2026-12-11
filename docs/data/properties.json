@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-11T22:11:45.978588+00:00",
+  "generatedAt": "2026-12-11T22:12:27.508141+00:00",
   "listings": [
+    {
+      "id": "1011-e-prairie-st-decatur-il-62521",
+      "address": "1011 E Prairie St, Decatur, IL 62521",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8426053,
+      "lng": -88.94308939999999
+    },
     {
       "id": "19172-andover-st-highland-park-mi-48203",
       "address": "19172 Andover St, Highland Park, MI 48203",
