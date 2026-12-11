@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:13:59.935668+00:00",
+  "generatedAt": "2026-12-11T22:14:30.888023+00:00",
   "listings": [
     {
       "id": "1011-e-prairie-st-decatur-il-62521",
@@ -27308,15 +27308,15 @@
     {
       "id": "2012-w-marquette-st-peoria-il-61605",
       "address": "2012 W Marquette St, Peoria, IL 61605",
-      "onMarketDate": "10/30/2026",
-      "lastUpdate": "10/30/2026",
+      "onMarketDate": "12/10/2026",
+      "lastUpdate": "12/10/2026",
       "area": "IL - Peoria",
       "down": "$2,000",
       "monthly": "$7,000",
       "picsLink": "https://photos.app.goo.gl/u9fL61GrM1hgWaY98",
       "beds": "3",
       "baths": "1",
-      "sqft": "",
+      "sqft": "830",
       "status": "Available",
       "livability": 0,
       "lat": 40.6766029,
