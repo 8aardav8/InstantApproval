@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:16:15.835724+00:00",
+  "generatedAt": "2026-12-11T22:16:39.715319+00:00",
   "listings": [
     {
       "id": "1011-e-prairie-st-decatur-il-62521",
@@ -107,7 +107,7 @@
       "id": "5516-acme-ave-saint-louis-mo-63136",
       "address": "5516 Acme Ave., Saint Louis, MO 63136",
       "onMarketDate": "12/8/2026",
-      "lastUpdate": "12/9/2026",
+      "lastUpdate": "12/10/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$950",
@@ -115,7 +115,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "888",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 38.708809,
       "lng": -90.2591236
