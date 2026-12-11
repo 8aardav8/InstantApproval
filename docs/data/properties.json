@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:23:23.551118+00:00",
+  "generatedAt": "2026-12-11T22:24:15.544851+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -417,16 +417,17 @@
       "id": "1127-26th-st-newport-news-va-23607",
       "address": "1127 26th St, Newport News, VA 23607",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/11/2026",
       "area": "Virginia",
-      "down": "$5,000",
-      "monthly": "$1,495",
+      "down": "$4,500",
+      "monthly": "$1,345",
       "picsLink": "https://drive.google.com/drive/folders/1ZKuB2PZpyHIvPIHfygQhCKQEZvJUp5lp",
       "beds": "3",
       "baths": "2",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-11",
       "lat": 36.9874792,
       "lng": -76.4084736
     },
