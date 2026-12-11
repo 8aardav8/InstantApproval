@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:22:46.953697+00:00",
+  "generatedAt": "2026-12-11T22:23:23.551118+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -281,14 +281,15 @@
       "onMarketDate": "12/6/2026",
       "lastUpdate": "12/6/2026",
       "area": "Virginia",
-      "down": "$4,000",
-      "monthly": "$1,095",
+      "down": "$3,500",
+      "monthly": "$995",
       "picsLink": "https://youtu.be/sXBO5dacSLE",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-11",
       "lat": 36.724643,
       "lng": -76.5930439
     },
