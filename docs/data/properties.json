@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:56:58.668586+00:00",
+  "generatedAt": "2026-12-12T17:04:03.192370+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -7411,7 +7411,7 @@
       "id": "5811-helen-ave-st-louis-mo-63136",
       "address": "5811 Helen Ave. St. Louis MO 63136",
       "onMarketDate": "6/8/2026",
-      "lastUpdate": "12/3/2026",
+      "lastUpdate": "12/11/2026",
       "area": "MO - St. Louis",
       "down": "$2,800",
       "monthly": "$900",
@@ -7419,7 +7419,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 2,
       "lat": 38.71739720000001,
       "lng": -90.2590575
