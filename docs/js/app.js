@@ -758,6 +758,9 @@ function updateSliderArrows(section) {
   const prev = section.querySelector(".featured-prev"), next = section.querySelector(".featured-next"), count = section.querySelector(".featured-count");
   const total = row.querySelectorAll(".card").length;
   const overflow = row.scrollWidth > row.clientWidth + 2;
+  // Blur the cards cut off at either edge (CSS .slider-partial).
+  const rb = row.getBoundingClientRect();
+  for (const c of row.querySelectorAll(".card")) { const r = c.getBoundingClientRect(); c.classList.toggle("slider-partial", r.right > rb.left + 2 && r.left < rb.right - 2 && (r.left < rb.left - 2 || r.right > rb.right + 2)); }
   if (!overflow) { prev.classList.add("hidden"); next.classList.add("hidden"); count.textContent = ""; return; }
   // Count only the cards fully in view, so a half card at either edge isn't counted.
   const rr = row.getBoundingClientRect(), cards = [...row.querySelectorAll(".card")];
@@ -2918,13 +2921,30 @@ function copyResultsLink() {
 // Filter and Sort are deliberately separate buttons/panels, per Aaron's
 // explicit 2026-08-21 request -- opening one closes the other so only one
 // dropdown-style panel is ever open at a time.
+// Open as a tab with an X (Aaron 2026-12-14): the open button gets .tab-open
+// (CSS joins it to the panel's outline) and its icon becomes an X until the
+// panel closes. syncSearchTabs() reads the panels, so it is always right.
+const SEARCH_TAB_X = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>';
+function syncSearchTabs() {
+  for (const [btnId, panelId, label] of [["filter-toggle", "filter-panel", "Filters"], ["sort-toggle", "sort-panel", "Sort"]]) {
+    const btn = document.getElementById(btnId), open = !document.getElementById(panelId).classList.contains("hidden");
+    const svg = btn.querySelector("svg");
+    if (!btn.dataset.icon) btn.dataset.icon = svg.outerHTML;
+    if (open !== btn.classList.contains("tab-open")) svg.outerHTML = open ? SEARCH_TAB_X : btn.dataset.icon;
+    btn.classList.toggle("tab-open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? `Close ${label.toLowerCase()}` : label);
+  }
+}
 document.getElementById("filter-toggle").addEventListener("click", () => {
   document.getElementById("sort-panel").classList.add("hidden");
   document.getElementById("filter-panel").classList.toggle("hidden");
+  syncSearchTabs();
 });
 document.getElementById("sort-toggle").addEventListener("click", () => {
   document.getElementById("filter-panel").classList.add("hidden");
   document.getElementById("sort-panel").classList.toggle("hidden");
+  syncSearchTabs();
 });
 // Re-renders the card grid, and -- if the map accordion is currently open --
 // the map's markers too, so the two never show a different set of listings

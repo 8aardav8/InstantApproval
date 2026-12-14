@@ -234,7 +234,18 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 }
 
 /* ---------- search + filters ---------- */
-.search-row { display: flex; gap: 8px; margin-bottom: 12px; }
+.search-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 12px; }
+/* Filter / Sort open as a tab (Aaron 2026-12-14: "open up as a tab with an
+   outline surrounding the button and all the filters, and I'd like the button
+   icon to change to an X while that tab is open"). The open button grows down
+   over the 12px gap and the panel's top border, so button and panel read as
+   one outlined shape; its own height still counts as 40px in the row. */
+.search-row .icon-btn-outline.tab-open {
+  height: 55px; margin-bottom: -15px; border-radius: 12px 12px 0 0; z-index: 2;
+  border: 1.5px solid var(--blue); border-bottom: none; background: #fff; color: var(--blue);
+}
+#view-list > .filter-panel { border: 1.5px solid var(--blue); }
+#sort-panel { border-top-right-radius: 0; } /* Sort is the rightmost button: its tab lines up with the panel's right edge */
 .search-input-wrap { position: relative; flex: 1; }
 .search-icon {
   position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray-text);
@@ -1458,6 +1469,11 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .featured-row { display: grid; grid-auto-flow: column; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 6px; -webkit-overflow-scrolling: touch;
   grid-auto-columns: calc((100% - 32px) / 4); scroll-padding-left: calc((100% - 32px) / 8 + 8px); }
 .featured-row > .card { scroll-snap-align: start; }
+/* Phones: half + 2 + half on the homepage (Aaron 2026-12-14: "two and 2 half's
+   on a cell phone and three and 2 half's on the full width"). */
+@media (max-width: 599px) {
+  .featured-row { grid-auto-columns: calc((100% - 24px) / 3); scroll-padding-left: calc((100% - 24px) / 6 + 8px); }
+}
 .similar-homes .featured-row { grid-auto-columns: calc((100% - 16px) / 2); scroll-padding-left: calc((100% - 16px) / 4 + 8px); }
 .featured-row .card-body { padding: 5px 6px 7px; }
 .featured-row .card-status { font-size: 9.5px; }
@@ -1469,6 +1485,12 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .featured-row .card-heart { width: 26px; height: 26px; top: 4px; right: 4px; }
 .featured-row .card-heart svg { width: 14px; height: 14px; }
 .featured-deals .featured-arrow { top: 30%; width: 28px; height: 28px; font-size: 18px; }
+/* Half cards at the edges are blurred so the whole cards in the middle stand
+   out and the arrows read clearly on top (Aaron 2026-12-14: "make the half
+   cards on either side a little bit blurry. so it centers whatever's in the
+   middle"). updateSliderArrows() in app.js marks them .slider-partial. */
+.featured-row > .card { transition: filter 0.2s, opacity 0.2s; }
+.featured-row > .card.slider-partial { filter: blur(2px); opacity: 0.7; }
 /* Similar Homes cards are wide again (one whole card plus halves), so their
    text goes back to the regular card size. */
 .similar-homes .featured-row .card-body { padding: 10px 12px 14px; }
@@ -1481,14 +1503,11 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .similar-homes .featured-arrow { width: 36px; height: 36px; font-size: 24px; }
 
 /* ---------- Top band (2026-12-14) ----------
-   Stats + Featured Deals on a light blue-gray band edge to edge, so the white
-   Home Search below reads as the first thing to use. Full width without a
-   sideways scrollbar: a spread box-shadow paints the sides, clip-path keeps
-   it from spilling above or below. */
-.top-band {
-  background: #d6e2f8; margin: -16px 0 18px; padding: 14px 0 4px;
-  box-shadow: 0 0 0 100vmax #d6e2f8; clip-path: inset(0 -100vmax);
-}
+   Stats + Featured Deals on a light blue band, so the white Home Search below
+   reads as the first thing to use. Same width as the site, not the whole
+   browser (Aaron 2026-12-14: "doesn't need to be full browser width; it can
+   just be the same width as the site"): it reaches over main's 16px padding. */
+.top-band { background: #d6e2f8; margin: -16px -16px 18px; padding: 14px 16px 4px; }
 .top-band .featured-deals { margin: 4px 0 8px; }
 .top-band .featured-title { font-size: 16px; margin-bottom: 8px; }
 /* Card border: same green as the Reserve button; the FEATURED pill stays blue (Aaron 2026-11-20). */
