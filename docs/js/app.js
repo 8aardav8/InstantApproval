@@ -744,19 +744,60 @@ function featuredCardStep(row) {
 // this starts the row on that position too (the second card), so the first
 // card shows as the left half. Only when there are enough cards to fill the
 // right side as well; otherwise the row starts at the beginning.
-function peekSliderStart(row) {
+//
+// Circular since 2026-12-14 (Aaron: "I would like it to be circular ... you can
+// keep scrolling in one direction and just goes back to the beginning of the
+// list again. I don't want it to come to an end on either side"). When there
+// are enough cards to loop, makeCards() builds two more full sets (fresh cards,
+// so taps and hearts work on every copy): one before and one after the real
+// set. The row starts in the middle set with card 1 as the first whole card
+// (the last card peeks as the left half); whenever scrolling stops in the first
+// or last set, wrapSliderLoop() jumps back by exactly one set's width, which
+// looks the same, so there is never an end. Each card carries data-loop-idx
+// (its place in the list) for the "1–3 of 10" count.
+function peekSliderStart(row, makeCards) {
   const card = row && row.querySelector(".card");
   if (!card) return;
-  const w = card.getBoundingClientRect().width, total = row.querySelectorAll(".card").length;
+  const cards = [...row.querySelectorAll(".card")];
+  cards.forEach((c, i) => { c.dataset.loopIdx = String(i); });
+  const w = card.getBoundingClientRect().width, total = cards.length;
   const full = Math.round((row.clientWidth - w) / featuredCardStep(row)); // whole cards between the two halves
-  row.scrollLeft = total >= full + 2 ? w / 2 : 0;
+  delete row.dataset.loop;
+  if (total < full + 2) { row.scrollLeft = 0; return; }
+  if (typeof makeCards === "function") {
+    const tag = (list) => { list.forEach((c, i) => { c.dataset.loopIdx = String(i); c.dataset.loopCopy = "1"; }); return list; };
+    row.prepend(...tag(makeCards()));
+    row.append(...tag(makeCards()));
+    row.dataset.loop = String(total);
+    row.scrollLeft = (total - 1) * featuredCardStep(row) + w / 2; // card 1 first whole card; the last card is the left half
+  } else {
+    row.scrollLeft = w / 2;
+  }
+}
+function wrapSliderLoop(row) {
+  const total = Number(row.dataset.loop);
+  if (!total) return;
+  const step = featuredCardStep(row), half = (step - sliderGap(row)) / 2, set = total * step;
+  let x = row.scrollLeft;
+  if (x < set * 0.5) x += set;
+  else if (x > set * 1.5) x -= set;
+  else return;
+  row.scrollLeft = Math.round((x - half) / step) * step + half; // land on a card's half-card spot
+}
+// A row can be redrawn several times before the next frame (the homes list
+// renders more than once on load). Only the newest draw may set up the loop,
+// or each would add its own copies.
+function afterSliderRender(row, fn) {
+  const id = (row._renderId = (row._renderId || 0) + 1);
+  requestAnimationFrame(() => { if (row._renderId === id) fn(); });
 }
 // Arrows and "1–2 of 5" for any slider section (Featured Deals, Similar Homes).
 function updateSliderArrows(section) {
   const row = section && section.querySelector(".featured-row");
   if (!row) return;
   const prev = section.querySelector(".featured-prev"), next = section.querySelector(".featured-next"), count = section.querySelector(".featured-count");
-  const total = row.querySelectorAll(".card").length;
+  const looping = Number(row.dataset.loop) > 0;
+  const total = looping ? Number(row.dataset.loop) : row.querySelectorAll(".card").length;
   const overflow = row.scrollWidth > row.clientWidth + 2;
   // Blur the cards cut off at either edge (CSS .slider-partial).
   const rb = row.getBoundingClientRect();
@@ -764,11 +805,12 @@ function updateSliderArrows(section) {
   if (!overflow) { prev.classList.add("hidden"); next.classList.add("hidden"); count.textContent = ""; return; }
   // Count only the cards fully in view, so a half card at either edge isn't counted.
   const rr = row.getBoundingClientRect(), cards = [...row.querySelectorAll(".card")];
-  const whole = cards.map((c, i) => { const r = c.getBoundingClientRect(); return r.left >= rr.left - 2 && r.right <= rr.right + 2 ? i + 1 : 0; }).filter(Boolean);
+  const whole = cards.map((c, i) => { const r = c.getBoundingClientRect(); return r.left >= rr.left - 2 && r.right <= rr.right + 2 ? (c.dataset.loopIdx ? Number(c.dataset.loopIdx) : i) + 1 : 0; }).filter(Boolean);
   const first = whole.length ? whole[0] : 1, last = whole.length ? whole[whole.length - 1] : 1;
-  count.textContent = `${first}${last > first ? `–${last}` : ""} of ${total}`;
-  prev.classList.toggle("hidden", row.scrollLeft <= 2);
-  next.classList.toggle("hidden", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
+  // Across the loop's join the numbers wrap (9, 10, 1): list them instead of a range.
+  count.textContent = last < first ? `${whole.join(", ")} of ${total}` : `${first}${last > first ? `–${last}` : ""} of ${total}`;
+  prev.classList.toggle("hidden", !looping && row.scrollLeft <= 2);
+  next.classList.toggle("hidden", !looping && row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
 }
 function initSliderArrows(section) {
   const row = section && section.querySelector(".featured-row");
@@ -776,7 +818,11 @@ function initSliderArrows(section) {
   section.dataset.arrowsReady = "1";
   section.querySelector(".featured-prev").addEventListener("click", () => row.scrollBy({ left: -featuredCardStep(row), behavior: "smooth" }));
   section.querySelector(".featured-next").addEventListener("click", () => row.scrollBy({ left: featuredCardStep(row), behavior: "smooth" }));
-  row.addEventListener("scroll", () => requestAnimationFrame(() => updateSliderArrows(section)), { passive: true });
+  row.addEventListener("scroll", () => {
+    requestAnimationFrame(() => updateSliderArrows(section));
+    clearTimeout(row._loopTimer); // wrap only once scrolling has stopped, so a swipe is never cut short
+    row._loopTimer = setTimeout(() => wrapSliderLoop(row), 150);
+  }, { passive: true });
   window.addEventListener("resize", () => updateSliderArrows(section));
 }
 function updateFeaturedArrows() { updateSliderArrows(document.getElementById("featured-deals")); }
@@ -793,10 +839,12 @@ function renderFeaturedDeals() {
   try {
     const featured = (ALL_LISTINGS || []).filter((l) => l.featured && l.status === "Available");
     row.innerHTML = "";
-    for (const listing of featured) row.appendChild(buildListingCard(listing)); // pill and border come from decorateListingCard
+    delete row.dataset.loop;
+    const makeCards = () => featured.map((listing) => buildListingCard(listing)); // pill and border come from decorateListingCard
+    row.append(...makeCards());
     section.classList.toggle("hidden", featured.length === 0);
     initFeaturedArrows();
-    requestAnimationFrame(() => { peekSliderStart(row); updateFeaturedArrows(); });
+    afterSliderRender(row, () => { peekSliderStart(row, makeCards); updateFeaturedArrows(); });
   } catch (e) {
     section.classList.add("hidden");
   }
@@ -1216,14 +1264,16 @@ function renderSimilarHomes(listing) {
   try {
     const row = section.querySelector(".featured-row"), list = similarHomes(listing);
     row.innerHTML = "";
-    for (const l of list) {
+    delete row.dataset.loop;
+    const makeCards = () => list.map((l) => {
       const card = buildListingCard(l);
       card.addEventListener("click", () => window.scrollTo(0, 0)); // runs after showDetail opens that home
-      row.appendChild(card);
-    }
+      return card;
+    });
+    row.append(...makeCards());
     section.classList.toggle("hidden", list.length === 0);
     initSliderArrows(section);
-    requestAnimationFrame(() => { peekSliderStart(row); updateSliderArrows(section); });
+    afterSliderRender(row, () => { peekSliderStart(row, makeCards); updateSliderArrows(section); });
   } catch (e) {
     section.classList.add("hidden");
   }
