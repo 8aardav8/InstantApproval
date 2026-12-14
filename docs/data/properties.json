@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:41:10.126256+00:00",
+  "generatedAt": "2026-12-14T22:41:45.250937+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -32708,7 +32708,7 @@
       "id": "5445-robin-ave-saint-louis-mo-63120",
       "address": "5445 Robin Ave, Saint Louis, MO 63120",
       "onMarketDate": "",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/13/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
       "monthly": "$895",
@@ -32716,7 +32716,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 3,
       "lat": 38.701756,
       "lng": -90.2494164
