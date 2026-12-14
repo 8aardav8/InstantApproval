@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:32:34.546284+00:00",
+  "generatedAt": "2026-12-14T22:33:04.718867+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -175,7 +175,7 @@
       "id": "2107-w-wiswall-st-peoria-il-61605",
       "address": "2107 W Wiswall St, Peoria, IL 61605",
       "onMarketDate": "12/7/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/11/2026",
       "area": "IL - Peoria",
       "down": "$2,000",
       "monthly": "$975",
@@ -183,7 +183,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1408",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 40.6806576,
       "lng": -89.62655339999999
