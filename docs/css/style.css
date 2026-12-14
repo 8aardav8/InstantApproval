@@ -1448,12 +1448,46 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 /* ---------- Featured Deals strip (2026-11-20) ---------- */
 .featured-deals { margin: 4px 0 18px; }
 .featured-title { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
-/* Same width as the regular two-column grid (Aaron 2026-11-21: "the same size as the others in portrait mode"); more than two scroll sideways. */
+/* Same width as the regular two-column grid (Aaron 2026-11-21: "the same size as the others in portrait mode"); more than two scroll sideways.
+   Since 2026-12-14 this base size is only for Similar Homes on a home's page;
+   Featured Deals is smaller (below). */
 .featured-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 2); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 8px; -webkit-overflow-scrolling: touch; }
 .featured-row > .card { scroll-snap-align: start; }
 @media (orientation: landscape) and (min-width: 640px) {
   .featured-row { grid-auto-columns: calc((100% - 24px) / 3); }
 }
+/* Featured Deals smaller since 2026-12-14 (Aaron: "maybe just the featured
+   deals. I'd like to make them smaller"; replaces the 11-21 "same size as the
+   others" for this row): about 2.6 cards in view on a phone so the next one
+   peeks, about 3.4 on wider screens. */
+#featured-deals .featured-row { grid-auto-columns: calc((100% - 20px) / 2.6); gap: 10px; padding: 2px 0 6px; }
+@media (min-width: 600px) {
+  #featured-deals .featured-row { grid-auto-columns: calc((100% - 30px) / 3.4); }
+}
+@media (min-width: 900px) {
+  #featured-deals .featured-row { grid-auto-columns: calc((100% - 40px) / 4.6); }
+}
+#featured-deals .card-body { padding: 6px 8px 8px; }
+#featured-deals .card-status { font-size: 10.5px; }
+#featured-deals .card-address { font-size: 12.5px; margin: 2px 0; }
+#featured-deals .card-meta, #featured-deals .card-money { font-size: 11.5px; }
+#featured-deals .card-money { margin-top: 2px; }
+#featured-deals .featured-badge { top: 6px; left: 6px; font-size: 9.5px; padding: 3px 6px; }
+#featured-deals .card-ribbon { font-size: 10.5px; padding: 3px 6px; }
+#featured-deals .card-heart { transform: scale(0.85); transform-origin: top right; }
+#featured-deals .featured-arrow { top: 30%; width: 30px; height: 30px; font-size: 20px; }
+
+/* ---------- Top band (2026-12-14) ----------
+   Stats + Featured Deals on a light blue-gray band edge to edge, so the white
+   Home Search below reads as the first thing to use. Full width without a
+   sideways scrollbar: a spread box-shadow paints the sides, clip-path keeps
+   it from spilling above or below. */
+.top-band {
+  background: #d6e2f8; margin: -16px 0 18px; padding: 14px 0 4px;
+  box-shadow: 0 0 0 100vmax #d6e2f8; clip-path: inset(0 -100vmax);
+}
+.top-band .featured-deals { margin: 4px 0 8px; }
+.top-band .featured-title { font-size: 16px; margin-bottom: 8px; }
 /* Card border: same green as the Reserve button; the FEATURED pill stays blue (Aaron 2026-11-20). */
 .card-featured { border: 2px solid #00D632; }
 .featured-badge { position: absolute; top: 10px; left: 10px; z-index: 5; background: var(--blue); color: #fff; font-size: 11px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 8px; border-radius: 999px; }
