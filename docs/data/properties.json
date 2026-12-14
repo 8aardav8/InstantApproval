@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:49:52.339793+00:00",
+  "generatedAt": "2026-12-14T22:50:44.793929+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -1313,7 +1313,7 @@
       "id": "2002-country-squire-dr-urbana-il-61-802",
       "address": "2002 Country Squire Dr Urbana IL 61,802",
       "onMarketDate": "11/10/2026",
-      "lastUpdate": "12/4/2026",
+      "lastUpdate": "12/14/2026",
       "area": "IL - Rural",
       "down": "$5,000",
       "monthly": "$1,675",
@@ -1321,7 +1321,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "1665",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.1026662,
       "lng": -88.1836481
@@ -23949,7 +23949,7 @@
       "id": "2444-hodges-ave-granite-city-il-62040",
       "address": "2444 Hodges Ave, Granite City, IL 62040",
       "onMarketDate": "11/30/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/14/2026",
       "area": "IL - East St Louis",
       "down": "$1,500",
       "monthly": "$825",
@@ -23957,7 +23957,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 3,
       "priceReducedOn": "2026-12-01",
       "lat": 38.7065286,
