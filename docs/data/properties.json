@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:41:45.250937+00:00",
+  "generatedAt": "2026-12-14T22:44:01.275840+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -33405,7 +33405,7 @@
       "id": "233-n-11th-st-belleville-il-62220",
       "address": "233 N 11th St, Belleville, IL 62220",
       "onMarketDate": "8/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/13/2026",
       "area": "IL - East St Louis",
       "down": "$1,300",
       "monthly": "$900",
@@ -33413,7 +33413,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1639",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "priceReducedOn": "2026-12-01",
       "lat": 38.5180956,
