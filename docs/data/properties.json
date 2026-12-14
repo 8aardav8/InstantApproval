@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:39:20.327861+00:00",
+  "generatedAt": "2026-12-14T22:41:10.126256+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -743,7 +743,7 @@
       "id": "3229-fulton-st-saginaw-mi-48-601",
       "address": "3229 Fulton St Saginaw MI 48,601",
       "onMarketDate": "11/25/2026",
-      "lastUpdate": "11/25/2026",
+      "lastUpdate": "12/12/2026",
       "area": "MI",
       "down": "$2,000",
       "monthly": "$800",
@@ -751,7 +751,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "695",
-      "status": "Available",
+      "status": "Pending",
       "livability": null,
       "lat": 43.4085275,
       "lng": -83.9229852
@@ -26771,7 +26771,7 @@
       "id": "5338-claxton-ave-saint-louis-mo-63120",
       "address": "5338 Claxton Ave, Saint Louis, MO 63120",
       "onMarketDate": "8/11/2025",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/12/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$1,195",
@@ -26779,7 +26779,7 @@
       "beds": "3",
       "baths": "3",
       "sqft": "1196",
-      "status": "Sold",
+      "status": "Off Market",
       "livability": 4,
       "lat": 38.6931414,
       "lng": -90.2440286
