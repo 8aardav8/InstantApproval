@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-14T22:44:01.275840+00:00",
+  "generatedAt": "2026-12-14T22:44:37.165774+00:00",
   "listings": [
+    {
+      "id": "3115-harold-st-saginaw-mi-48601",
+      "address": "3115 Harold St, Saginaw, MI 48601",
+      "onMarketDate": "12/13/2026",
+      "lastUpdate": "12/13/2026",
+      "area": "MI",
+      "down": "$2,500",
+      "monthly": "$850",
+      "picsLink": "https://photos.app.goo.gl/sn68uZkx7kkSupCe7",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 43.4093217,
+      "lng": -83.92519039999999
+    },
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
       "address": "5400 Church Rd East St Louis IL 62,207",
