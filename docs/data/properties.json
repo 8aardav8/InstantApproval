@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:46:22.481637+00:00",
+  "generatedAt": "2026-12-14T22:47:26.174098+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -158,7 +158,7 @@
       "id": "5516-acme-ave-saint-louis-mo-63136",
       "address": "5516 Acme Ave., Saint Louis, MO 63136",
       "onMarketDate": "12/8/2026",
-      "lastUpdate": "12/10/2026",
+      "lastUpdate": "12/13/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$950",
@@ -166,7 +166,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "888",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 2,
       "lat": 38.708809,
       "lng": -90.2591236
@@ -520,16 +520,17 @@
       "id": "422-w-thomas-st-danville-va-24-540",
       "address": "422 W Thomas St Danville VA 24,540",
       "onMarketDate": "12/4/2026",
-      "lastUpdate": "12/4/2026",
+      "lastUpdate": "12/13/2026",
       "area": "Virginia",
-      "down": "$3,750",
-      "monthly": "$1,350",
+      "down": "$2,500",
+      "monthly": "$1,250",
       "picsLink": "",
       "beds": "2",
       "baths": "2",
       "sqft": "1394",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-14",
       "lat": 36.5990949,
       "lng": -79.389952
     },
