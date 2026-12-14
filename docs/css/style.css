@@ -1448,34 +1448,37 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 /* ---------- Featured Deals strip (2026-11-20) ---------- */
 .featured-deals { margin: 4px 0 18px; }
 .featured-title { font-size: 18px; font-weight: 800; margin: 0 0 10px; }
-/* Same width as the regular two-column grid (Aaron 2026-11-21: "the same size as the others in portrait mode"); more than two scroll sideways.
-   Since 2026-12-14 this base size is only for Similar Homes on a home's page;
-   Featured Deals is smaller (below). */
-.featured-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 12px) / 2); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 8px; -webkit-overflow-scrolling: touch; }
+/* Half a card showing on each side (Aaron 2026-12-14: "Three cards plus a half
+   on either side for the homepage and one card plus a half on either side for
+   the similar"; replaces the 11-21 "same size as the others"). On every screen
+   width. Homepage: half + 3 + half = 4 card widths and 4 gaps across the row.
+   Similar Homes: half + 1 + half = 2 widths and 2 gaps. scroll-padding-left
+   (half a card plus a gap) makes each card snap half a card in from the left
+   edge; peekSliderStart() in app.js starts the row there. */
+.featured-row { display: grid; grid-auto-flow: column; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 6px; -webkit-overflow-scrolling: touch;
+  grid-auto-columns: calc((100% - 32px) / 4); scroll-padding-left: calc((100% - 32px) / 8 + 8px); }
 .featured-row > .card { scroll-snap-align: start; }
-@media (orientation: landscape) and (min-width: 640px) {
-  .featured-row { grid-auto-columns: calc((100% - 24px) / 3); }
-}
-/* Featured Deals smaller since 2026-12-14 (Aaron: "maybe just the featured
-   deals. I'd like to make them smaller"; replaces the 11-21 "same size as the
-   others" for this row): about 2.6 cards in view on a phone so the next one
-   peeks, about 3.4 on wider screens. */
-#featured-deals .featured-row { grid-auto-columns: calc((100% - 20px) / 2.6); gap: 10px; padding: 2px 0 6px; }
-@media (min-width: 600px) {
-  #featured-deals .featured-row { grid-auto-columns: calc((100% - 30px) / 3.4); }
-}
-@media (min-width: 900px) {
-  #featured-deals .featured-row { grid-auto-columns: calc((100% - 40px) / 4.6); }
-}
-#featured-deals .card-body { padding: 6px 8px 8px; }
-#featured-deals .card-status { font-size: 10.5px; }
-#featured-deals .card-address { font-size: 12.5px; margin: 2px 0; }
-#featured-deals .card-meta, #featured-deals .card-money { font-size: 11.5px; }
-#featured-deals .card-money { margin-top: 2px; }
-#featured-deals .featured-badge { top: 6px; left: 6px; font-size: 9.5px; padding: 3px 6px; }
-#featured-deals .card-ribbon { font-size: 10.5px; padding: 3px 6px; }
-#featured-deals .card-heart { transform: scale(0.85); transform-origin: top right; }
-#featured-deals .featured-arrow { top: 30%; width: 30px; height: 30px; font-size: 20px; }
+.similar-homes .featured-row { grid-auto-columns: calc((100% - 16px) / 2); scroll-padding-left: calc((100% - 16px) / 4 + 8px); }
+.featured-row .card-body { padding: 5px 6px 7px; }
+.featured-row .card-status { font-size: 9.5px; }
+.featured-row .card-address { font-size: 11.5px; margin: 2px 0; line-height: 1.25; }
+.featured-row .card-meta, .featured-row .card-money { font-size: 10.5px; }
+.featured-row .card-money { margin-top: 1px; }
+.featured-row .featured-badge { top: 4px; left: 4px; font-size: 8.5px; padding: 2px 5px; }
+.featured-row .card-ribbon { font-size: 9.5px; padding: 2px 4px; }
+.featured-row .card-heart { width: 26px; height: 26px; top: 4px; right: 4px; }
+.featured-row .card-heart svg { width: 14px; height: 14px; }
+.featured-deals .featured-arrow { top: 30%; width: 28px; height: 28px; font-size: 18px; }
+/* Similar Homes cards are wide again (one whole card plus halves), so their
+   text goes back to the regular card size. */
+.similar-homes .featured-row .card-body { padding: 10px 12px 14px; }
+.similar-homes .featured-row .card-status { font-size: 12px; }
+.similar-homes .featured-row .card-address { font-size: 14px; margin: 4px 0; }
+.similar-homes .featured-row .card-meta, .similar-homes .featured-row .card-money { font-size: 13px; }
+.similar-homes .featured-row .card-ribbon { font-size: 12px; padding: 4px 10px; }
+.similar-homes .featured-row .card-heart { width: 34px; height: 34px; top: 10px; right: 10px; }
+.similar-homes .featured-row .card-heart svg { width: 18px; height: 18px; }
+.similar-homes .featured-arrow { width: 36px; height: 36px; font-size: 24px; }
 
 /* ---------- Top band (2026-12-14) ----------
    Stats + Featured Deals on a light blue-gray band edge to edge, so the white

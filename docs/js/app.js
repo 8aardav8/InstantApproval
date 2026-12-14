@@ -733,9 +733,23 @@ function decorateListingCard(card, photoWrap, listing) {
 // that the featured deals can be scrolled"; arrows + a count, peek may come
 // later). Arrows and "1–2 of 5" show only when the row is wider than the
 // screen; each arrow tap moves one card.
+function sliderGap(row) { return parseFloat(getComputedStyle(row).columnGap) || 0; }
 function featuredCardStep(row) {
   const card = row.querySelector(".card");
-  return card ? card.getBoundingClientRect().width + 12 : row.clientWidth;
+  return card ? card.getBoundingClientRect().width + sliderGap(row) : row.clientWidth;
+}
+// Half a card showing on each side (Aaron 2026-12-14: "Three cards plus a half
+// on either side for the homepage and one card plus a half on either side for
+// the similar"). The CSS snaps each card half a card in from the left edge;
+// this starts the row on that position too (the second card), so the first
+// card shows as the left half. Only when there are enough cards to fill the
+// right side as well; otherwise the row starts at the beginning.
+function peekSliderStart(row) {
+  const card = row && row.querySelector(".card");
+  if (!card) return;
+  const w = card.getBoundingClientRect().width, total = row.querySelectorAll(".card").length;
+  const full = Math.round((row.clientWidth - w) / featuredCardStep(row)); // whole cards between the two halves
+  row.scrollLeft = total >= full + 2 ? w / 2 : 0;
 }
 // Arrows and "1–2 of 5" for any slider section (Featured Deals, Similar Homes).
 function updateSliderArrows(section) {
@@ -745,10 +759,10 @@ function updateSliderArrows(section) {
   const total = row.querySelectorAll(".card").length;
   const overflow = row.scrollWidth > row.clientWidth + 2;
   if (!overflow) { prev.classList.add("hidden"); next.classList.add("hidden"); count.textContent = ""; return; }
-  const step = featuredCardStep(row);
-  const first = Math.round(row.scrollLeft / step) + 1;
-  const shown = Math.max(1, Math.round((row.clientWidth + 12) / step));
-  const last = Math.min(total, first + shown - 1);
+  // Count only the cards fully in view, so a half card at either edge isn't counted.
+  const rr = row.getBoundingClientRect(), cards = [...row.querySelectorAll(".card")];
+  const whole = cards.map((c, i) => { const r = c.getBoundingClientRect(); return r.left >= rr.left - 2 && r.right <= rr.right + 2 ? i + 1 : 0; }).filter(Boolean);
+  const first = whole.length ? whole[0] : 1, last = whole.length ? whole[whole.length - 1] : 1;
   count.textContent = `${first}${last > first ? `–${last}` : ""} of ${total}`;
   prev.classList.toggle("hidden", row.scrollLeft <= 2);
   next.classList.toggle("hidden", row.scrollLeft + row.clientWidth >= row.scrollWidth - 2);
@@ -779,7 +793,7 @@ function renderFeaturedDeals() {
     for (const listing of featured) row.appendChild(buildListingCard(listing)); // pill and border come from decorateListingCard
     section.classList.toggle("hidden", featured.length === 0);
     initFeaturedArrows();
-    requestAnimationFrame(updateFeaturedArrows);
+    requestAnimationFrame(() => { peekSliderStart(row); updateFeaturedArrows(); });
   } catch (e) {
     section.classList.add("hidden");
   }
@@ -1206,7 +1220,7 @@ function renderSimilarHomes(listing) {
     }
     section.classList.toggle("hidden", list.length === 0);
     initSliderArrows(section);
-    requestAnimationFrame(() => updateSliderArrows(section));
+    requestAnimationFrame(() => { peekSliderStart(row); updateSliderArrows(section); });
   } catch (e) {
     section.classList.add("hidden");
   }
