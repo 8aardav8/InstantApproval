@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:47:26.174098+00:00",
+  "generatedAt": "2026-12-14T22:48:14.491280+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -744,7 +744,7 @@
       "id": "4510-fairview-street-detroit-mi-48-214",
       "address": "4510 Fairview Street Detroit MI 48,214",
       "onMarketDate": "11/26/2026",
-      "lastUpdate": "12/1/2026",
+      "lastUpdate": "12/13/2026",
       "area": "MI",
       "down": "$2,500",
       "monthly": "$925",
@@ -752,7 +752,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "864",
-      "status": "Available",
+      "status": "Pending",
       "livability": null,
       "lat": 42.38345109999999,
       "lng": -82.9852602
@@ -17874,16 +17874,17 @@
       "id": "107-judith-ln-cahokia-il-62206",
       "address": "107 Judith Ln, Cahokia, IL 62206",
       "onMarketDate": "8/11/2026",
-      "lastUpdate": "11/3/2026",
+      "lastUpdate": "12/13/2026",
       "area": "IL - East St Louis",
-      "down": "$1,500",
-      "monthly": "$875",
+      "down": "$1,000",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/u/0/folders/1CQ3NUjFzLfBqW_IiFuE23TFDuaBiN5Ic",
       "beds": "3",
       "baths": "2",
       "sqft": "1453",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-14",
       "lat": 38.5844363,
       "lng": -90.1734345
     },
