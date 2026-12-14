@@ -457,6 +457,23 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
   padding: 8px 2px; cursor: pointer; white-space: nowrap; text-align: center;
 }
 .step-tab.active { color: #fff; font-weight: 800; background: var(--blue); border-color: var(--blue); }
+/* Folder tabs since 2026-12-14 (Aaron: "The way you made the filter and sort
+   buttons turn into a tab, I really like that, and I'd like to do the same
+   thing on the how it works page with the steps one through five ... surround
+   the content with a colored border in the same way"). The open step's tab is
+   white with a blue outline and no bottom edge, sitting over the blue outline
+   of its content card, so the two read as one shape; the other tabs are gray
+   tabs resting on that line. The outer corner under step 1 or step 5 is square
+   so the tab lines up with the card's edge. */
+.step-tabs { border-bottom: none; padding-bottom: 0; margin-bottom: 0; align-items: flex-end; gap: 4px; }
+.step-tab { border-radius: 10px 10px 0 0; border-bottom: none; background: #eef1f6; color: #4b5563; padding: 8px 2px; }
+.step-tab.active {
+  position: relative; z-index: 2; margin-bottom: -1.5px; padding: 11px 2px 10px;
+  background: #fff; color: var(--blue); border: 1.5px solid var(--blue); border-bottom: none;
+}
+#tab-steps .step-content { border: 1.5px solid var(--blue); }
+#tab-steps:has(.step-tab[data-step="1"].active) .step-content { border-top-left-radius: 0; }
+#tab-steps:has(.step-tab[data-step="5"].active) .step-content { border-top-right-radius: 0; }
 .step-actions { display: flex; gap: 10px; margin-top: 16px; }
 /* Swipe-between-steps support, added 2026-08-29 per Aaron's direct
    request -- a light touch-feedback cue (brief opacity dip) so a real
