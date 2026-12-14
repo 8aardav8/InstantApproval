@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:38:13.335405+00:00",
+  "generatedAt": "2026-12-14T22:38:49.125419+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -11884,7 +11884,7 @@
       "onMarketDate": "12/11/2026",
       "lastUpdate": "12/11/2026",
       "area": "IL - Decatur",
-      "down": "$3,500",
+      "down": "$3,000",
       "monthly": "$1,195",
       "picsLink": "https://photos.app.goo.gl/cKnwfSoBeLuroZ177",
       "beds": "5",
@@ -11892,6 +11892,7 @@
       "sqft": "1200",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-14",
       "lat": 39.8367373,
       "lng": -88.94902309999999
     },
