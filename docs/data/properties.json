@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:33:04.718867+00:00",
+  "generatedAt": "2026-12-14T22:33:34.923375+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -950,16 +950,17 @@
       "id": "69-saint-ambrose-dr-cahokia-il-62-206",
       "address": "69 Saint Ambrose Dr Cahokia IL 62,206",
       "onMarketDate": "11/19/2026",
-      "lastUpdate": "11/19/2026",
+      "lastUpdate": "12/11/2026",
       "area": "IL - East St Louis",
       "down": "$2,000",
-      "monthly": "$795",
+      "monthly": "$695",
       "picsLink": "https://drive.google.com/drive/folders/1rB7Quv3ty1AWB2RieqcVpXhI1SP1hhPS?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "864",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-14",
       "lat": 38.553163,
       "lng": -90.19807159999999
     },
