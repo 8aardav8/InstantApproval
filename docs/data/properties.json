@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:28:50.406913+00:00",
+  "generatedAt": "2026-12-14T22:30:10.555840+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -2609,7 +2609,7 @@
       "id": "125-s-16th-st-decatur-il-62521",
       "address": "125 S 16th St Decatur IL 62521",
       "onMarketDate": "10/5/2026",
-      "lastUpdate": "11/9/2026",
+      "lastUpdate": "11/6/2026",
       "area": "IL - Decatur",
       "down": "$1,800",
       "monthly": "$825",
@@ -2617,7 +2617,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "988",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8415246,
       "lng": -88.93541090000001
