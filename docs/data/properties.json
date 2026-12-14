@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T22:31:51.380215+00:00",
+  "generatedAt": "2026-12-14T22:32:34.546284+00:00",
   "listings": [
     {
       "id": "5400-church-rd-east-st-louis-il-62-207",
@@ -13617,7 +13617,7 @@
       "id": "1214-w-butler-st-peoria-il-61605",
       "address": "1214 W Butler St, Peoria, IL 61605",
       "onMarketDate": "11/26/2026",
-      "lastUpdate": "11/26/2026",
+      "lastUpdate": "12/11/2026",
       "area": "IL - Peoria",
       "down": "$2,000",
       "monthly": "$795",
@@ -13625,7 +13625,7 @@
       "beds": "4",
       "baths": "1",
       "sqft": "1440",
-      "status": "Sold",
+      "status": "Pending",
       "livability": 0,
       "lat": 40.683867,
       "lng": -89.6129672
@@ -29730,7 +29730,7 @@
       "id": "1926-n-monroe-st-decatur-il-62526",
       "address": "1926 N Monroe St, Decatur, IL 62526",
       "onMarketDate": "11/19/2026",
-      "lastUpdate": "12/5/2026",
+      "lastUpdate": "12/11/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
       "monthly": "$750",
@@ -29738,7 +29738,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "816",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8619454,
       "lng": -88.9636003
