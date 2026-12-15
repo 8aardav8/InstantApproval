@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-15T22:54:22.605814+00:00",
+  "generatedAt": "2026-12-15T22:54:56.389018+00:00",
   "listings": [
+    {
+      "id": "19171-hanna-st-detroit-mi-48203-detroit-mi-48203",
+      "address": "19171 Hanna St, Detroit, Mi 48203, Detroit, MI 48203",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1nrAy2Q-uQmWefdrXT5XqZjKBT_VTl3IC?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 42.4337606,
+      "lng": -83.0899432
+    },
     {
       "id": "404-e-republic-st-peoria-il-61603",
       "address": "404 E Republic St, Peoria, IL 61603",
