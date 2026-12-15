@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:03:49.442432+00:00",
+  "generatedAt": "2026-12-15T23:04:37.026848+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -10,8 +10,8 @@
       "down": "$4,000",
       "monthly": "$1,195",
       "picsLink": "https://photos.app.goo.gl/ekbrpoNM2vioa3Yv9",
-      "beds": "",
-      "baths": "",
+      "beds": "5",
+      "baths": "2",
       "sqft": "",
       "status": "Available",
       "livability": 0,
