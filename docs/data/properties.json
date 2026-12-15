@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T00:41:38.432123+00:00",
+  "generatedAt": "2026-12-15T02:00:38.619939+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -27439,7 +27439,7 @@
       "id": "112-n-88th-st-centreville-il-62203",
       "address": "112 N 88th St, Centreville, IL 62203",
       "onMarketDate": "10/3/2026",
-      "lastUpdate": "11/21/2026",
+      "lastUpdate": "12/14/2026",
       "area": "IL - East St Louis",
       "down": "$1,000",
       "monthly": "$425",
@@ -27447,7 +27447,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1064",
-      "status": "Available",
+      "status": "Pending",
       "livability": 3,
       "lat": 38.5805708,
       "lng": -90.0738642
