@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:55:30.875721+00:00",
+  "generatedAt": "2026-12-15T22:56:04.394795+00:00",
   "listings": [
     {
       "id": "19171-hanna-st-detroit-mi-48203-detroit-mi-48203",
@@ -10,9 +10,9 @@
       "down": "$3,000",
       "monthly": "$1,200",
       "picsLink": "https://drive.google.com/drive/folders/1nrAy2Q-uQmWefdrXT5XqZjKBT_VTl3IC?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "908",
       "status": "Available",
       "livability": 0,
       "lat": 42.4337606,
