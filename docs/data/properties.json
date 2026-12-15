@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-15T23:02:43.010459+00:00",
+  "generatedAt": "2026-12-15T23:03:49.442432+00:00",
   "listings": [
+    {
+      "id": "304-wellons-st-suffolk-va-23434",
+      "address": "304 Wellons St, Suffolk, VA 23434",
+      "onMarketDate": "12/15",
+      "lastUpdate": "12/15/2026",
+      "area": "Virginia",
+      "down": "$4,000",
+      "monthly": "$1,195",
+      "picsLink": "https://photos.app.goo.gl/ekbrpoNM2vioa3Yv9",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.7260182,
+      "lng": -76.5904061
+    },
     {
       "id": "27-bacon-st-hampton-va-23669",
       "address": "27 Bacon St, Hampton, VA 23669",
