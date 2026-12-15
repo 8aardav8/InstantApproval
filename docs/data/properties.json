@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:53:52.314367+00:00",
+  "generatedAt": "2026-12-15T22:54:22.605814+00:00",
   "listings": [
     {
       "id": "404-e-republic-st-peoria-il-61603",
@@ -8,11 +8,11 @@
       "lastUpdate": "12/14/2026",
       "area": "IL - Peoria",
       "down": "$3,000",
-      "monthly": "",
+      "monthly": "$1,350",
       "picsLink": "https://drive.google.com/drive/folders/1UsQo5SfTCYP0geIUP-WBz5Y1xfgv0hix?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "1192",
       "status": "Available",
       "livability": 0,
       "lat": 40.7131781,
