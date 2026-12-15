@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T22:47:59.867366+00:00",
+  "generatedAt": "2026-12-15T22:49:39.301816+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -6858,7 +6858,7 @@
       "id": "1714-s-livingston-st-peoria-il-61605",
       "address": "1714 S Livingston St. Peoria IL 61605",
       "onMarketDate": "11/30/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/14/2026",
       "area": "IL - Peoria",
       "down": "$1,000",
       "monthly": "$717",
@@ -6866,7 +6866,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1050",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 40.6689733,
       "lng": -89.62787259999999
