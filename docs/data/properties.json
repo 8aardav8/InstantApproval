@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:04:37.026848+00:00",
+  "generatedAt": "2026-12-15T23:05:04.043631+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -452,16 +452,17 @@
       "id": "14557-old-courthouse-way-newport-news-va-23608",
       "address": "14557 Old Courthouse Way, Newport News, VA 23608",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/15/2026",
       "area": "Virginia",
-      "down": "$6,000",
-      "monthly": "$1,799",
+      "down": "$5,000",
+      "monthly": "$1,750",
       "picsLink": "https://drive.google.com/drive/folders/1XTfKliHfP92xxaxSSEMrds2my6vb4FOu",
       "beds": "3",
       "baths": "1.5",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-15",
       "lat": 37.1363279,
       "lng": -76.5388431
     },
