@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T02:58:03.341044+00:00",
+  "generatedAt": "2026-12-15T10:40:14.661068+00:00",
   "listings": [
     {
       "id": "3115-harold-st-saginaw-mi-48601",
@@ -1615,7 +1615,6 @@
       "sqft": "1239",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-12-01",
       "lat": 39.8971277,
       "lng": -88.930414
     },
@@ -6869,7 +6868,6 @@
       "sqft": "1050",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-01",
       "lat": 40.6689733,
       "lng": -89.62787259999999
     },
@@ -10414,7 +10412,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-01",
       "lat": 38.8675585,
       "lng": -90.099903
     },
@@ -23961,7 +23958,6 @@
       "sqft": "",
       "status": "Pending",
       "livability": 3,
-      "priceReducedOn": "2026-12-01",
       "lat": 38.7065286,
       "lng": -90.13048289999999
     },
@@ -29354,7 +29350,6 @@
       "sqft": "1081",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-01",
       "lat": 39.8581785,
       "lng": -88.95890539999999
     },
@@ -33436,7 +33431,6 @@
       "sqft": "1639",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-12-01",
       "lat": 38.5180956,
       "lng": -89.9965211
     },
