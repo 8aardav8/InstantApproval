@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:01:29.322242+00:00",
+  "generatedAt": "2026-12-15T23:02:14.222241+00:00",
   "listings": [
     {
       "id": "27-bacon-st-hampton-va-23669",
@@ -10,8 +10,8 @@
       "down": "$10,000",
       "monthly": "$2,199",
       "picsLink": "https://photos.app.goo.gl/bkTQ9HrPFicS27jx7",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "2",
       "sqft": "",
       "status": "Available",
       "livability": 0,
