@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-15T22:52:18.896720+00:00",
+  "generatedAt": "2026-12-15T22:53:08.959583+00:00",
   "listings": [
+    {
+      "id": "404-e-republic-st-peoria-il-61603",
+      "address": "404 E Republic St, Peoria, IL 61603",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.7131781,
+      "lng": -89.58942730000001
+    },
     {
       "id": "3115-harold-st-saginaw-mi-48601",
       "address": "3115 Harold St, Saginaw, MI 48601",
@@ -28497,7 +28514,7 @@
       "picsLink": "https://drive.google.com/drive/u/5/folders/1oA-EKqlDKi3FqTsUigW-oWzXnYIBl1Q5",
       "beds": "2",
       "baths": "2",
-      "sqft": "",
+      "sqft": "672",
       "status": "Available",
       "livability": 0,
       "lat": 39.8601979,
