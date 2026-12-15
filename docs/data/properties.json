@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-15T22:56:38.762039+00:00",
+  "generatedAt": "2026-12-15T22:57:15.370275+00:00",
   "listings": [
+    {
+      "id": "2014-w-dayton-street-flint-mi-48504",
+      "address": "2014 W Dayton Street, Flint, MI 48504",
+      "onMarketDate": "12/14",
+      "lastUpdate": "12/14/2026",
+      "area": "MI",
+      "down": "$1,000",
+      "monthly": "",
+      "picsLink": "https://talodeals-uploads-prod.nyc3.cdn.digitaloceanspaces.com/listing-uploads/3cea40cc-19a0-49f2-9501-d53cfbc72bc7",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 43.0387362,
+      "lng": -83.72803300000001
+    },
     {
       "id": "19171-hanna-st-detroit-mi-48203-detroit-mi-48203",
       "address": "19171 Hanna St, Detroit, Mi 48203, Detroit, MI 48203",
