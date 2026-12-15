@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-15T22:59:54.885584+00:00",
+  "generatedAt": "2026-12-15T23:00:56.718045+00:00",
   "listings": [
+    {
+      "id": "27-bacon-st-hampton-va-23669",
+      "address": "27 Bacon St, Hampton, VA 23669",
+      "onMarketDate": "12/15",
+      "lastUpdate": "12/15/2026",
+      "area": "Virginia",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.app.goo.gl/bkTQ9HrPFicS27jx7",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.0249542,
+      "lng": -76.35105519999999
+    },
     {
       "id": "2014-w-dayton-street-flint-mi-48504",
       "address": "2014 W Dayton Street, Flint, MI 48504",
