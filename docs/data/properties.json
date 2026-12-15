@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T23:05:04.043631+00:00",
+  "generatedAt": "2026-12-15T23:06:02.216825+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -435,16 +435,17 @@
       "id": "221-223-225-spruce-st-suffolk-va-23434",
       "address": "221/223/225 Spruce St, Suffolk, VA 23434",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/15/2026",
       "area": "Virginia",
       "down": "$5,000",
-      "monthly": "$1,850",
+      "monthly": "$1,795",
       "picsLink": "https://drive.google.com/drive/folders/1kmQtJD4DHuQ1k9W9Foe_hGlvRG0MqEq7",
       "beds": "",
       "baths": "",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-15",
       "lat": 36.723409,
       "lng": -76.5796931
     },
