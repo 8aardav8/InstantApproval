@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:32:00.592075+00:00",
+  "generatedAt": "2026-12-16T22:32:34.763051+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -2065,10 +2065,10 @@
       "lng": -89.5650525
     },
     {
-      "id": "501-carico-street-carbondale-il-62901",
-      "address": "501 Carico Street Carbondale IL 62901",
+      "id": "501-n-carico-street-carbondale-il-62901",
+      "address": "501 N Carico Street Carbondale IL 62901",
       "onMarketDate": "10/22/2026",
-      "lastUpdate": "12/9/2026",
+      "lastUpdate": "12/16/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$785",
@@ -2076,9 +2076,8 @@
       "beds": "2",
       "baths": "1",
       "sqft": "864",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 37.730861,
       "lng": -89.22162759999999
     },
