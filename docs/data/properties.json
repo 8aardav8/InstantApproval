@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:28:10.814642+00:00",
+  "generatedAt": "2026-12-16T22:28:46.202469+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -3400,7 +3400,7 @@
       "id": "912-slosson-st-akron-oh-44320",
       "address": "912 Slosson St, Akron, OH 44320",
       "onMarketDate": "9/18/2026",
-      "lastUpdate": "11/5/2026",
+      "lastUpdate": "12/15/2026",
       "area": "OH",
       "down": "$2,000",
       "monthly": "$795",
@@ -5716,7 +5716,7 @@
       "id": "1811-n-morgan-st-decatur-il-62526",
       "address": "1811 N Morgan St Decatur, IL 62526",
       "onMarketDate": "7/21/2026",
-      "lastUpdate": "11/16/2026",
+      "lastUpdate": "12/15/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$750",
@@ -5724,7 +5724,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "882",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8605123,
       "lng": -88.94880239999999
