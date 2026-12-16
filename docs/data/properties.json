@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:31:36.544458+00:00",
+  "generatedAt": "2026-12-16T22:32:00.592075+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -17922,7 +17922,7 @@
       "id": "4918-piggott-ave-east-saint-louis-il-62207",
       "address": "4918 Piggott Ave, East Saint Louis, IL 62207",
       "onMarketDate": "12/2/2026",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/16/2026",
       "area": "IL - East St Louis",
       "down": "$3,000",
       "monthly": "$995",
@@ -17930,7 +17930,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1213",
-      "status": "Available",
+      "status": "Pending",
       "livability": 3,
       "lat": 38.5775989,
       "lng": -90.1203737
