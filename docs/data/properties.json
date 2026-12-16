@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:30:17.227567+00:00",
+  "generatedAt": "2026-12-16T22:31:36.544458+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -107,7 +107,7 @@
       "id": "5400-church-rd-east-st-louis-il-62-207",
       "address": "5400 Church Rd East St Louis IL 62,207",
       "onMarketDate": "12/11/2026",
-      "lastUpdate": "12/14/2026",
+      "lastUpdate": "12/16/2026",
       "area": "IL - East St Louis",
       "down": "$2,500",
       "monthly": "$1,100",
@@ -115,7 +115,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1400",
-      "status": "Pending",
+      "status": "Available",
       "livability": 4,
       "lat": 38.5689846,
       "lng": -90.1215568
@@ -713,7 +713,7 @@
       "id": "105-baggott-street-zeigler-il-62-999",
       "address": "105 Baggott Street Zeigler IL 62,999",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/15/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$899",
@@ -721,7 +721,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1218",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 37.8964085,
       "lng": -89.04923219999999
