@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T22:28:46.202469+00:00",
+  "generatedAt": "2026-12-16T22:29:17.192401+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -10195,16 +10195,17 @@
       "id": "132-n-23rd-place-dectaur-il-62521",
       "address": "132 N 23rd Place Dectaur IL 62521",
       "onMarketDate": "10/12/2026",
-      "lastUpdate": "10/12/2026",
+      "lastUpdate": "12/15/2026",
       "area": "IL - Decatur",
-      "down": "$3,000",
-      "monthly": "$750",
+      "down": "$2,000",
+      "monthly": "$720",
       "picsLink": "https://drive.google.com/drive/folders/1L-8fVP_NBU_dI-KgHyug4-eTbln-ZbyB",
       "beds": "2",
       "baths": "1",
       "sqft": "704",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-16",
       "lat": 39.8432472,
       "lng": -88.9222774
     },
