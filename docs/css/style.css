@@ -1486,10 +1486,18 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .featured-row { display: grid; grid-auto-flow: column; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 2px 0 6px; -webkit-overflow-scrolling: touch;
   grid-auto-columns: calc((100% - 32px) / 4); scroll-padding-left: calc((100% - 32px) / 8 + 8px); }
 .featured-row > .card { scroll-snap-align: start; }
-/* Phones: half + 2 + half on the homepage (Aaron 2026-12-14: "two and 2 half's
-   on a cell phone and three and 2 half's on the full width"). */
+/* Phones: half + 1 + half on the homepage, the same as Similar Homes (Aaron
+   2026-12-16, pop-up "One whole + two halves", after seeing his 3 featured
+   homes all whole; replaces 12-14 "two and 2 half's on a cell phone"). Loops
+   with as few as 3 featured homes. Cards are wide, so regular text size. */
 @media (max-width: 599px) {
-  .featured-row { grid-auto-columns: calc((100% - 24px) / 3); scroll-padding-left: calc((100% - 24px) / 6 + 8px); }
+  .featured-row { grid-auto-columns: calc((100% - 16px) / 2); scroll-padding-left: calc((100% - 16px) / 4 + 8px); }
+  #featured-deals .featured-row .card-body { padding: 10px 12px 14px; }
+  #featured-deals .featured-row .card-status { font-size: 12px; }
+  #featured-deals .featured-row .card-address { font-size: 14px; margin: 4px 0; }
+  #featured-deals .featured-row .card-meta, #featured-deals .featured-row .card-money { font-size: 13px; }
+  #featured-deals .featured-row .card-ribbon { font-size: 12px; padding: 4px 10px; }
+  #featured-deals .featured-row .featured-badge { top: 8px; left: 8px; font-size: 10.5px; padding: 3px 7px; }
 }
 .similar-homes .featured-row { grid-auto-columns: calc((100% - 16px) / 2); scroll-padding-left: calc((100% - 16px) / 4 + 8px); }
 .featured-row .card-body { padding: 5px 6px 7px; }
