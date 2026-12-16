@@ -6212,26 +6212,6 @@ export function fillingCaller(resource) {
   return unique.length === 1 ? unique[0] : null;
 }
 
-// Answered, or the caller left a voicemail. Both checked against live Quo
-// records 2026-12-16: an answered call has answeredAt; GET
-// /call-voicemails/{callId} answers 200 when there is a voicemail and 404
-// when there is none (it can also be 404 for a few seconds while Quo is
-// still saving one, so it is asked up to 3 times, 6s apart).
-async function callCountsAsBuyerContact(env, resource, waitMs = 6000) {
-  let answeredAt = resource.answeredAt;
-  if (answeredAt === undefined && resource.id) {
-    try { answeredAt = ((await quoCall(env, `/calls/${resource.id}`)).data || {}).answeredAt; } catch (e) { answeredAt = undefined; }
-  }
-  if (answeredAt) return true;
-  if (!resource.id) return false;
-  for (let attempt = 0; attempt < 3; attempt++) {
-    if (attempt) await new Promise((r) => setTimeout(r, waitMs));
-    try { await quoCall(env, `/call-voicemails/${resource.id}`); return true; } catch (e) { /* 404: none (yet) */ }
-  }
-  return false;
-}
-export { callCountsAsBuyerContact };
-
 async function handleQuoTriageWebhook(request, env, ctx) {
   const rawBody = await request.text();
 
@@ -6329,16 +6309,15 @@ async function handleQuoTriageWebhook(request, env, ctx) {
     // A caller on the Filling line becomes a buyer, the same as a texter
     // (2026-12-16, Aaron: "I spoke with Brittany on Quo and she's not
     // appearing on the buyers page" -- she had called once and never
-    // texted or signed in, and only those two added a row). Which calls
-    // (Aaron, pop-up): "Answered or if they leave a voicemail." Incoming
-    // calls on the Filling number only; outgoing calls (Aaron ringing an
-    // agent) and missed calls with no voicemail add no one. Done after Quo
-    // has its answer: a caller with no Quo contact can take ~10s to look up,
-    // and a voicemail can take a few seconds to appear (L-2026-11-26).
+    // texted or signed in, and only those two added a row). Every incoming
+    // call on the Filling number counts, answered or missed (Aaron
+    // 2026-12-16: "I think we should include all missed calls"; replaces
+    // his same-day "Answered or if they leave a voicemail"). Outgoing calls
+    // (Aaron ringing an agent) add no one. Done after Quo has its answer: a
+    // caller with no Quo contact can take ~10s to look up (L-2026-11-26).
     const caller = fillingCaller(resource);
     if (caller) {
       const work = (async () => {
-        if (!(await callCountsAsBuyerContact(env, resource))) return;
         await ensureLayout(env);
         // false: "Last Activity (Quo)" means last text (activity-stamp-test);
         // the call's time is already in calls_cache above ("last called").
