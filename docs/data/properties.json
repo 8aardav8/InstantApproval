@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T01:41:38.795039+00:00",
+  "generatedAt": "2026-12-16T06:24:19.665461+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -1685,7 +1685,6 @@
       "sqft": "624",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.85609040000001,
       "lng": -88.9754463
     },
@@ -2505,7 +2504,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 40.3918429,
       "lng": -90.1563285
     },
@@ -4230,7 +4228,6 @@
       "sqft": "728",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8579398,
       "lng": -88.9731669
     },
@@ -4878,7 +4875,6 @@
       "sqft": "1352",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8520681,
       "lng": -88.969365
     },
@@ -4896,7 +4892,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8619141,
       "lng": -88.9187341
     },
@@ -7425,7 +7420,6 @@
       "sqft": "1050",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-12-02",
       "lat": 40.9446412,
       "lng": -90.3514525
     },
@@ -8115,7 +8109,6 @@
       "livability": 0,
       "featured": true,
       "banner": "Huge Triple Lot",
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8479765,
       "lng": -88.97648889999999
     },
@@ -9139,7 +9132,6 @@
       "sqft": "980",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8533299,
       "lng": -88.938214
     },
@@ -26071,7 +26063,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-02",
       "lat": 39.8595345,
       "lng": -88.9573763
     },
