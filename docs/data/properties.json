@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:19:33.199852+00:00",
+  "generatedAt": "2026-12-17T14:30:27.672662+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -21624,7 +21624,6 @@
       "sqft": "800",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-03",
       "lat": 38.6174799,
       "lng": -90.13559699999999
     },
@@ -31607,7 +31606,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 4,
-      "priceReducedOn": "2026-12-03",
       "lat": 38.7212783,
       "lng": -90.23294419999999
     },
