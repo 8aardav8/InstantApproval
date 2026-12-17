@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T22:25:23.213612+00:00",
+  "generatedAt": "2026-12-17T22:25:43.792085+00:00",
   "listings": [
     {
       "id": "120-loch-cir-hampton-va-23669",
@@ -2476,7 +2476,7 @@
       "id": "303-w-sycamore-street-carbondale-il-62901",
       "address": "303 W. Sycamore Street Carbondale IL 62901",
       "onMarketDate": "10/13/2026",
-      "lastUpdate": "11/24/2026",
+      "lastUpdate": "12/16/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$865",
@@ -2484,7 +2484,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "994",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 37.7304171,
       "lng": -89.21943019999999
