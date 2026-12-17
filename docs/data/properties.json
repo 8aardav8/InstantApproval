@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T22:31:23.765932+00:00",
+  "generatedAt": "2026-12-17T22:31:58.551514+00:00",
   "listings": [
     {
       "id": "908-a-2nd-ave-canton-il-61520",
@@ -12,7 +12,7 @@
       "picsLink": "https://drive.google.com/drive/folders/13NtFkLfmSoPSxAUEg374DypLwehvgsla?usp=sharing",
       "beds": "3",
       "baths": "1",
-      "sqft": "",
+      "sqft": "790",
       "status": "Available",
       "livability": 0,
       "lat": 40.54503649999999,
