@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T22:29:06.744029+00:00",
+  "generatedAt": "2026-12-17T22:29:33.219336+00:00",
   "listings": [
     {
       "id": "547-e-garfield-ave-decatur-il-62526",
@@ -10,8 +10,8 @@
       "down": "$2,500",
       "monthly": "$795",
       "picsLink": "https://drive.google.com/drive/folders/1xTnwmSflT0ak4DaPpDbC7QBbib7rGeNC?usp=share_link",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
