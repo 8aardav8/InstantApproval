@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-17T22:31:58.551514+00:00",
+  "generatedAt": "2026-12-17T22:32:24.238975+00:00",
   "listings": [
+    {
+      "id": "738-e-york-ave-flint-mi-48505",
+      "address": "738 E York Ave, Flint, MI 48505",
+      "onMarketDate": "12/16/2026",
+      "lastUpdate": "12/16/2026",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.app.goo.gl/UqCbS5sxCpRkQrDv9",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 43.0736943,
+      "lng": -83.6924363
+    },
     {
       "id": "908-a-2nd-ave-canton-il-61520",
       "address": "908 A 2nd Ave, Canton, IL 61520",
