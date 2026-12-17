@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-17T22:23:42.489509+00:00",
+  "generatedAt": "2026-12-17T22:24:33.175746+00:00",
   "listings": [
+    {
+      "id": "120-loch-cir-hampton-va-23669",
+      "address": "120 Loch Cir, Hampton, VA 23669",
+      "onMarketDate": "2/16/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.app.goo.gl/kgMkptCHLuhJzMDeA",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.0512148,
+      "lng": -76.31257529999999
+    },
     {
       "id": "766-e-cantrell-st-decatur-il-62521",
       "address": "766 E Cantrell St, Decatur, IL 62521",
