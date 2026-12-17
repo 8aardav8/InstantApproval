@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T22:26:51.664256+00:00",
+  "generatedAt": "2026-12-17T22:27:08.511910+00:00",
   "listings": [
     {
       "id": "1661-old-buckroe-rd-hampton-va-23664",
@@ -10,8 +10,8 @@
       "down": "$5,000",
       "monthly": "$1,375",
       "picsLink": "https://drive.google.com/drive/folders/1tZxM0r7blXQh85Z4fWP9Uz1KuQjxEvyT",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1.5",
       "sqft": "",
       "status": "Available",
       "livability": 0,
