@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-17T22:29:58.858638+00:00",
+  "generatedAt": "2026-12-17T22:30:49.974736+00:00",
   "listings": [
+    {
+      "id": "908-a-2nd-ave-canton-il-61520",
+      "address": "908 A 2nd Ave, Canton, IL 61520",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.54503649999999,
+      "lng": -90.03229250000001
+    },
     {
       "id": "547-e-garfield-ave-decatur-il-62526",
       "address": "547 E Garfield Ave, Decatur, IL 62526",
