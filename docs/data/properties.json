@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-17T22:28:36.469831+00:00",
+  "generatedAt": "2026-12-17T22:29:06.744029+00:00",
   "listings": [
+    {
+      "id": "547-e-garfield-ave-decatur-il-62526",
+      "address": "547 E Garfield Ave, Decatur, IL 62526",
+      "onMarketDate": "12/16/2026",
+      "lastUpdate": "12/16/2026",
+      "area": "IL - Decatur",
+      "down": "$2,500",
+      "monthly": "$795",
+      "picsLink": "https://drive.google.com/drive/folders/1xTnwmSflT0ak4DaPpDbC7QBbib7rGeNC?usp=share_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8620594,
+      "lng": -88.95040759999999
+    },
     {
       "id": "1661-old-buckroe-rd-hampton-va-23664",
       "address": "1661 Old Buckroe Rd, Hampton, VA 23664",
