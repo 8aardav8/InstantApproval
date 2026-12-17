@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T02:10:14.744023+00:00",
+  "generatedAt": "2026-12-17T02:19:19.528961+00:00",
   "listings": [
     {
       "id": "304-wellons-st-suffolk-va-23434",
@@ -33978,9 +33978,9 @@
       "id": "1924-belt-ave-saint-louis-mo-63112",
       "address": "1924 Belt Ave, Saint Louis, MO  63112",
       "onMarketDate": "10/26/2026",
-      "lastUpdate": "10/26/2026",
+      "lastUpdate": "12/16/2026",
       "area": "MO - St. Louis",
-      "down": "$3,000",
+      "down": "$2,500",
       "monthly": "$875",
       "picsLink": "https://photos.app.goo.gl/PNY6VKyaSrCNSuQ79",
       "beds": "2",
@@ -33988,6 +33988,7 @@
       "sqft": "745",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-16",
       "lat": 38.67123710000001,
       "lng": -90.27097189999999
     },
