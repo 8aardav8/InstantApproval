@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:03:47.114400+00:00",
+  "generatedAt": "2026-12-18T22:04:36.884441+00:00",
   "listings": [
     {
       "id": "738-e-york-ave-flint-mi-48505",
@@ -3691,13 +3691,14 @@
       "lastUpdate": "12/17/2026",
       "area": "MI",
       "down": "$4,000",
-      "monthly": "$1,150",
+      "monthly": "$1,099",
       "picsLink": "https://dashboard.resimpli.com/public/files?type=folder&itemId=738c0a0cff96aba973c9603f448f9ac9",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-18",
       "lat": 43.4068607,
       "lng": -83.9612247
     },
