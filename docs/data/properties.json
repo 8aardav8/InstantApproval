@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:10:30.770255+00:00",
+  "generatedAt": "2026-12-18T22:11:16.740359+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -244,7 +244,7 @@
       "id": "2511-ne-madison-ave-peoria-il-61-603",
       "address": "2511 NE Madison Ave Peoria IL 61,603",
       "onMarketDate": "12/11/2026",
-      "lastUpdate": "12/11/2026",
+      "lastUpdate": "12/17/2026",
       "area": "IL - Peoria",
       "down": "$2,500",
       "monthly": "$1,100",
@@ -2189,7 +2189,7 @@
       "id": "501-n-carico-street-carbondale-il-62901",
       "address": "501 N Carico Street Carbondale IL 62901",
       "onMarketDate": "10/22/2026",
-      "lastUpdate": "12/16/2026",
+      "lastUpdate": "12/18/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$785",
@@ -2197,7 +2197,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "864",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 37.730861,
       "lng": -89.22162759999999
