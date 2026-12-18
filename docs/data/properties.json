@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:05:33.973988+00:00",
+  "generatedAt": "2026-12-18T22:06:46.752558+00:00",
   "listings": [
     {
       "id": "738-e-york-ave-flint-mi-48505",
@@ -9309,7 +9309,7 @@
     {
       "id": "1975-e-north-st-decatur-il-62521",
       "address": "1975 E North St Decatur IL 62521",
-      "onMarketDate": "6/26/2026",
+      "onMarketDate": "12/17/2026",
       "lastUpdate": "11/16/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
@@ -9318,7 +9318,7 @@
       "beds": "1",
       "baths": "1",
       "sqft": "1258",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8452707,
       "lng": -88.9297564
