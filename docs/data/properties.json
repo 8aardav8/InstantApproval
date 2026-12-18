@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:11:16.740359+00:00",
+  "generatedAt": "2026-12-18T22:12:48.862608+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -90,7 +90,7 @@
       "id": "120-loch-cir-hampton-va-23669",
       "address": "120 Loch Cir, Hampton, VA 23669",
       "onMarketDate": "12/16/2026",
-      "lastUpdate": "12/16/2026",
+      "lastUpdate": "12/18/2026",
       "area": "Virginia",
       "down": "$6,000",
       "monthly": "$1,850",
@@ -98,7 +98,7 @@
       "beds": "3",
       "baths": "1.5",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 37.0512148,
       "lng": -76.31257529999999
