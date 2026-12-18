@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-18T22:08:02.628142+00:00",
+  "generatedAt": "2026-12-18T22:08:52.731991+00:00",
   "listings": [
+    {
+      "id": "745-freeman-ave-flint-mi-48507",
+      "address": "745 Freeman Ave, Flint, MI 48507",
+      "onMarketDate": "12/17/2026",
+      "lastUpdate": "12/17/2026",
+      "area": "MI",
+      "down": "$2,500",
+      "monthly": "$800",
+      "picsLink": "https://photos.app.goo.gl/SnYcYq2heQxxZU4b7",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 42.99275129999999,
+      "lng": -83.6873241
+    },
     {
       "id": "738-e-york-ave-flint-mi-48505",
       "address": "738 E York Ave, Flint, MI 48505",
