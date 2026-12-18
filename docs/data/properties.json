@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:46:42.067854+00:00",
+  "generatedAt": "2026-12-18T22:03:47.114400+00:00",
   "listings": [
     {
       "id": "738-e-york-ave-flint-mi-48505",
@@ -3688,7 +3688,7 @@
       "id": "2128-fordney-st-saginaw-mi-48601",
       "address": "2128 Fordney St, Saginaw MI 48601",
       "onMarketDate": "9/15/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/17/2026",
       "area": "MI",
       "down": "$4,000",
       "monthly": "$1,150",
@@ -3696,7 +3696,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Available",
       "livability": 0,
       "lat": 43.4068607,
       "lng": -83.9612247
@@ -9495,7 +9495,7 @@
       "id": "1237-e-johns-ave-decatur-il-62521",
       "address": "1237 E Johns Ave, Decatur, IL 62521",
       "onMarketDate": "10/21/2026",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/17/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$775",
@@ -9503,7 +9503,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1000",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8386355,
       "lng": -88.9395508
