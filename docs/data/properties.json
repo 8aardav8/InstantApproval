@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T22:09:47.932741+00:00",
+  "generatedAt": "2026-12-18T22:10:30.770255+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -175,16 +175,17 @@
       "id": "19171-hanna-st-detroit-mi-48203-detroit-mi-48203",
       "address": "19171 Hanna St, Detroit, Mi 48203, Detroit, MI 48203",
       "onMarketDate": "12/14/2026",
-      "lastUpdate": "12/14/2026",
+      "lastUpdate": "12/17/2026",
       "area": "MI",
       "down": "$3,000",
-      "monthly": "$1,200",
+      "monthly": "$1,100",
       "picsLink": "https://drive.google.com/drive/folders/1nrAy2Q-uQmWefdrXT5XqZjKBT_VTl3IC?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "908",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-18",
       "lat": 42.4337606,
       "lng": -83.0899432
     },
@@ -251,7 +252,7 @@
       "beds": "4",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 40.712338,
       "lng": -89.56397199999999
