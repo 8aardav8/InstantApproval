@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:32:57.886039+00:00",
+  "generatedAt": "2026-12-19T07:39:40.341593+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -7600,16 +7600,17 @@
       "id": "5468-gilmore-ave-saint-louis-mo-63120",
       "address": "5468 Gilmore Ave, Saint Louis, MO 63120",
       "onMarketDate": "6/14/2026",
-      "lastUpdate": "10/1/2026",
+      "lastUpdate": "12/18/2026",
       "area": "MO - St. Louis",
       "down": "$1,500",
-      "monthly": "$675",
-      "picsLink": "https://share.icloud.com/photos/081TKPVc1Ukw0S3_31okV3sMg",
+      "monthly": "$650",
+      "picsLink": "https://photos.app.goo.gl/R3EKtSELpB4MoDkx9",
       "beds": "3",
       "baths": "1.5",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-19",
       "lat": 38.7026157,
       "lng": -90.2492243
     },
