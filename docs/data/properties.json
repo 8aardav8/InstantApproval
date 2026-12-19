@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T07:39:56.487600+00:00",
+  "generatedAt": "2026-12-19T08:04:11.759751+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -8323,10 +8323,10 @@
       "id": "5319-wilborn-dr-st-louis-mo-63136",
       "address": "5319 Wilborn Dr., St. Louis, MO 63136",
       "onMarketDate": "7/6/2026",
-      "lastUpdate": "12/10/2026",
+      "lastUpdate": "12/18/2026",
       "area": "MO - St. Louis",
       "down": "$2,000",
-      "monthly": "$795",
+      "monthly": "$825",
       "picsLink": "https://share.icloud.com/photos/0e8BmbkxHYmA8rFPV5ym1UuJg",
       "beds": "2",
       "baths": "1",
@@ -23854,7 +23854,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 3,
       "priceReducedOn": "2026-12-19",
       "lat": 38.7208018,
