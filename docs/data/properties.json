@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T04:53:13.113148+00:00",
+  "generatedAt": "2026-12-19T07:32:42.344961+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -23845,16 +23845,17 @@
       "id": "5621-sunbury-ave-saint-louis-mo-63136",
       "address": "5621 Sunbury Ave, Saint Louis, MO 63136",
       "onMarketDate": "8/12/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/18/2026",
       "area": "MO - St. Louis",
-      "down": "$2,500",
-      "monthly": "$850",
+      "down": "$2,000",
+      "monthly": "$795",
       "picsLink": "https://photos.app.goo.gl/mtKqB4k8gWacCd2v8",
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Pending",
+      "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-19",
       "lat": 38.7208018,
       "lng": -90.2757568
     },
