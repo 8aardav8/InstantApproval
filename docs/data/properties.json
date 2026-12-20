@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T02:44:58.072457+00:00",
+  "generatedAt": "2026-12-20T03:03:40.242817+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -9799,6 +9799,7 @@
       "sqft": "1297",
       "status": "Available",
       "livability": 2,
+      "featured": true,
       "banner": "Cleanout Completed",
       "lat": 38.6726451,
       "lng": -90.211823
