@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:00:10.226405+00:00",
+  "generatedAt": "2026-12-21T06:31:56.978420+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -930,7 +930,6 @@
       "sqft": "973",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 39.8427894,
       "lng": -88.93449849999999
     },
@@ -3274,7 +3273,6 @@
       "sqft": "854",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 39.6462021,
       "lng": -88.7457652
     },
@@ -6664,7 +6662,6 @@
       "sqft": "980",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 39.84404019999999,
       "lng": -88.91539639999999
     },
@@ -7161,7 +7158,6 @@
       "sqft": "1056",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 39.8569408,
       "lng": -88.982933
     },
@@ -7349,7 +7345,6 @@
       "sqft": "816",
       "status": "Pending",
       "livability": 3,
-      "priceReducedOn": "2026-12-07",
       "lat": 38.6253463,
       "lng": -90.08895919999999
     },
@@ -8981,7 +8976,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 36.971678,
       "lng": -76.4107324
     },
@@ -20982,7 +20976,6 @@
       "sqft": "1064",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-07",
       "lat": 38.5711125,
       "lng": -90.1040179
     },
@@ -21833,7 +21826,6 @@
       "sqft": "704",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-07",
       "lat": 38.6878146,
       "lng": -90.2902709
     },
@@ -34980,7 +34972,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-07",
       "lat": 37.5310181,
       "lng": -76.796336
     },
