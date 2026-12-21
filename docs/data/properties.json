@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:13:27.936536+00:00",
+  "generatedAt": "2026-12-21T22:14:32.193364+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -2938,7 +2938,7 @@
       "id": "718-harrison-st-mt-vernon-il-62864",
       "address": "718 Harrison St Mt. Vernon IL 62864",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/19/2026",
       "area": "IL - Rural",
       "down": "$1,900",
       "monthly": "$975",
@@ -2946,7 +2946,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "920",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "priceReducedOn": "2026-12-08",
       "lat": 38.3193183,
@@ -34962,7 +34962,7 @@
       "id": "605-main-st-west-point-va-23181",
       "address": "605 Main St, West Point, VA 23181",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/19/2026",
       "area": "Virginia",
       "down": "$3,500",
       "monthly": "$1,300",
@@ -34970,7 +34970,7 @@
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 37.5310181,
       "lng": -76.796336
