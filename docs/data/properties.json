@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-21T22:16:53.333026+00:00",
+  "generatedAt": "2026-12-21T22:17:34.489081+00:00",
   "listings": [
+    {
+      "id": "212-w-mchaney-ave-harrisburg-il-62946",
+      "address": "212 W McHaney Ave, Harrisburg, IL 62946",
+      "onMarketDate": "12/19/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://www.dropbox.com/scl/fo/54cih6qj0avx6tlqnj2fm/AG5NpVTe2RoFWqPdZjtjXXQ?rlkey=2wmq0eqa9jaqqeyaiwgbe2kz3&st=9c0ouvji&dl=0",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.72767839999999,
+      "lng": -88.54423750000001
+    },
     {
       "id": "6-c-ln-herrin-il-62948",
       "address": "6 C Ln, Herrin, IL 62948",
