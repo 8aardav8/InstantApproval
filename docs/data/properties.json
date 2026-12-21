@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:10:17.587246+00:00",
+  "generatedAt": "2026-12-21T22:10:44.805633+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -26560,7 +26560,7 @@
       "id": "1174-w-king-st-decatur-il-62522",
       "address": "1174 W King St, Decatur, IL 62522",
       "onMarketDate": "10/17/2026",
-      "lastUpdate": "11/25/2026",
+      "lastUpdate": "12/18/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
       "monthly": "$985",
@@ -29163,7 +29163,7 @@
       "id": "1375-n-maple-ave-decatur-il-62526",
       "address": "1375 N Maple Ave, Decatur, IL 62526",
       "onMarketDate": "11/8/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/18/2026",
       "area": "IL - Decatur",
       "down": "$4,000",
       "monthly": "$1,200",
@@ -29171,7 +29171,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "1512",
-      "status": "Pending",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8555832,
       "lng": -88.96701619999999
