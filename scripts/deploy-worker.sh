@@ -19,6 +19,11 @@ fi
 [ "$(git rev-list --count HEAD..origin/main)" -eq 0 ] || { echo "REFUSING: still behind origin/main." >&2; exit 1; }
 python3 scripts/check_no_private_links.py
 node --check admin/worker.js
+# Refuse code that uses a name declared nowhere, even in a branch that only runs on a tap (L279; shared check in the OS folder).
+UNDEF="$HOME/Desktop/OS/lib/undef-check.mjs"
+[ -f "$UNDEF" ] || { echo "REFUSING: undefined-name check not found at $UNDEF" >&2; exit 1; }
+# The check's path goes in an env var, not argv[1]: as argv[1] its own command-line mode would run and exit 0 first.
+UNDEF="$UNDEF" node -e 'import(process.env.UNDEF).then(({undefInFiles})=>{const b=undefInFiles(process.argv.slice(1));if(!process.argv.slice(1).length||b.length){console.error("REFUSING: names used but never declared:\n"+b.join("\n"));process.exit(1)}console.log("undefined-name check: ok")})' admin/*.js
 grep -A1 '^\[observability\]' wrangler-admin.toml | grep -q 'enabled = true' || { echo "REFUSING: wrangler-admin.toml must keep [observability] enabled = true (L152: logs went dark after a deploy)" >&2; exit 1; }
 node tests/login-gate-test.mjs >/dev/null 2>&1 || { echo "REFUSING: sign-in gate tests failed. Run: node tests/login-gate-test.mjs" >&2; exit 1; }
 node tests/browse-ids-test.mjs >/dev/null 2>&1 || { echo "REFUSING: browse-IDs tests failed. Run: node tests/browse-ids-test.mjs" >&2; exit 1; }
@@ -40,6 +45,6 @@ node tests/featured-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Featured tick 
 node tests/admin-search-test.mjs >/dev/null 2>&1 || { echo "REFUSING: admin search test failed. Run: node tests/admin-search-test.mjs" >&2; exit 1; }
 node tests/view-as-test.mjs >/dev/null 2>&1 || { echo "REFUSING: See-site-as (view-only) test failed. Run: node tests/view-as-test.mjs" >&2; exit 1; }
 node tests/quo-webhook-fast-ack-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Quo webhook must answer at once (Quo disables it after 10s timeouts, 2026-11-26). Run: node tests/quo-webhook-fast-ack-test.mjs" >&2; exit 1; }
-node tests/quo-call-adds-buyer-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling-line callers (answered or voicemail) must become buyers (2026-12-16). Run: node tests/quo-call-adds-buyer-test.mjs" >&2; exit 1; }
+node tests/quo-call-adds-buyer-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling-line callers (answered or missed) must become buyers (2026-12-16). Run: node tests/quo-call-adds-buyer-test.mjs" >&2; exit 1; }
 node tests/followups-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls must reach the follow-ups tab (L94). Run: node tests/followups-test.mjs" >&2; exit 1; }
 npx wrangler deploy -c wrangler-admin.toml
