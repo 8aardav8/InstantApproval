@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:11:19.685409+00:00",
+  "generatedAt": "2026-12-21T22:11:55.131230+00:00",
   "listings": [
     {
       "id": "745-freeman-ave-flint-mi-48507",
@@ -2818,7 +2818,7 @@
       "id": "407-w-saint-louis-st-west-frankfort-il-62896",
       "address": "407 W Saint Louis St West Frankfort IL 62896",
       "onMarketDate": "10/6/2026",
-      "lastUpdate": "10/6/2026",
+      "lastUpdate": "12/18/2026",
       "area": "IL - Rural",
       "down": "$1,500",
       "monthly": "$599",
@@ -2826,7 +2826,7 @@
       "beds": "3",
       "baths": "2.5",
       "sqft": "",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 0,
       "lat": 37.9004314,
       "lng": -88.9337891
