@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-21T22:15:18.913998+00:00",
+  "generatedAt": "2026-12-21T22:16:04.610021+00:00",
   "listings": [
+    {
+      "id": "6-c-ln-herrin-il-62948",
+      "address": "6 C Ln, Herrin, IL 62948",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1HNJS1EoEMjjKwIJ6tqn0OcSWdFHMnXXQ",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.7950925,
+      "lng": -89.0335111
+    },
     {
       "id": "745-freeman-ave-flint-mi-48507",
       "address": "745 Freeman Ave, Flint, MI 48507",
