@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:44:53.033509+00:00",
+  "generatedAt": "2026-12-21T22:45:29.640313+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -1677,7 +1677,7 @@
       "id": "2000-aycock-ave-new-bern-nc-28-562",
       "address": "2000 Aycock Ave New Bern NC 28,562",
       "onMarketDate": "11/8/2026",
-      "lastUpdate": "11/8/2026",
+      "lastUpdate": "12/21/2026",
       "area": "NC",
       "down": "$2,000",
       "monthly": "$875",
@@ -1685,7 +1685,7 @@
       "beds": "1",
       "baths": "1",
       "sqft": "500",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 35.0952106,
       "lng": -77.0667345
@@ -9087,7 +9087,7 @@
       "id": "655-ivy-ave-newport-news-va-23607",
       "address": "655 Ivy Ave, Newport News, VA 23607",
       "onMarketDate": "12/19/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/21/2026",
       "area": "Virginia",
       "down": "$2,000",
       "monthly": "$995",
@@ -9095,7 +9095,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 36.971678,
       "lng": -76.4107324
