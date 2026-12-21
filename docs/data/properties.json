@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:37:21.117728+00:00",
+  "generatedAt": "2026-12-21T22:38:33.009283+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -538,14 +538,15 @@
       "onMarketDate": "12/19/2026",
       "lastUpdate": "12/19/2026",
       "area": "Virginia",
-      "down": "$2,500",
-      "monthly": "$995",
+      "down": "$2,000",
+      "monthly": "$895",
       "picsLink": "https://photos.app.goo.gl/1X5pcBy46i4cwvdGA",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-21",
       "lat": 36.5792542,
       "lng": -77.210973
     },
@@ -746,7 +747,7 @@
       "id": "710-hamilton-ave-portsmouth-va-23707",
       "address": "710 Hamilton Ave, Portsmouth, VA 23707",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/11/2026",
+      "lastUpdate": "12/19/2026",
       "area": "Virginia",
       "down": "$3,500",
       "monthly": "$1,330",
