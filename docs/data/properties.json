@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-21T22:24:01.160097+00:00",
+  "generatedAt": "2026-12-21T22:24:36.424326+00:00",
   "listings": [
+    {
+      "id": "1403-n-54th-street-east-saint-louis-il-62204",
+      "address": "1403 N 54th Street, East Saint Louis, IL 62204",
+      "onMarketDate": "12",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1luQ4tdr5R_2jUw-xyC-e7W7bRsC5TpYA?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.6270556,
+      "lng": -90.0956097
+    },
     {
       "id": "601-alexander-ave-peoria-il-61603",
       "address": "601 Alexander Ave, Peoria, IL 61603",
