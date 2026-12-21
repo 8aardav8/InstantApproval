@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:43:55.283709+00:00",
+  "generatedAt": "2026-12-21T22:44:53.033509+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -2870,7 +2870,7 @@
       "id": "138-s-18th-st-decatur-il-62521",
       "address": "138 S 18th St Decatur IL 62521",
       "onMarketDate": "10/8/2026",
-      "lastUpdate": "11/30/2026",
+      "lastUpdate": "12/20/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$1,042",
@@ -2878,7 +2878,7 @@
       "beds": "4",
       "baths": "1.5",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8412516,
       "lng": -88.93230319999999
@@ -24728,16 +24728,17 @@
       "id": "1931-n-edward-st-decatur-il-62526",
       "address": "1931 N Edward St, Decatur, IL 62526",
       "onMarketDate": "10/7/2026",
-      "lastUpdate": "10/8/2026",
+      "lastUpdate": "12/21/2026",
       "area": "IL - Decatur",
-      "down": "$2,000",
-      "monthly": "$800",
+      "down": "$1,000",
+      "monthly": "$750",
       "picsLink": "https://photos.app.goo.gl/YMGYsxn1YxCoFfRj7",
       "beds": "4",
       "baths": "2",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-21",
       "lat": 39.8617633,
       "lng": -88.9611178
     },
