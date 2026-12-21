@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:20:26.997000+00:00",
+  "generatedAt": "2026-12-21T22:22:04.358626+00:00",
   "listings": [
     {
       "id": "1038-e-marengo-ave-flint-mi-48505",
@@ -10,9 +10,9 @@
       "down": "$3,000",
       "monthly": "$950",
       "picsLink": "https://drive.google.com/drive/folders/1uqjr1x9bstH_5284kQh4KkF_SnaK8A9J?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "704",
       "status": "Available",
       "livability": 0,
       "lat": 43.0595966,
@@ -28028,7 +28028,7 @@
       "area": "MI",
       "down": "$2,500",
       "monthly": "$849",
-      "picsLink": "https://www.dropbox.com/scl/fo/i789ts5xt69lylpvi44xa/AG-zVnsVLVKEkWLkZIGPihg?rlkey=mte8zm05cpral9571v3inqjh3&e=1&st=r7tbtoiy&dl=0",
+      "picsLink": "https://drive.google.com/drive/folders/107KoVdI1oetXVI-DDXqLkfPpzy-SggLI?usp=sharing",
       "beds": "3",
       "baths": "2",
       "sqft": "",
