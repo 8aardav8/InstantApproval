@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:42:37.978064+00:00",
+  "generatedAt": "2026-12-21T22:43:14.415973+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -22413,10 +22413,10 @@
     {
       "id": "33-lauralee-dr-cahokia-il-62206",
       "address": "33 Lauralee Dr, Cahokia, IL 62206",
-      "onMarketDate": "8/21/2025",
-      "lastUpdate": "12/18/2025",
+      "onMarketDate": "12/20/2026",
+      "lastUpdate": "12/20/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
+      "down": "$1,800",
       "monthly": "$975",
       "picsLink": "https://talodeals-uploads-prod.nyc3.cdn.digitaloceanspaces.com/listing-uploads/4a1d560a-9463-47e6-816a-e074fe580378",
       "beds": "3",
@@ -22424,6 +22424,7 @@
       "sqft": "925",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-21",
       "lat": 38.55415989999999,
       "lng": -90.119914
     },
