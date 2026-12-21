@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-21T22:17:54.582683+00:00",
+  "generatedAt": "2026-12-21T22:18:25.593017+00:00",
   "listings": [
+    {
+      "id": "2112-n-gale-ave-peoria-il-61604",
+      "address": "2112 N Gale Ave, Peoria, IL 61604",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 40.713449,
+      "lng": -89.6115092
+    },
     {
       "id": "212-w-mchaney-ave-harrisburg-il-62946",
       "address": "212 W McHaney Ave, Harrisburg, IL 62946",
