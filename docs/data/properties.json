@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-21T22:19:53.284856+00:00",
+  "generatedAt": "2026-12-21T22:20:26.997000+00:00",
   "listings": [
+    {
+      "id": "1038-e-marengo-ave-flint-mi-48505",
+      "address": "1038 E. Marengo Ave, Flint, MI 48505",
+      "onMarketDate": "12/19/2026",
+      "lastUpdate": "12/19/2026",
+      "area": "MI",
+      "down": "$3,000",
+      "monthly": "$950",
+      "picsLink": "https://drive.google.com/drive/folders/1uqjr1x9bstH_5284kQh4KkF_SnaK8A9J?usp=drive_link",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 43.0595966,
+      "lng": -83.6860356
+    },
     {
       "id": "2112-n-gale-ave-peoria-il-61604",
       "address": "2112 N Gale Ave, Peoria, IL 61604",
