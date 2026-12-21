@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:41:33.753068+00:00",
+  "generatedAt": "2026-12-21T22:42:02.529354+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -3348,11 +3348,11 @@
     {
       "id": "244-w-garfield-ave-decatur-il-62526",
       "address": "244 W Garfield Ave, Decatur, IL 62526",
-      "onMarketDate": "9/25/2026",
-      "lastUpdate": "12/2/2026",
+      "onMarketDate": "12/20/2026",
+      "lastUpdate": "12/20/2026",
       "area": "IL - Decatur",
-      "down": "$1,250",
-      "monthly": "$850",
+      "down": "$2,000",
+      "monthly": "$895",
       "picsLink": "https://talodeals-uploads-prod.nyc3.cdn.digitaloceanspaces.com/listing-uploads/4778d994-e713-4aa1-9dc4-5aa452dd9cd1",
       "beds": "3",
       "baths": "1",
