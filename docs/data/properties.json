@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:22:04.358626+00:00",
+  "generatedAt": "2026-12-21T22:22:35.971612+00:00",
   "listings": [
     {
       "id": "1038-e-marengo-ave-flint-mi-48505",
@@ -28023,17 +28023,18 @@
     {
       "id": "1617-cedar-st-saginaw-mi-48601",
       "address": "1617 Cedar St, Saginaw, MI 48601",
-      "onMarketDate": "6/10/2025",
-      "lastUpdate": "6/10/2025",
+      "onMarketDate": "12/19/2026",
+      "lastUpdate": "12/19/2026",
       "area": "MI",
-      "down": "$2,500",
-      "monthly": "$849",
+      "down": "$2,000",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/folders/107KoVdI1oetXVI-DDXqLkfPpzy-SggLI?usp=sharing",
       "beds": "3",
       "baths": "2",
-      "sqft": "",
+      "sqft": "1230",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-21",
       "lat": 43.4137356,
       "lng": -83.9387344
     },
