@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T22:25:09.182018+00:00",
+  "generatedAt": "2026-12-21T22:25:27.859931+00:00",
   "listings": [
     {
       "id": "1403-n-54th-street-east-saint-louis-il-62204",
@@ -799,7 +799,7 @@
       "id": "1760-n-edward-st-decatur-il-62-526",
       "address": "1760 N Edward St Decatur IL 62,526",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/6/2026",
+      "lastUpdate": "12/19/2026",
       "area": "IL - Decatur",
       "down": "$1,000",
       "monthly": "$795",
@@ -807,7 +807,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1181",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8605809,
       "lng": -88.96050129999999
