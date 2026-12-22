@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:17:45.279355+00:00",
+  "generatedAt": "2026-12-22T22:18:51.318745+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -28235,17 +28235,18 @@
     {
       "id": "1523-n-morgan-st-decatur-il-62526",
       "address": "1523 N Morgan St, Decatur, IL 62526",
-      "onMarketDate": "12/10/2024",
-      "lastUpdate": "12/10/2024",
+      "onMarketDate": "12/21/2026",
+      "lastUpdate": "12/21/2026",
       "area": "IL - Decatur",
-      "down": "$3,000",
-      "monthly": "$875",
+      "down": "$2,500",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/folders/1TDDtYmqDOhH_KgGPY5vbTkKODj2OZKkQ?usp=sharing",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "1072",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-22",
       "lat": 39.85725840000001,
       "lng": -88.9486869
     },
