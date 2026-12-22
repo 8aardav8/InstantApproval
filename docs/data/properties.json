@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T22:20:04.973351+00:00",
+  "generatedAt": "2026-12-22T22:20:27.638961+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -10,9 +10,9 @@
       "down": "$4,495",
       "monthly": "$799",
       "picsLink": "https://photos.google.com/share/AF1QipOuhU9fOgLuCvvrWW0X_ZdemFkCwgGAK4eaDzVq9YiLK3f7E9WwSOnKvF7Uv8WNOQ?key=eVduMUZRMFV6TXNmXzB3Y1JjaFMtcjBoQS1jSEln",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "3",
+      "sqft": "1013",
       "status": "Available",
       "livability": 0,
       "lat": 38.6753555,
@@ -808,7 +808,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "900",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 43.042432,
       "lng": -83.67112449999999
