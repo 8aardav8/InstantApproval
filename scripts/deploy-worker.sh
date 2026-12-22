@@ -42,4 +42,5 @@ node tests/view-as-test.mjs >/dev/null 2>&1 || { echo "REFUSING: See-site-as (vi
 node tests/quo-webhook-fast-ack-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Quo webhook must answer at once (Quo disables it after 10s timeouts, 2026-11-26). Run: node tests/quo-webhook-fast-ack-test.mjs" >&2; exit 1; }
 node tests/quo-call-adds-buyer-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling-line callers (answered or voicemail) must become buyers (2026-12-16). Run: node tests/quo-call-adds-buyer-test.mjs" >&2; exit 1; }
 node tests/followups-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls must reach the follow-ups tab (L94). Run: node tests/followups-test.mjs" >&2; exit 1; }
+node tests/filling-status-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling Status link test failed (status/address only, never lockbox or contacts). Run: node tests/filling-status-test.mjs" >&2; exit 1; }
 npx wrangler deploy -c wrangler-admin.toml
