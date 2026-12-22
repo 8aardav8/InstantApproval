@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:51:12.338965+00:00",
+  "generatedAt": "2026-12-22T22:16:12.412516+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -17463,16 +17463,17 @@
       "id": "437-w-pierce-st-macomb-il-61455",
       "address": "437 W Pierce St, Macomb, IL 61455",
       "onMarketDate": "8/26/2026",
-      "lastUpdate": "8/26/2026",
+      "lastUpdate": "12/21/2026",
       "area": "IL - Rural",
-      "down": "$2,000",
-      "monthly": "$850",
+      "down": "$1,500",
+      "monthly": "$775",
       "picsLink": "https://drive.google.com/drive/folders/1sxnLibk65JulYL4g3Dyw35uHTobbYzX8?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "748",
       "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-22",
       "lat": 40.46483780000001,
       "lng": -90.67776599999999
     },
