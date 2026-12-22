@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T03:57:57.596384+00:00",
+  "generatedAt": "2026-12-22T06:48:50.483154+00:00",
   "listings": [
     {
       "id": "203-girard-st-danville-va-24540",
@@ -1187,7 +1187,6 @@
       "sqft": "872",
       "status": "Available",
       "livability": null,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.8328469,
       "lng": -88.9525453
     },
@@ -1239,7 +1238,6 @@
       "sqft": "776",
       "status": "Available",
       "livability": null,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.8550824,
       "lng": -88.966605
     },
@@ -1514,7 +1512,6 @@
       "sqft": "976",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 40.5532517,
       "lng": -90.0277256
     },
@@ -1532,7 +1529,6 @@
       "sqft": "1500",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.7960404,
       "lng": -89.6283356
     },
@@ -1635,7 +1631,6 @@
       "sqft": "826",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.8387183,
       "lng": -88.933973
     },
@@ -2215,7 +2210,6 @@
       "sqft": "792",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 40.6676312,
       "lng": -89.6402595
     },
@@ -3068,7 +3062,6 @@
       "sqft": "920",
       "status": "Sold",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.3193183,
       "lng": -88.9000767
     },
@@ -4432,7 +4425,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.874997,
       "lng": -90.11072879999999
     },
@@ -7517,7 +7509,6 @@
       "sqft": "928",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 40.6839298,
       "lng": -89.6145215
     },
@@ -7552,7 +7543,6 @@
       "sqft": "776",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 40.6674076,
       "lng": -89.6319576
     },
@@ -7881,7 +7871,6 @@
       "sqft": "",
       "status": "Sold",
       "livability": 2,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.6744075,
       "lng": -90.2369729
     },
@@ -7916,7 +7905,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.6783088,
       "lng": -90.22924019999999
     },
@@ -7934,7 +7922,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.3038809,
       "lng": -89.287971
     },
@@ -7952,7 +7939,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 39.2600152,
       "lng": -89.3514962
     },
@@ -8157,7 +8143,6 @@
       "sqft": "1100",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.69870969999999,
       "lng": -90.2855235
     },
@@ -12469,7 +12454,6 @@
       "sqft": "779",
       "status": "Sold",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 43.0596758,
       "lng": -83.69728789999999
     },
@@ -17030,7 +17014,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.7216971,
       "lng": -90.26240159999999
     },
@@ -27801,7 +27784,6 @@
       "sqft": "640",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.6865438,
       "lng": -90.2906521
     },
@@ -34570,7 +34552,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-08",
       "lat": 38.6743933,
       "lng": -90.2687369
     },
