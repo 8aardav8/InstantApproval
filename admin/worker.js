@@ -1205,9 +1205,13 @@ async function setListingCell(accessToken, listingId, key, value, inputOption = 
 // only: this includes private columns (lockbox, seller), so it never leaves
 // Aaron's signed-in browser and is never stored.
 const LISTING_STATUSES = new Set(["available", "pending", "sold", "offmarket"]);
-export function adminSearchIndex(rows, addressCol, statusCol) {
-  const index = {}; const seen = new Set(); let dupes = 0;
-  for (let i = 1; i < rows.length; i++) {
+// Public id per row (null when the site does not show the row). One rule for
+// the admin search and the Filling Status link, so the two never drift apart.
+export function listingIds(rows, addressCol, statusCol) {
+  const ids = []; const seen = new Set(); let dupes = 0;
+  for (let i = 0; i < rows.length; i++) {
+    ids.push(null);
+    if (i === 0) continue; // header
     const row = rows[i] || [];
     const status = String(row[statusCol] || "").trim().toLowerCase().replace(/[\s-]/g, "");
     const address = String(row[addressCol] || "").trim();
@@ -1215,9 +1219,49 @@ export function adminSearchIndex(rows, addressCol, statusCol) {
     let id = slugify(address);
     if (seen.has(id)) { dupes += 1; id = `${id}-${dupes}`; }
     seen.add(id);
-    index[id] = row.map((c) => String(c ?? "").trim()).filter(Boolean).join(" | ").toLowerCase();
+    ids[i] = id;
+  }
+  return ids;
+}
+export function adminSearchIndex(rows, addressCol, statusCol) {
+  const index = {}; const ids = listingIds(rows, addressCol, statusCol);
+  for (let i = 1; i < rows.length; i++) {
+    if (ids[i] === null) continue;
+    index[ids[i]] = (rows[i] || []).map((c) => String(c ?? "").trim()).filter(Boolean).join(" | ").toLowerCase();
   }
   return index;
+}
+
+// Filling Status (service binding only, no web route). The Acquisitions app
+// asks which PROPERTIES rows exist and what status each shows. Only the
+// status, address, row id and last update columns are ever read, so a lockbox
+// code, seller or buyer contact cannot leave this Worker through here.
+// Pure: cols = { status, address, rowid, lastUpdate }, each one column's cells
+// from row 1 (header) down, as the Sheets API returns them (short or [] where blank).
+export function fillingStatusRows(cols, generatedAt) {
+  const cell = (col, i) => String(((col[i] || [])[0]) ?? "").trim();
+  const n = Math.max(cols.status.length, cols.address.length);
+  const asRows = Array.from({ length: n }, (_, i) => [cell(cols.status, i), cell(cols.address, i)]);
+  const ids = listingIds(asRows, 1, 0);
+  const rows = [];
+  for (let i = 1; i < n; i++) {
+    const address = cell(cols.address, i);
+    if (!address) continue;
+    rows.push({ rowId: cell(cols.rowid, i), id: ids[i], address, status: cell(cols.status, i), lastUpdate: cell(cols.lastUpdate, i) });
+  }
+  if (!rows.length) throw new Error("PROPERTIES read returned no addresses");
+  return { generatedAt, rows };
+}
+async function readFillingStatus(env) {
+  await ensureLayout(env);
+  const accessToken = await getSheetsAccessToken(env);
+  const keys = ["status", "address", "rowid", "lastUpdate"];
+  const q = keys.map((k) => `ranges=${encodeURIComponent(`${TABS.props}!${PL[k]}1:${PL[k]}`)}`).join("&");
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values:batchGet?${q}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!res.ok) throw new Error(`PROPERTIES read failed: ${await res.text()}`);
+  const ranges = (await res.json()).valueRanges;
+  if (!Array.isArray(ranges) || ranges.length !== keys.length) throw new Error("PROPERTIES read returned the wrong ranges");
+  return fillingStatusRows(Object.fromEntries(keys.map((k, i) => [k, ranges[i].values || []])), new Date().toISOString());
 }
 async function handleAdminSearchIndex(request, env) {
   const authHeader = request.headers.get("Authorization") || "";
@@ -6673,6 +6717,16 @@ async function ensureLayout(env) {
       body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: `⚠️ IAH site: ${text}` }),
     }),
   });
+}
+
+// A class that extends WorkerEntrypoint is what lets another Worker call
+// rows() over a service binding. "cloudflare:workers" exists only in the
+// Workers runtime, so the node tests get a stand-in with the same shape.
+const { WorkerEntrypoint } = await import("cloudflare:workers").catch(() => ({
+  WorkerEntrypoint: class { constructor(ctx, env) { this.ctx = ctx; this.env = env; } },
+}));
+export class FillingStatus extends WorkerEntrypoint {
+  rows() { return readFillingStatus(this.env); }
 }
 
 export default {
