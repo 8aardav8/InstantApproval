@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-22T22:19:11.346819+00:00",
+  "generatedAt": "2026-12-22T22:19:42.854219+00:00",
   "listings": [
+    {
+      "id": "1526-east-linton-ave-saint-louis-mo-63107",
+      "address": "1526 East Linton Ave, Saint Louis, MO 63107",
+      "onMarketDate": "12/21/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://photos.google.com/share/AF1QipOuhU9fOgLuCvvrWW0X_ZdemFkCwgGAK4eaDzVq9YiLK3f7E9WwSOnKvF7Uv8WNOQ?key=eVduMUZRMFV6TXNmXzB3Y1JjaFMtcjBoQS1jSEln",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.6753555,
+      "lng": -90.21124329999999
+    },
     {
       "id": "203-girard-st-danville-va-24540",
       "address": "203 Girard St, Danville, VA 24540",
