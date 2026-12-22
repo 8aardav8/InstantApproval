@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-22T22:19:42.854219+00:00",
+  "generatedAt": "2026-12-22T22:20:04.973351+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
       "address": "1526 East Linton Ave, Saint Louis, MO 63107",
       "onMarketDate": "12/21/2026",
-      "lastUpdate": "",
-      "area": "",
-      "down": "",
-      "monthly": "",
+      "lastUpdate": "12/21/2026",
+      "area": "MO - St. Louis",
+      "down": "$4,495",
+      "monthly": "$799",
       "picsLink": "https://photos.google.com/share/AF1QipOuhU9fOgLuCvvrWW0X_ZdemFkCwgGAK4eaDzVq9YiLK3f7E9WwSOnKvF7Uv8WNOQ?key=eVduMUZRMFV6TXNmXzB3Y1JjaFMtcjBoQS1jSEln",
       "beds": "",
       "baths": "",
