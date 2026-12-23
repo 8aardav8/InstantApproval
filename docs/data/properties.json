@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:27:09.873237+00:00",
+  "generatedAt": "2026-12-23T22:27:50.664455+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -7450,16 +7450,17 @@
       "id": "4521-oakwood-ave-saint-louis-mo-63121",
       "address": "4521 Oakwood Ave, Saint Louis, MO 63121",
       "onMarketDate": "10/14/2026",
-      "lastUpdate": "10/14/2026",
+      "lastUpdate": "12/22/2026",
       "area": "MO - St. Louis",
-      "down": "$2,000",
-      "monthly": "$795",
+      "down": "$1,500",
+      "monthly": "$695",
       "picsLink": "https://drive.google.com/drive/folders/1KzQCW6IkC76MmUV_91Fa963WsAzOwZXy?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-23",
       "lat": 38.7016148,
       "lng": -90.2712561
     },
