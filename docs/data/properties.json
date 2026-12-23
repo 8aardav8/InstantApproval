@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:22:05.900556+00:00",
+  "generatedAt": "2026-12-23T22:22:42.470603+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -1159,16 +1159,17 @@
       "id": "2109-e-prairie-decatur-il-62-521",
       "address": "2109 E Prairie Decatur IL 62,521",
       "onMarketDate": "11/25/2026",
-      "lastUpdate": "12/4/2026",
+      "lastUpdate": "12/22/2026",
       "area": "IL - Decatur",
-      "down": "$3,000",
+      "down": "$2,500",
       "monthly": "$995",
       "picsLink": "https://drive.google.com/drive/folders/1HhUmDWW5mMAhoIGWOHoc3hh1ueQqxFFQ?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "1022",
-      "status": "Pending",
+      "status": "Available",
       "livability": null,
+      "priceReducedOn": "2026-12-23",
       "lat": 39.8430414,
       "lng": -88.9277405
     },
