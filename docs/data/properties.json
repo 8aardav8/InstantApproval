@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:41:38.659507+00:00",
+  "generatedAt": "2026-12-23T22:42:02.869563+00:00",
   "listings": [
+    {
+      "id": "651-42nd-st-newport-news-va-23607",
+      "address": "651 42nd St, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "12/23/2026",
+      "area": "Virginia",
+      "down": "$5,000",
+      "monthly": "$1,695",
+      "picsLink": "https://drive.google.com/drive/folders/1KfZIyQiPe0_GP6pw2QLq-5NvdAQjuhKd",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9932691,
+      "lng": -76.4259756
+    },
     {
       "id": "1124-28th-st-newport-news-va-23607",
       "address": "1124 28th St, Newport News, VA 23607",
