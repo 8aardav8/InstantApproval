@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:22:42.470603+00:00",
+  "generatedAt": "2026-12-23T22:23:36.896926+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -296,14 +296,15 @@
       "onMarketDate": "12/14/2026",
       "lastUpdate": "12/14/2026",
       "area": "MI",
-      "down": "$1,000",
-      "monthly": "$479",
+      "down": "$950",
+      "monthly": "$459",
       "picsLink": "https://talodeals-uploads-prod.nyc3.cdn.digitaloceanspaces.com/listing-uploads/3cea40cc-19a0-49f2-9501-d53cfbc72bc7",
       "beds": "3",
       "baths": "1",
       "sqft": "914",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-23",
       "lat": 43.0387362,
       "lng": -83.72803300000001
     },
