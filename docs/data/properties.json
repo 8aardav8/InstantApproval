@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:43:14.635673+00:00",
+  "generatedAt": "2026-12-23T22:43:47.231821+00:00",
   "listings": [
     {
       "id": "815-30th-st-newport-news-va-23607",
@@ -10,8 +10,8 @@
       "down": "$5,000",
       "monthly": "$1,395",
       "picsLink": "https://drive.google.com/drive/folders/1G-FYgZeA0QKs8EJIscxayDV0pbVF6rtQ",
-      "beds": "",
-      "baths": "",
+      "beds": "3",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
