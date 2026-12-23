@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:47:18.094643+00:00",
+  "generatedAt": "2026-12-23T22:47:51.404531+00:00",
   "listings": [
+    {
+      "id": "1118-42nd-st-newport-news-va-23607",
+      "address": "1118 42nd St, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "12/23/2026",
+      "area": "Virginia",
+      "down": "$4,500",
+      "monthly": "$1,295",
+      "picsLink": "https://drive.google.com/drive/folders/1AK66d30-mb4udFPA78oemfUR1ne23lFb",
+      "beds": "4",
+      "baths": "2",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9973016,
+      "lng": -76.414887
+    },
     {
       "id": "1031-37th-st-newport-news-va-23607",
       "address": "1031 37th St, Newport News, VA 23607",
