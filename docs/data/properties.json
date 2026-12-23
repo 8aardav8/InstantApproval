@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:20:43.231786+00:00",
+  "generatedAt": "2026-12-23T22:21:46.034638+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -6135,7 +6135,7 @@
       "id": "1908-n-union-st-decatur-il-62526",
       "address": "1908 N Union St, Decatur, IL 62526",
       "onMarketDate": "4/15/2025",
-      "lastUpdate": "9/3/2026",
+      "lastUpdate": "12/22/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$790",
@@ -6143,7 +6143,7 @@
       "beds": "2",
       "baths": "1.5",
       "sqft": "1230",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8614002,
       "lng": -88.9590638
