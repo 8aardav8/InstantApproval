@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:35:17.286086+00:00",
+  "generatedAt": "2026-12-23T22:36:12.211050+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -124,7 +124,7 @@
       "id": "6-c-ln-herrin-il-62948",
       "address": "6 C Ln, Herrin, IL 62948",
       "onMarketDate": "12/19/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/23/2026",
       "area": "IL - Rural",
       "down": "$1,900",
       "monthly": "$980",
@@ -132,7 +132,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "725",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 37.7950925,
       "lng": -89.0335111
@@ -1946,7 +1946,7 @@
       "id": "1947-sir-richard-ct-decatur-il-62-526",
       "address": "1947 Sir Richard Ct Decatur IL 62,526",
       "onMarketDate": "11/3/2026",
-      "lastUpdate": "12/5/2026",
+      "lastUpdate": "12/23/2026",
       "area": "IL - Decatur",
       "down": "$3,500",
       "monthly": "$1,299",
@@ -1954,7 +1954,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1239",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8971277,
       "lng": -88.930414
@@ -2066,7 +2066,7 @@
       "id": "8577-mark-twain-detroit-mi-48-228",
       "address": "8577 Mark Twain Detroit MI 48,228",
       "onMarketDate": "10/29/2026",
-      "lastUpdate": "10/30/2026",
+      "lastUpdate": "12/23/2026",
       "area": "MI",
       "down": "$3,000",
       "monthly": "$1,375",
@@ -2074,7 +2074,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "736",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 42.357178,
       "lng": -83.18501429999999
@@ -7554,7 +7554,7 @@
       "id": "1829-s-stanley-st-peoria-il-61605",
       "address": "1829 S Stanley St, Peoria, IL 61605",
       "onMarketDate": "5/29/2025",
-      "lastUpdate": "12/7/2026",
+      "lastUpdate": "12/23/2026",
       "area": "IL - Peoria",
       "down": "$1,000",
       "monthly": "$630",
