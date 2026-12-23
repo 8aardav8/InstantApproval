@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T04:31:29.833293+00:00",
+  "generatedAt": "2026-12-23T14:22:02.704239+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -1015,7 +1015,6 @@
       "sqft": "768",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-09",
       "lat": 43.0738659,
       "lng": -83.66831049999999
     },
@@ -2857,7 +2856,6 @@
       "sqft": "1683",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-09",
       "lat": 32.3282376,
       "lng": -90.23693589999999
     },
@@ -10872,7 +10870,6 @@
       "sqft": "870",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-09",
       "lat": 38.7111379,
       "lng": -90.1268343
     },
@@ -19262,7 +19259,6 @@
       "sqft": "828",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-09",
       "lat": 39.8378704,
       "lng": -88.971362
     },
