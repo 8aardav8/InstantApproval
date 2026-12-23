@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:37:31.800325+00:00",
+  "generatedAt": "2026-12-23T22:37:53.177657+00:00",
   "listings": [
+    {
+      "id": "918-28th-st-newport-news-va-23607",
+      "address": "918 28th St, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1WtDINIWbXbFNxnDpjYQvbg0basM_EGoC",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9867483,
+      "lng": -76.41326959999999
+    },
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
       "address": "1526 East Linton Ave, Saint Louis, MO 63107",
