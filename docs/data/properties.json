@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:23:36.896926+00:00",
+  "generatedAt": "2026-12-23T22:24:42.312597+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -34152,16 +34152,17 @@
       "id": "1812-central-ave-alton-il-62002",
       "address": "1812 Central Ave, Alton, IL 62002",
       "onMarketDate": "11/10/2026",
-      "lastUpdate": "11/10/2026",
+      "lastUpdate": "12/22/2026",
       "area": "IL - East St Louis",
-      "down": "$1,500",
-      "monthly": "$695",
+      "down": "$1,200",
+      "monthly": "$595",
       "picsLink": "https://drive.google.com/drive/folders/1SoiJJxknaM6K7ta3bCF-e3vDszY4Hlqh?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-23",
       "lat": 38.9037899,
       "lng": -90.1720102
     },
