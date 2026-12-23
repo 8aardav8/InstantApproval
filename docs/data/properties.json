@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:45:54.459112+00:00",
+  "generatedAt": "2026-12-23T22:46:46.734232+00:00",
   "listings": [
+    {
+      "id": "1031-37th-st-newport-news-va-23607",
+      "address": "1031 37th St, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "12/23/2026",
+      "area": "Virginia",
+      "down": "$4,000",
+      "monthly": "$1,195",
+      "picsLink": "https://drive.google.com/drive/folders/1AmEG1z7eGoA2KlXdLlcEwc2iFvMtUjXK",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9935522,
+      "lng": -76.41496529999999
+    },
     {
       "id": "1030-36th-st-newport-news-va-23607",
       "address": "1030 36th St, Newport News, VA 23607",
