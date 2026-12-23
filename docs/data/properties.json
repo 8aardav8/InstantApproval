@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:45:25.433024+00:00",
+  "generatedAt": "2026-12-23T22:45:54.459112+00:00",
   "listings": [
+    {
+      "id": "1030-36th-st-newport-news-va-23607",
+      "address": "1030 36th St, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "12/23/2026",
+      "area": "Virginia",
+      "down": "$3,500",
+      "monthly": "$1,145",
+      "picsLink": "https://drive.google.com/drive/folders/1qWUB2ITVV6BFRjxbSL9mlEET5o2-2DWC",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9926867,
+      "lng": -76.4144594
+    },
     {
       "id": "1248-26th-st-newport-news-va-23607",
       "address": "1248 26th St, Newport News, VA 23607",
