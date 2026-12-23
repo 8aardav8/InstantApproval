@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:48:22.519016+00:00",
+  "generatedAt": "2026-12-23T22:49:06.527958+00:00",
   "listings": [
+    {
+      "id": "639-42nd-st-unit-b-newport-news-va-23607",
+      "address": "639 42nd St Unit B, Newport News, VA 23607",
+      "onMarketDate": "12/23/2026",
+      "lastUpdate": "12/23/2026",
+      "area": "Virginia",
+      "down": "$4,500",
+      "monthly": "$1,295",
+      "picsLink": "https://drive.google.com/drive/folders/1cjtEcJ2MrAzym8fjCwE_H7deSMqQn4v9",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.99316049999999,
+      "lng": -76.4263007
+    },
     {
       "id": "1118-42nd-st-newport-news-va-23607",
       "address": "1118 42nd St, Newport News, VA 23607",
