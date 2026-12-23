@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T19:49:47.244043+00:00",
+  "generatedAt": "2026-12-23T22:20:43.231786+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -7945,7 +7945,7 @@
       "id": "529-n-2nd-st-witt-il-62094",
       "address": "529 N 2nd St, Witt, IL 62094",
       "onMarketDate": "11/21/2026",
-      "lastUpdate": "12/7/2026",
+      "lastUpdate": "12/22/2026",
       "area": "IL - Rural",
       "down": "$1,000",
       "monthly": "$575",
@@ -7953,7 +7953,7 @@
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.2600152,
       "lng": -89.3514962
