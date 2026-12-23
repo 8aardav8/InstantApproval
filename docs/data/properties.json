@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:40:52.988785+00:00",
+  "generatedAt": "2026-12-23T22:41:38.659507+00:00",
   "listings": [
     {
       "id": "1124-28th-st-newport-news-va-23607",
@@ -10,8 +10,8 @@
       "down": "$6,500",
       "monthly": "$1,645",
       "picsLink": "https://drive.google.com/drive/folders/1qQPH9uxJPEyuNK4ZZJEkl5wd_OrOaqmv",
-      "beds": "",
-      "baths": "",
+      "beds": "3",
+      "baths": "1.5",
       "sqft": "",
       "status": "Available",
       "livability": 0,
