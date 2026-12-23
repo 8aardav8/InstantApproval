@@ -566,9 +566,8 @@ function buildListingCard(listing) {
   card.appendChild(photoWrap);
 
   const img = document.createElement("img");
-  img.loading = "lazy";
   guardPhoto(img);
-  img.src = streetViewUrl(listing.address, 400, 300);
+  loadPhotoWhenVisible(img, streetViewUrl(listing.address, 400, 300));
   img.alt = listing.address;
   photoWrap.appendChild(img);
   decorateListingCard(card, photoWrap, listing);
@@ -835,7 +834,7 @@ function initFeaturedArrows() { initSliderArrows(document.getElementById("featur
 function renderFeaturedDeals() {
   const section = document.getElementById("featured-deals");
   const row = document.getElementById("featured-row");
-  if (!section || !row) return;
+  if (!section || !row || !isSignedIn()) return;
   try {
     const featured = (ALL_LISTINGS || []).filter((l) => l.featured && l.status === "Available");
     row.innerHTML = "";
@@ -851,6 +850,7 @@ function renderFeaturedDeals() {
 }
 
 function renderCardGrid() {
+  if (!isSignedIn()) return;
   renderFeaturedDeals();
   const grid = document.getElementById("card-grid");
   const empty = document.getElementById("empty-state");
@@ -980,6 +980,7 @@ function syncFavoriteHearts(id) {
   });
 }
 function renderFavoritesGrid() {
+  if (!isSignedIn()) return;
   const grid = document.getElementById("favorites-grid");
   const empty = document.getElementById("favorites-empty-state");
   const favIds = getFavorites();
@@ -1013,6 +1014,33 @@ function guardPhoto(img) {
   });
   return img;
 }
+// Every billed Street View picture on a card (list, Featured Deals, Similar
+// Homes) is requested only when its card nears the screen (2026-12-23, to cut
+// the Google Maps bill). The browser's own loading="lazy" is not enough:
+// inside the sideways sliders it fetches whole rows early. Nothing is stored.
+const PHOTO_OBSERVER = typeof IntersectionObserver === "function"
+  ? new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        PHOTO_OBSERVER.unobserve(e.target);
+        e.target.src = e.target.dataset.pendingSrc;
+        delete e.target.dataset.pendingSrc;
+      }
+    }, { rootMargin: "200px" })
+  : null;
+function loadPhotoWhenVisible(img, url) {
+  if (!PHOTO_OBSERVER) { img.src = url; return; }
+  img.dataset.pendingSrc = url;
+  PHOTO_OBSERVER.observe(img);
+}
+
+// The house list, Featured Deals and Favorites are drawn only for a signed-in
+// visitor (or admin); the sign-in screen used to sit on top of a fully drawn
+// grid whose pictures were already fetched. Signing in reloads the page.
+function isSignedIn() {
+  return !!(getSessionToken() || getStoredAdminToken());
+}
+
 function streetViewUrl(address, w, h) {
   if (!GOOGLE_MAPS_API_KEY) return NO_PHOTO_IMG;
   address = photoAddress(address);
