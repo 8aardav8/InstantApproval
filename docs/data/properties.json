@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-23T22:38:34.668649+00:00",
+  "generatedAt": "2026-12-23T22:39:01.819565+00:00",
   "listings": [
+    {
+      "id": "727-30th-st-newport-news-va-23607",
+      "address": "727 30th St, Newport News, VA 23607",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 36.9862824,
+      "lng": -76.4194207
+    },
     {
       "id": "918-28th-st-newport-news-va-23607",
       "address": "918 28th St, Newport News, VA 23607",
