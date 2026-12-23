@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T22:28:22.856527+00:00",
+  "generatedAt": "2026-12-23T22:32:35.690463+00:00",
   "listings": [
     {
       "id": "1526-east-linton-ave-saint-louis-mo-63107",
@@ -17654,16 +17654,17 @@
       "id": "343-pine-st-galesburg-il-61401",
       "address": "343 Pine St Galesburg IL 61401",
       "onMarketDate": "11/5/2026",
-      "lastUpdate": "11/5/2026",
+      "lastUpdate": "12/23/2026",
       "area": "IL - Rural",
       "down": "$2,000",
-      "monthly": "$825",
+      "monthly": "$799",
       "picsLink": "https://photos.app.goo.gl/Ey6ZHJMiRFHXznyx5",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-23",
       "lat": 40.9432178,
       "lng": -90.3547619
     },
