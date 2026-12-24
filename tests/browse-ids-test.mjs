@@ -94,7 +94,7 @@ async function browse(w) {
   const base = w.fetch;
   w.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
-    const json = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
     if (url.hostname === 'sheets.googleapis.com') {
       const range = decodeURIComponent(url.pathname.split('/values/')[1] || '');
       if (wrongSpreadsheet(url, range, init)) return json({ error: { code: 400, message: `Unable to parse range: ${range}` } }, 400);
@@ -180,7 +180,7 @@ async function edit(w, body) {
     w.env.INTERNAL_TOOLS_SECRET = 'fake-secret';
     w.fetch = async (input, init = {}) => {
       const url = new URL(typeof input === 'string' ? input : input.url);
-      if (url.hostname === 'sheets.googleapis.com' && init.method !== 'GET' && init.method) {
+      if (url.hostname === 'sheets.googleapis.com' && url.pathname.includes('/values/') && init.method && init.method !== 'GET') {
         sheetCalls.push({ id: url.pathname.split('/')[3], method: init.method, path: decodeURIComponent(url.pathname) });
         return new Response('{}', { status: 200 });
       }

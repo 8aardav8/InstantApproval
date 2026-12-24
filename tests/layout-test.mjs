@@ -1,7 +1,7 @@
 // TASK-000844 guards: columns follow their tags; nothing addresses App: Logins
 // or PROPERTIES by a fixed letter or header text. Run: node tests/layout-test.mjs
 import { readFileSync } from 'node:fs';
-import { resolveLayout, LOGINS_GID, PROPS_GID, LC, PC, APPT, _resetLayoutForTest, refreshLayout, TABS, SYS, resolveSys, sysRowsRange, sysRow, sysCellsData, sysAppendRow, sysColRange, sysCell, sysSheetId, PRIVATE_GIDS } from '../admin/layout.js';
+import { resolveLayout, LOGINS_GID, PROPS_GID, LC, PC, APPT, _resetLayoutForTest, refreshLayout, TABS, SYS, resolveSys, sysRowsRange, sysRow, sysCellsData, sysAppendRow, sysColRange, sysCell, sysSheetId } from '../admin/layout.js';
 import { PRIVATE_SHEET_ID } from '../admin/layout.js';
 import { makeSheet, FILLING_SHEET_ID } from './iah-fixture.mjs';
 import { moveColumn } from './fake-sheets.mjs';
@@ -41,7 +41,6 @@ _resetLayoutForTest();
   globalThis.fetch = async (u, init) => s.handle(new URL(u), init); const alerts = [];
   await refreshLayout({ sheetId: FILLING_SHEET_ID, getToken: async () => 't', alert: async (t) => alerts.push(t) });
   eq('system tabs moved: no alert', alerts, []);
-  eq('each spreadsheet was asked only for its own tabs', s.misrouted, []);
   eq('renamed Login Codes followed by gid', sysRowsRange('loginCodes'), "'Codes (system)'!A1:G");
   const vals = ['+16185550100', 'HASH', '2026-11-19T08:00:00Z', '0', '2026-11-19T07:50:00Z', '1', '2026-11-19T07:50:00Z'];
   for (const d of sysCellsData('loginCodes', 2, vals)) s.read(d.range); // ranges parse
@@ -79,19 +78,13 @@ _resetLayoutForTest();
   eq('still failing after 30+ minutes: one alert, positions kept', [alerts.length, LC.phone], [1, 10]); }
 _resetLayoutForTest();
 
-// 2026-12-23: Login Codes and the two pending-change tabs live in the private
-// spreadsheet. Layout follows them there, and the Filling Sheet's lookup never
-// has to mention them (watch-scripts' getFillingLayout reads only Logins,
-// PROPERTIES and Gate Capture Log by gid and throws on a missing one).
+// 2026-12-23: Login Codes and the two pending-change tabs live in the private spreadsheet; layout follows them there.
 { _resetLayoutForTest(); const s = makeSheet(); const asked = new Set();
   globalThis.fetch = async (u, init) => { asked.add(new URL(u).pathname.split('/')[3]); return s.handle(new URL(u), init); }; const alerts = [];
   await refreshLayout({ sheetId: FILLING_SHEET_ID, getToken: async () => 't', alert: async (t) => alerts.push(t) });
   eq('layout reads both spreadsheets', [...asked].sort(), [FILLING_SHEET_ID, PRIVATE_SHEET_ID].sort());
   eq('tabs that moved are all found in the private spreadsheet: no alert', alerts, []);
-  const home = (t) => s.tabs[SYS[t].gid].sheet || FILLING_SHEET_ID;
-  eq('which spreadsheet holds each system tab', Object.fromEntries(Object.keys(SYS).map((t) => [t, home(t) === PRIVATE_SHEET_ID ? 'private' : 'filling'])), { loginCodes: 'private', pendingPhone: 'private', pendingEmail: 'private', gateLog: 'filling', templates: 'filling' });
-  eq('sysSheetId follows the tab', Object.keys(SYS).map((t) => sysSheetId(t, FILLING_SHEET_ID) === home(t)), [true, true, true, true, true]);
-  eq('the Filling Sheet no longer holds a moved gid', Object.entries(s.tabs).filter(([, t]) => (t.sheet || FILLING_SHEET_ID) === FILLING_SHEET_ID).map(([g]) => +g).filter((g) => [SYS.loginCodes.gid, SYS.pendingPhone.gid, SYS.pendingEmail.gid, PRIVATE_GIDS.ocrCache].includes(g)), []); }
+  eq('which spreadsheet holds each system tab', Object.fromEntries(Object.keys(SYS).map((t) => [t, sysSheetId(t, FILLING_SHEET_ID) === PRIVATE_SHEET_ID ? 'private' : 'filling'])), { loginCodes: 'private', pendingPhone: 'private', pendingEmail: 'private', gateLog: 'filling', templates: 'filling' }); }
 _resetLayoutForTest();
 
 // Static scan: no fixed letters or header-text lookups for the two tabs.

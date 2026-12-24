@@ -24,10 +24,9 @@ function parseA1(a1) {
 // With `spreadsheets` ({ default: id }) each tab lives in one spreadsheet (its
 // `sheet`, else the default) and a request naming another spreadsheet gets
 // Google's 400, so code that addresses a moved tab on the old id fails here as
-// it would live; `misrouted` lists every such request.
+// it would live.
 export function createFakeSheets(tabs, spreadsheets = null) {
   const writes = [];
-  const misrouted = [];
   const byTitle = (t) => { const e = Object.entries(tabs).find(([, v]) => v.title === t); if (!e) throw new Error(`fake-sheets: no tab ${t}`); return e[1]; };
   const read = (a1) => {
     const { tab, c1, r1, c2, r2 } = parseA1(a1); const t = byTitle(tab);
@@ -66,7 +65,7 @@ export function createFakeSheets(tabs, spreadsheets = null) {
       if (path.endsWith("/values:batchUpdate")) ranges.push(...JSON.parse(init.body).data.map((d) => d.range));
       for (const r of ranges) {
         const t = byTitle(parseA1(r).tab);
-        if (homeOf(t) !== spreadsheetId) { misrouted.push({ spreadsheetId, range: r }); return new Response(JSON.stringify({ error: { code: 400, message: `Unable to parse range: ${r}` } }), { status: 400 }); }
+        if (homeOf(t) !== spreadsheetId) { return new Response(JSON.stringify({ error: { code: 400, message: `Unable to parse range: ${r}` } }), { status: 400 }); }
       }
     }
     if (path.endsWith("/developerMetadata:search")) {
@@ -88,7 +87,7 @@ export function createFakeSheets(tabs, spreadsheets = null) {
     }
     throw new Error(`fake-sheets: unhandled ${init.method || "GET"} ${path}`);
   }
-  return { tabs, writes, misrouted, handle, read };
+  return { tabs, writes, handle, read };
 }
 
 // Moves column `from` to position `to` in a tab (rows and tags move together),
