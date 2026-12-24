@@ -66,10 +66,12 @@ import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter,
 //        GCP_SA_PRIVATE_KEY    = the service account's "private_key"
 //                                 (paste the FULL value including the
 //                                 -----BEGIN/END PRIVATE KEY----- lines)
-//      Both values are in the same JSON key file already used elsewhere in
-//      this project; the site's own key is ~/.config/agent-system/iah-site-sheets.json.
-//   4. The Filling Sheet must share Editor access (not just Viewer) with
-//      the service account's email -- job 1 only ever needed
+//      Both values are in the site's own key file, ~/.config/agent-system/iah-site-sheets.json
+//      (the account iah-site-sheets@agent-system-505008); no other Worker uses it.
+//   4. The site key must be an Editor (not just Viewer) of the Filling Sheet,
+//      of IAH Site Private and of IAH Follow-ups, and must be listed as an
+//      editor on every protected range (tab lock) of the Filling Sheet.
+//      Without those shares and locks its writes are refused. Job 1 only ever needed
 //      spreadsheets.readonly, but writing App: Logins rows needs write.
 //      Granted 2026-08-28 -- if this were ever revoked, /gate-login would
 //      fail cleanly with a caught error (visitor sees "something went

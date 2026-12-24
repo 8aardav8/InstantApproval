@@ -1,4 +1,4 @@
-// Guard (OS-81 part site-key, Aaron 2026-12-23: keep the Filling Sheet's other editor away from site data):
+// Guard (giving the site its own Google key, Aaron 2026-12-23: keep the Filling Sheet's other editor away from site data):
 // missed calls and unanswered texts go to the IAH Follow-ups sheet, never the Agent System Database the
 // site key cannot reach. Run: node tests/followups-sheet-test.mjs
 import crypto from 'node:crypto';
