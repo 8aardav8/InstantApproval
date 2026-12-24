@@ -1,7 +1,7 @@
 name: Refresh on Sheet edit
 
 # Triggered by the Google Apps Script installable onChange trigger (see
-# appsscript/dispatch.gs), via a repository_dispatch call. workflow_dispatch
+# appsscript/listings-refresh.gs), via a repository_dispatch call. workflow_dispatch
 # is also included as a manual "force refresh" button for testing/ops.
 on:
   repository_dispatch:
