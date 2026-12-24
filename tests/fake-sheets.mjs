@@ -20,9 +20,14 @@ function parseA1(a1) {
   return { tab, c1, r1, c2, r2 };
 }
 
-// tabs: { gid: { title, rows: string[][], tags?: { [colIndex]: string[] } } }
-export function createFakeSheets(tabs) {
+// tabs: { gid: { title, rows: string[][], tags?: { [colIndex]: string[] }, sheet?: spreadsheet id } }
+// With `spreadsheets` ({ default: id }) each tab lives in one spreadsheet (its
+// `sheet`, else the default) and a request naming another spreadsheet gets
+// Google's 400, so code that addresses a moved tab on the old id fails here as
+// it would live; `misrouted` lists every such request.
+export function createFakeSheets(tabs, spreadsheets = null) {
   const writes = [];
+  const misrouted = [];
   const byTitle = (t) => { const e = Object.entries(tabs).find(([, v]) => v.title === t); if (!e) throw new Error(`fake-sheets: no tab ${t}`); return e[1]; };
   const read = (a1) => {
     const { tab, c1, r1, c2, r2 } = parseA1(a1); const t = byTitle(tab);
@@ -50,14 +55,28 @@ export function createFakeSheets(tabs) {
   async function handle(url, init = {}) {
     const json = (b) => new Response(JSON.stringify(b), { headers: { "Content-Type": "application/json" } });
     const path = url.pathname;
+    const spreadsheetId = (path.match(/\/spreadsheets\/([^/:]+)/) || [])[1];
+    const homeOf = (t) => t.sheet || spreadsheets.default;
+    const mine = (gid, t) => !spreadsheets || homeOf(t) === spreadsheetId;
+    if (spreadsheets) {
+      const ranges = [];
+      const vi0 = path.indexOf("/values/");
+      if (vi0 >= 0) ranges.push(decodeURIComponent(path.slice(vi0 + 8)).replace(/:append$/, ""));
+      if (path.endsWith("/values:batchGet")) ranges.push(...url.searchParams.getAll("ranges"));
+      if (path.endsWith("/values:batchUpdate")) ranges.push(...JSON.parse(init.body).data.map((d) => d.range));
+      for (const r of ranges) {
+        const t = byTitle(parseA1(r).tab);
+        if (homeOf(t) !== spreadsheetId) { misrouted.push({ spreadsheetId, range: r }); return new Response(JSON.stringify({ error: { code: 400, message: `Unable to parse range: ${r}` } }), { status: 400 }); }
+      }
+    }
     if (path.endsWith("/developerMetadata:search")) {
       const matched = [];
-      for (const [gid, t] of Object.entries(tabs)) for (const [idx, keys] of Object.entries(t.tags || {})) for (const k of keys)
+      for (const [gid, t] of Object.entries(tabs)) if (mine(gid, t)) for (const [idx, keys] of Object.entries(t.tags || {})) for (const k of keys)
         matched.push({ developerMetadata: { metadataKey: k, location: { dimensionRange: { sheetId: +gid, dimension: "COLUMNS", startIndex: +idx, endIndex: +idx + 1 } } } });
       return json({ matchedDeveloperMetadata: matched });
     }
     if (/\/spreadsheets\/[^/]+$/.test(path) && (!init.method || init.method === "GET"))
-      return json({ sheets: Object.entries(tabs).map(([gid, t]) => ({ properties: { sheetId: +gid, title: t.title, gridProperties: { columnCount: 60, rowCount: 5000 } } })) });
+      return json({ sheets: Object.entries(tabs).filter(([gid, t]) => mine(gid, t)).map(([gid, t]) => ({ properties: { sheetId: +gid, title: t.title, gridProperties: { columnCount: 60, rowCount: 5000 } } })) });
     if (path.endsWith("/values:batchUpdate")) { for (const d of JSON.parse(init.body).data) write(d.range, d.values); return json({}); }
     if (path.endsWith("/values:batchGet")) return json({ valueRanges: url.searchParams.getAll("ranges").map((r) => ({ range: r, values: read(r) })) });
     const vi = path.indexOf("/values/");
@@ -69,7 +88,7 @@ export function createFakeSheets(tabs) {
     }
     throw new Error(`fake-sheets: unhandled ${init.method || "GET"} ${path}`);
   }
-  return { tabs, writes, handle, read };
+  return { tabs, writes, misrouted, handle, read };
 }
 
 // Moves column `from` to position `to` in a tab (rows and tags move together),
