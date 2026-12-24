@@ -1,7 +1,7 @@
 import { createReserve } from "./reserve.js";
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 import { followupTarget } from "./followups.js";
-import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow } from "./layout.js";
+import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow, sysSheetId, PRIVATE_SHEET_ID } from "./layout.js";
 // Instant-Approval Home Financing -- Admin API + Login-Gate Lead Capture
 // (Cloudflare Worker)
 //
@@ -4219,7 +4219,7 @@ async function findRowAlreadyLinkedToFile(dropboxToken, accessToken, dropboxPath
 // manual browse panel is an explicit human choice and keeps the old
 // behavior.
 async function cachedOcrIdName(accessToken, fileId) {
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent("'ID OCR Cache'!A:D")}`, {
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent("'ID OCR Cache'!A:D")}`, {
     headers: { Authorization: `Bearer ${accessToken}` },
   });
   if (!res.ok) return "";
@@ -4312,7 +4312,7 @@ async function handleInternalAutoLinkId(request, env) {
   }
 }
 
-// "ID OCR Cache" tab (Filling Sheet, same SHEET_ID -- File ID | File Name |
+// "ID OCR Cache" tab (the private sheet, PRIVATE_SHEET_ID -- File ID | File Name |
 // OCR Text | Extracted ID Name | Last OCR), added 2026-09-14 per Aaron's
 // direct request ("OCR search... so I don't have to scroll through them
 // visually if OCR has already picked up the name I'm looking for") on the
@@ -4347,7 +4347,7 @@ async function handleInternalCacheOcrText(request, env) {
     const accessToken = await getSheetsAccessToken(env);
     const OCR_CACHE_TAB = "ID OCR Cache";
     const idRange = encodeURIComponent(`'${OCR_CACHE_TAB}'!A:A`);
-    const idRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${idRange}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+    const idRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${idRange}`, { headers: { Authorization: `Bearer ${accessToken}` } });
     if (!idRes.ok) throw new Error(`ocr-cache id column read failed: ${await idRes.text()}`);
     const idCol = (await idRes.json()).values || [];
     let row = null;
@@ -4356,14 +4356,14 @@ async function handleInternalCacheOcrText(request, env) {
     }
     const nowIso = new Date().toISOString();
     if (row) {
-      const putRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(`'${OCR_CACHE_TAB}'!A${row}:E${row}`)}?valueInputOption=RAW`, {
+      const putRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(`'${OCR_CACHE_TAB}'!A${row}:E${row}`)}?valueInputOption=RAW`, {
         method: "PUT",
         headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
         body: JSON.stringify({ range: `'${OCR_CACHE_TAB}'!A${row}:E${row}`, values: [[fileId, fileName, ocrText, idName, nowIso]] }),
       });
       if (!putRes.ok) throw new Error(`ocr-cache update failed: ${await putRes.text()}`);
     } else {
-      const appendRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(`'${OCR_CACHE_TAB}'!A:E`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
+      const appendRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(`'${OCR_CACHE_TAB}'!A:E`)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`, {
         method: "POST",
         headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
         body: JSON.stringify({ range: `'${OCR_CACHE_TAB}'!A:E`, values: [[fileId, fileName, ocrText, idName, nowIso]] }),
@@ -4488,7 +4488,7 @@ async function handleAdminEditIdFile(request, env) {
 async function setOcrCacheIdName(accessToken, fileId, fileName, idName) {
   const TAB = "'ID OCR Cache'";
   const H = { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" };
-  const idRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(`${TAB}!A:A`)}`, { headers: H });
+  const idRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${encodeURIComponent(`${TAB}!A:A`)}`, { headers: H });
   if (!idRes.ok) throw new Error(`ocr-cache read failed: ${await idRes.text()}`);
   const col = (await idRes.json()).values || [];
   let row = 0;
@@ -4497,7 +4497,7 @@ async function setOcrCacheIdName(accessToken, fileId, fileName, idName) {
   const data = row
     ? [{ range: `${TAB}!B${row}:B${row}`, values: [[fileName]] }, { range: `${TAB}!D${row}:E${row}`, values: [[idName, nowIso]] }]
     : [{ range: `${TAB}!A${col.length + 1}:E${col.length + 1}`, values: [[fileId, fileName, "", idName, nowIso]] }];
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values:batchUpdate`, { method: "POST", headers: H, body: JSON.stringify({ valueInputOption: "RAW", data }) });
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values:batchUpdate`, { method: "POST", headers: H, body: JSON.stringify({ valueInputOption: "RAW", data }) });
   if (!res.ok) throw new Error(`ocr-cache write failed: ${await res.text()}`);
 }
 
@@ -4557,7 +4557,7 @@ async function handleAdminBrowseIdPhotos(request, env) {
     // it's browsed here. One extra range read, same cheap shape as the
     // id-link check just above.
     const ocrRange = encodeURIComponent(`'ID OCR Cache'!A:D`);
-    const ocrRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${ocrRange}`, {
+    const ocrRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${PRIVATE_SHEET_ID}/values/${ocrRange}`, {
       headers: { Authorization: `Bearer ${accessToken}` },
     });
     const ocrByFileId = new Map();
@@ -5328,7 +5328,7 @@ async function verifySessionToken(env, token) {
 // TASK-000867: system tabs are read by tag (sysRow puts each row in the
 // canonical column order) and written cell by cell to the tagged columns.
 async function writeSysCells(accessToken, tab, row, values, what) {
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values:batchUpdate`, {
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sysSheetId(tab, SHEET_ID)}/values:batchUpdate`, {
     method: "POST",
     headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
     body: JSON.stringify({ valueInputOption: "RAW", data: sysCellsData(tab, row, values) }),
@@ -5336,12 +5336,12 @@ async function writeSysCells(accessToken, tab, row, values, what) {
   if (!res.ok) throw new Error(`${what} write failed: ${await res.text()}`);
 }
 async function readSysRows(accessToken, tab, what) {
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(sysRowsRange(tab))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sysSheetId(tab, SHEET_ID)}/values/${encodeURIComponent(sysRowsRange(tab))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
   if (!res.ok) throw new Error(`${what} read failed: ${await res.text()}`);
   return ((await res.json()).values || []).map((r) => sysRow(tab, r));
 }
 async function nextSysRow(accessToken, tab, key, what) {
-  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(sysColRange(tab, key))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${sysSheetId(tab, SHEET_ID)}/values/${encodeURIComponent(sysColRange(tab, key))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
   if (!res.ok) throw new Error(`${what} read failed: ${await res.text()}`);
   return ((await res.json()).values || []).length + 1;
 }

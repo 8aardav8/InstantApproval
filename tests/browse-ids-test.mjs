@@ -12,6 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { generateKeyPairSync } from 'node:crypto';
 import worker from '../admin/worker.js';
+import { PRIVATE_SHEET_ID } from '../admin/layout.js';
 
 let pass = 0;
 let fail = 0;
@@ -24,6 +25,13 @@ const ADMIN = /const AARON_EMAIL = "([^"]+)"/.exec(src)[1];
 const CLIENT = /const OAUTH_CLIENT_ID = "([^"]+)"/.exec(src)[1];
 const { privateKey } = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const PEM = privateKey.export({ type: 'pkcs8', format: 'pem' });
+// The OCR cache lives in the private spreadsheet; every other tab read here is in the Filling Sheet.
+// Google answers 400 for a tab asked of the wrong spreadsheet, so a stub does too.
+function wrongSpreadsheet(url, range, init = {}) {
+  const id = url.pathname.split('/')[3];
+  const ranges = url.pathname.endsWith('/values:batchUpdate') ? JSON.parse(init.body).data.map((d) => d.range) : [range];
+  return ranges.some((r) => r.startsWith("'ID OCR Cache'") !== (id === PRIVATE_SHEET_ID));
+}
 const CAP = 50; // Workers free plan: subrequests per invocation
 
 function world({ linked = 55, total = 120, legacyRefs = 0 } = {}) {
@@ -43,6 +51,7 @@ function world({ linked = 55, total = 120, legacyRefs = 0 } = {}) {
     if (url.hostname === 'oauth2.googleapis.com' || url.hostname === 'api.dropboxapi.com' && url.pathname === '/oauth2/token') return json({ access_token: 'fake' });
     if (url.hostname === 'sheets.googleapis.com') {
       const range = decodeURIComponent(url.pathname.split('/values/')[1] || '');
+      if (wrongSpreadsheet(url, range, init)) return json({ error: { code: 400, message: `Unable to parse range: ${range}` } }, 400);
       if (range === 'App: Logins!F:F') return json({ values: [['ID Link'], ...refs] });
       if (range === "'ID OCR Cache'!A:D") return json({ values: [['File ID', 'File Name', 'OCR Text', 'ID Name']] });
       throw new Error(`test: unexpected Sheet read of ${range}`);
@@ -85,9 +94,10 @@ async function browse(w) {
   const base = w.fetch;
   w.fetch = async (input, init = {}) => {
     const url = new URL(typeof input === 'string' ? input : input.url);
-    const json = (body) => new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
+    const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
     if (url.hostname === 'sheets.googleapis.com') {
       const range = decodeURIComponent(url.pathname.split('/values/')[1] || '');
+      if (wrongSpreadsheet(url, range, init)) return json({ error: { code: 400, message: `Unable to parse range: ${range}` } }, 400);
       if (range === "'ID OCR Cache'!A:D") return json({ values: [['File ID', 'File Name', 'OCR Text', 'ID Name'], ['id:file7', 'x.jpg', '1 EXAMPLE', 'Pat Example']] });
       if (range === 'App: Logins!D:D') return json({ values: [['Phone'], ['+16185550123']] });
       if (url.pathname.endsWith(':batchGet')) return json({ valueRanges: [{}, {}, {}, {}] });
@@ -121,6 +131,7 @@ function editWorld({ linkedTo = null, conflict = false } = {}) {
     }
     if (url.hostname === 'sheets.googleapis.com') {
       const range = decodeURIComponent(url.pathname.split('/values/')[1] || '');
+      if (wrongSpreadsheet(url, range, init)) return json({ error: { code: 400, message: `Unable to parse range: ${range}` } }, 400);
       if (range === "'ID OCR Cache'!A:A") return json({ values: [['File ID'], ['id:file3'], ['id:file9']] });
       if (range === 'App: Logins!F:F') return json({ values: [['ID Link'], ['id:x'], [linkedTo || 'id:y']] });
       if (url.pathname.endsWith('/values:batchUpdate')) { w.writes.push(JSON.parse(init.body).data); return json({}); }
@@ -159,6 +170,29 @@ async function edit(w, body) {
   check('refuses a non-date expiry', r3.status === 400);
   const r4 = await edit(editWorld({ conflict: true }), { path: `${IDS}/x.jpg`, name: 'Pat Example', exp: '' });
   check('name already taken: clear message, nothing else written', r4.status === 409 && /already named/.test(r4.body.error));
+}
+
+// The OCR watcher's cache write (/internal/cache-ocr-text) lands in the private
+// spreadsheet's ID OCR Cache: updates a file's row, or appends a new one.
+{
+  for (const existing of [false, true]) {
+    const w = world(); const base = w.fetch; const sheetCalls = [];
+    w.env.INTERNAL_TOOLS_SECRET = 'fake-secret';
+    w.fetch = async (input, init = {}) => {
+      const url = new URL(typeof input === 'string' ? input : input.url);
+      if (url.hostname === 'sheets.googleapis.com' && url.pathname.includes('/values/') && init.method && init.method !== 'GET') {
+        sheetCalls.push({ id: url.pathname.split('/')[3], method: init.method, path: decodeURIComponent(url.pathname) });
+        return new Response('{}', { status: 200 });
+      }
+      if (url.hostname === 'sheets.googleapis.com' && wrongSpreadsheet(url, decodeURIComponent(url.pathname.split('/values/')[1] || ''), init)) return new Response('{}', { status: 400 });
+      if (url.hostname === 'sheets.googleapis.com') return new Response(JSON.stringify({ values: [['File ID'], ...(existing ? [['id:file4']] : [])] }), { status: 200 });
+      return base(input, init);
+    };
+    globalThis.fetch = w.fetch;
+    const res = await worker.fetch(new Request('https://worker.example.com/internal/cache-ocr-text?key=fake-secret', { method: 'POST', body: JSON.stringify({ fileId: 'id:file4', fileName: 'x.jpg', ocrText: '1 EXAMPLE ST', idName: 'Pat Example' }) }), w.env);
+    check(`OCR cache ${existing ? 'update' : 'append'} succeeds`, res.status === 200, await res.text());
+    check(`OCR cache ${existing ? 'update' : 'append'} goes to the private spreadsheet`, sheetCalls.length === 1 && sheetCalls[0].id === PRIVATE_SHEET_ID && /ID OCR Cache/.test(sheetCalls[0].path), JSON.stringify(sheetCalls));
+  }
 }
 
 console.log(`\n${pass} passed, ${fail} failed`);
