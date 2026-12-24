@@ -195,8 +195,8 @@ export const propOf = (rowArr, key) => ((rowArr || [])[PC[key]] ?? "");
 // tagged 2026-11-19; iah.tpl.* since 2026-11-13). Code keeps working with
 // rows in the canonical key order below; sysRow() / sysCellsData() /
 // sysAppendRow() translate to wherever each tagged column sits now.
-// Spreadsheet "IAH Site Private" (owner Aaron; its only editor is the shared
-// key the site uses, never the Filling Sheet's people) holds the tabs only the site writes.
+// Spreadsheet "IAH Site Private" (owner Aaron; its only editor is the site's own
+// key, iah-site-sheets, never the Filling Sheet's people) holds the tabs only the site writes.
 // Addressed by id, never by name. Moved from the Filling Sheet 2026-12-23.
 export const PRIVATE_SHEET_ID = "1KVRbnt0eLsLKcr3zDdJSDqGMjzA7stdTJ9eMdtGcLz0";
 export const PRIVATE_GIDS = { ocrCache: 1542815333, loginCodes: 1475326568, pendingPhone: 1404120763, pendingEmail: 765825357, webhookDebug: 1744557276 };

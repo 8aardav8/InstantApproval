@@ -9,6 +9,13 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+# Run only the committed script at its own path (lessons-learned L-2026-12-24): a copy with the L50 stale-copy check
+# cut out once deployed to production. A renamed, moved or edited copy refuses here, before anything else runs.
+[ "$(basename "$0")" = "deploy-worker.sh" ] && [ "$(cd "$(dirname "$0")" && pwd -P)" = "$(pwd -P)/scripts" ] \
+  || { echo "REFUSING: run scripts/deploy-worker.sh itself, not a copy or another name." >&2; exit 1; }
+git ls-files --error-unmatch scripts/deploy-worker.sh >/dev/null 2>&1 && git diff --quiet HEAD -- scripts/deploy-worker.sh \
+  || { echo "REFUSING: scripts/deploy-worker.sh is untracked or has uncommitted changes. Deploy with the committed script." >&2; exit 1; }
+
 git fetch -q origin
 behind=$(git rev-list --count HEAD..origin/main)
 if [ "$behind" -gt 0 ]; then
@@ -48,5 +55,6 @@ node tests/quo-webhook-fast-ack-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Qu
 node tests/quo-call-adds-buyer-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling-line callers (answered or missed) must become buyers (2026-12-16). Run: node tests/quo-call-adds-buyer-test.mjs" >&2; exit 1; }
 node tests/followups-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls must reach the follow-ups tab (L94). Run: node tests/followups-test.mjs" >&2; exit 1; }
 node tests/followups-sheet-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls must go to the IAH Follow-ups sheet, not the Agent System Database (OS-81). Run: node tests/followups-sheet-test.mjs" >&2; exit 1; }
+node tests/deploy-guard-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the deploy script no longer refuses copies or edited versions of itself. Run: node tests/deploy-guard-test.mjs" >&2; exit 1; }
 node tests/filling-status-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling Status link test failed (status/address only, never lockbox or contacts). Run: node tests/filling-status-test.mjs" >&2; exit 1; }
 npx wrangler deploy -c wrangler-admin.toml

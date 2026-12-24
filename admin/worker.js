@@ -67,7 +67,7 @@ import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter,
 //                                 (paste the FULL value including the
 //                                 -----BEGIN/END PRIVATE KEY----- lines)
 //      Both values are in the same JSON key file already used elsewhere in
-//      this project (~/.config/agent-system/service-account.json).
+//      this project; the site's own key is ~/.config/agent-system/iah-site-sheets.json.
 //   4. The Filling Sheet must share Editor access (not just Viewer) with
 //      the service account's email -- job 1 only ever needed
 //      spreadsheets.readonly, but writing App: Logins rows needs write.

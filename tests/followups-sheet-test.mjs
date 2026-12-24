@@ -13,7 +13,7 @@ globalThis.fetch = async (url, init = {}) => {
   url = String(url); calls.push({ url, method: init.method || 'GET', body: init.body });
   if (url.startsWith('https://oauth2.googleapis.com/token')) return new Response(JSON.stringify({ access_token: 't', expires_in: 3600 }));
   if (url.includes(':append')) return new Response('{}');
-  return new Response('{}', { status: 500 }); // layout lookups fail: the tab's standard order is used
+  return new Response('{}', { status: 404 }); // layout lookups fail: the tab's standard order is used
 };
 const secret = Buffer.from('followups-secret').toString('base64');
 const key = await crypto.subtle.importKey('raw', Buffer.from(secret, 'base64'), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
@@ -21,7 +21,7 @@ const body = JSON.stringify({ type: 'message.received', data: { object: { from: 
 const ts = String(Date.now());
 const sig = Buffer.from(await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(`${ts}.${body}`))).toString('base64');
 const req = new Request('https://x.workers.dev/quo-triage-webhook', { method: 'POST', headers: { 'openphone-signature': `hmac;1;${ts};${sig}`, 'content-type': 'application/json' }, body });
-const env = { QUO_TRIAGE_CALLS_SECRET: secret, QUO_TRIAGE_SECRET: secret, GCP_SA_EMAIL: 'site@example.iam.gserviceaccount.com', GCP_SA_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }), BUYERS_KV: { get: async () => null, put: async () => {} } };
+const env = { QUO_TRIAGE_CALLS_SECRET: secret, GCP_SA_EMAIL: 'site@example.iam.gserviceaccount.com', GCP_SA_PRIVATE_KEY: privateKey.export({ type: 'pkcs8', format: 'pem' }), BUYERS_KV: { get: async () => null, put: async () => {} } };
 const res = await worker.fetch(req, env, { waitUntil() {}, passThroughOnException() {} });
 const appends = calls.filter((c) => c.url.includes(':append'));
 check(res.status === 200, `webhook answers 200 (${res.status})`);
