@@ -140,11 +140,12 @@ const DROPBOX_BUYER_IDS_FOLDER_LINK = "https://www.dropbox.com/home/**WORK%20BOX
 
 const SHEET_ID = "1qDdTcKg2-myJVZkazVOneAAjMlFlMaGKKXlRK518WMk";
 // Tab titles come from their gids via layout.js (TABS.props / TABS.logins), TASK-000844.
-// The Agent System Database (Nathan's own Sheet, a different one from the
-// Filling Sheet above) -- same shared GCP service account, confirmed
-// working against both. Used only by handleQuoTriageWebhook's "Pending
-// Follow-ups" tab.
-const DB_SHEET_ID = "1iFhl222SMp9S2tBuFzroLJWK7z5KU21kpjKbtjU3RJo";
+// "IAH Follow-ups" (owner Aaron; shared only with the site key and the shared key
+// the Mac jobs use): holds the "Pending Follow-ups" tab that missed calls and
+// unanswered texts are appended to. It was a tab of the Agent System Database
+// until 2026-12-24; the tab keeps its gid and column tags, so followups.js
+// finds it the same way. Addressed by id, never by name.
+const FOLLOWUPS_SHEET_ID = "1OAWAIqQ9jBQiBnBqoqYQRoUBCqIUINe8BcDhr6GhFQI";
 // Pending Phone Changes: found by gid, columns by tag (layout.js SYS.pendingPhone, TASK-000867).
 
 // Added 2026-09-02, Aaron's direct request, closing a real gap: there was no
@@ -6290,9 +6291,8 @@ async function handleQuoTriageWebhook(request, env, ctx) {
 
   // Accumulate-then-digest, added 2026-09-05 (Aaron's explicit request: no
   // per-event ping, one daily Momentum rollup instead). Writes a plain row
-  // to the "Pending Follow-ups" tab in the Agent System Database Sheet
-  // (same GCP service account already used against the Filling Sheet
-  // above -- confirmed shared access, no new credential). A separate daily
+  // to the "Pending Follow-ups" tab of the IAH Follow-ups sheet (the site's own
+  // key is an editor of it, like the Filling Sheet). A separate daily
   // job on the NanoClaw side reads this tab, composes one digest, and
   // marks rows Done -- see watch-scripts/quo-followup-digest.ts.
   //
@@ -6387,8 +6387,8 @@ async function handleQuoTriageWebhook(request, env, ctx) {
   if (row) {
     try {
       const accessToken = await getSheetsAccessToken(env);
-      const target = await followupTarget(DB_SHEET_ID, accessToken, [nowIso(), ...row]);
-      const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${DB_SHEET_ID}/values/${encodeURIComponent(target.range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
+      const target = await followupTarget(FOLLOWUPS_SHEET_ID, accessToken, [nowIso(), ...row]);
+      const appendUrl = `https://sheets.googleapis.com/v4/spreadsheets/${FOLLOWUPS_SHEET_ID}/values/${encodeURIComponent(target.range)}:append?valueInputOption=RAW&insertDataOption=INSERT_ROWS`;
       const appendRes = await fetch(appendUrl, {
         method: "POST",
         headers: { Authorization: `Bearer ${accessToken}`, "Content-Type": "application/json" },
