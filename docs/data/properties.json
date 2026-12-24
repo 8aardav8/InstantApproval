@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T05:41:03.133363+00:00",
+  "generatedAt": "2026-12-24T06:59:34.168752+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -1322,7 +1322,6 @@
       "sqft": "748",
       "status": "Available",
       "livability": null,
-      "priceReducedOn": "2026-12-10",
       "lat": 43.02739589999999,
       "lng": -83.6652483
     },
@@ -1581,7 +1580,6 @@
       "sqft": "1053",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8449998,
       "lng": -88.9324286
     },
@@ -3232,7 +3230,6 @@
       "sqft": "963",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6371271,
       "lng": -90.08808859999999
     },
@@ -3420,7 +3417,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.858581,
       "lng": -88.96639189999999
     },
@@ -4256,7 +4252,6 @@
       "sqft": "1268",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 40.6691609,
       "lng": -89.6259517
     },
@@ -4801,7 +4796,6 @@
       "sqft": "1025",
       "status": "Available",
       "livability": 1,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6266439,
       "lng": -90.0965477
     },
@@ -5585,7 +5579,6 @@
       "sqft": "1068",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6816048,
       "lng": -90.1559126
     },
@@ -6300,7 +6293,6 @@
       "sqft": "1359",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.722861,
       "lng": -90.22636589999999
     },
@@ -7889,7 +7881,6 @@
       "sqft": "727",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.7129597,
       "lng": -90.2609465
     },
@@ -7959,7 +7950,6 @@
       "sqft": "1104",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.5624514,
       "lng": -90.1901927
     },
@@ -10021,7 +10011,6 @@
       "sqft": "1066",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6133316,
       "lng": -90.1264183
     },
@@ -14055,7 +14044,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.5149244,
       "lng": -89.1480447
     },
@@ -16166,7 +16154,6 @@
       "sqft": "890",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8520637,
       "lng": -88.97021199999999
     },
@@ -16660,7 +16647,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6299697,
       "lng": -90.0939983
     },
@@ -18874,7 +18860,6 @@
       "sqft": "1000",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8582896,
       "lng": -88.93425839999999
     },
