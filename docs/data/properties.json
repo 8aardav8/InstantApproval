@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:54:30.864588+00:00",
+  "generatedAt": "2026-12-25T23:55:46.044605+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -184,7 +184,7 @@
       "baths": "3",
       "sqft": "1013",
       "status": "Available",
-      "livability": 0,
+      "livability": 3,
       "lat": 38.6753555,
       "lng": -90.21124329999999
     },
