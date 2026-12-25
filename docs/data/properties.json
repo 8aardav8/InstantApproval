@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:43:05.602641+00:00",
+  "generatedAt": "2026-12-25T23:44:00.603938+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -3045,7 +3045,7 @@
       "id": "138-s-18th-st-decatur-il-62521",
       "address": "138 S 18th St Decatur IL 62521",
       "onMarketDate": "10/8/2026",
-      "lastUpdate": "12/20/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$1,042",
@@ -3053,7 +3053,7 @@
       "beds": "4",
       "baths": "1.5",
       "sqft": "",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 0,
       "lat": 39.8412516,
       "lng": -88.93230319999999
