@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:45:33.149191+00:00",
+  "generatedAt": "2026-12-25T23:47:32.839483+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -8958,7 +8958,7 @@
       "id": "305-s-maffit-st-decatur-il-62521",
       "address": "305 S Maffit St Decatur IL 62521",
       "onMarketDate": "11/18/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Decatur",
       "down": "$3,500",
       "monthly": "$1,295",
@@ -8966,7 +8966,7 @@
       "beds": "4",
       "baths": "3",
       "sqft": "2020",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8391159,
       "lng": -88.94517789999999
