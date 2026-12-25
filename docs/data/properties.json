@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T05:59:20.547716+00:00",
+  "generatedAt": "2026-12-25T14:30:35.397809+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -786,7 +786,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.73219479999999,
       "lng": -76.5589008
     },
@@ -804,7 +803,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.6951315,
       "lng": -76.6994682
     },
@@ -822,7 +820,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.724643,
       "lng": -76.5930439
     },
@@ -945,7 +942,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.8422622,
       "lng": -76.3401572
     },
@@ -963,7 +959,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.9874792,
       "lng": -76.4084736
     },
@@ -27621,7 +27616,6 @@
       "sqft": "774",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 39.83412209999999,
       "lng": -88.975177
     },
