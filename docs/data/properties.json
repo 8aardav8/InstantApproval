@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T23:44:00.603938+00:00",
+  "generatedAt": "2026-12-25T23:45:01.074151+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -690,7 +690,7 @@
       "id": "211-n-seba-st-hurst-il-62949",
       "address": "211 N Seba St, Hurst, IL 62949",
       "onMarketDate": "12/8/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Rural",
       "down": "$2,500",
       "monthly": "$875",
@@ -698,7 +698,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "976",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 37.8325922,
       "lng": -89.1431387
