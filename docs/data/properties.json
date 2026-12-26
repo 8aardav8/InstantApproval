@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:43:37.514357+00:00",
+  "generatedAt": "2026-12-26T17:48:17.909504+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -1069,9 +1069,9 @@
       "id": "431-n-21st-st-east-st-louis-il-62205",
       "address": "431 N 21st St, East St Louis, IL 62205",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/11/2026",
+      "lastUpdate": "12/25/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
+      "down": "$2,500",
       "monthly": "$900",
       "picsLink": "https://drive.google.com/drive/folders/1pO34rGr4Xr5wxk792OlJxW5N2QOQ8MOf?usp=sharing",
       "beds": "2",
@@ -1079,6 +1079,7 @@
       "sqft": "",
       "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-26",
       "lat": 38.6129988,
       "lng": -90.1346982
     },
