@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-26T18:32:34.403216+00:00",
+  "generatedAt": "2026-12-26T18:51:22.122066+00:00",
   "listings": [
+    {
+      "id": "1919-belt-ave-saint-louis-mo-63112",
+      "address": "1919 Belt Ave, Saint Louis, MO 63112",
+      "onMarketDate": "12/25/2026",
+      "lastUpdate": "12/25/2026",
+      "area": "MO - St. Louis",
+      "down": "$2,000",
+      "monthly": "$825",
+      "picsLink": "https://photos.icloud.com/shared/album/0f6tJH3FP2RP_zSbObvOnyYbA",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.671256,
+      "lng": -90.2715538
+    },
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
       "address": "639 42nd St Unit B, Newport News, VA 23607",
