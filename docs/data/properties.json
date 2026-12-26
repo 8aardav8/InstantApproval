@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T17:41:07.426871+00:00",
+  "generatedAt": "2026-12-26T17:43:08.343580+00:00",
   "listings": [
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
@@ -25173,7 +25173,7 @@
       "id": "2125-68th-st-saint-louis-mo-63121",
       "address": "2125 68th St, Saint Louis, MO 63121",
       "onMarketDate": "10/1/2026",
-      "lastUpdate": "12/14/2026",
+      "lastUpdate": "12/25/2026",
       "area": "MO - St. Louis",
       "down": "$1,900",
       "monthly": "$775",
@@ -25181,7 +25181,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1000",
-      "status": "Pending",
+      "status": "Available",
       "livability": 2,
       "lat": 38.6886335,
       "lng": -90.29179309999999
