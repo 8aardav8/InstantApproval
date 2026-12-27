@@ -1326,14 +1326,32 @@ function reportReserveError(stage, listingId, err) {
       body: JSON.stringify({ stage, listingId: listingId || location.hash || "", detail: `${(err && err.message) || err} | ${navigator.userAgent}`.slice(0, 400) }) }).catch(() => {});
   } catch (e) { /* nothing else to do */ }
 }
+// False alarms (2026-12-27): a buyer's iPhone dropped all 5 of the page's
+// requests at once ("Load failed") while the server was fine. So the status
+// check tries once more after 2 seconds, and nothing is reported when the
+// buyer has left the page or the retry works. Real outages still alert.
+let reservePageLeaving = false;
+window.addEventListener("pagehide", () => { reservePageLeaving = true; });
+window.addEventListener("pageshow", () => { reservePageLeaving = false; });
+const reserveBuyerGone = () => reservePageLeaving || document.visibilityState === "hidden";
+const fetchReserveStatus = () => fetch(`${ADMIN_API_URL}/reserve-status`).then((r) => r.json());
 async function showReserveButtonIfOpen() {
   const row = document.getElementById("reserve-row");
   if (!row) return;
   try {
-    if (!reserveStatusPromise) reserveStatusPromise = fetch(`${ADMIN_API_URL}/reserve-status`).then((r) => r.json());
+    if (!reserveStatusPromise) reserveStatusPromise = fetchReserveStatus().catch(async () => {
+      await new Promise((ok) => setTimeout(ok, 2000));
+      return fetchReserveStatus();
+    });
     const status = await reserveStatusPromise;
     if (status.public || getStoredAdminToken()) row.classList.remove("hidden");
-  } catch (e) { reserveStatusPromise = null; reportReserveError("button-status", "", e); /* stays hidden */ }
+  } catch (e) {
+    reserveStatusPromise = null;
+    // Quiet if the buyer has left (Aaron 2026-12-27: "I don't need to be seeing error notifications if the buyers
+    // experienced no error on their end"). Only this background check: "check" and "request" follow a buyer's tap,
+    // so they always alert, even if the buyer then switches apps or locks the phone.
+    if (!reserveBuyerGone()) reportReserveError("button-status", "", e); /* stays hidden */
+  }
 }
 
 function reserveAuthHeaders() {
