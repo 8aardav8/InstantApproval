@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-24T05:41:03.133363+00:00",
+  "generatedAt": "2026-12-26T21:40:12.907534+00:00",
   "listings": [
+    {
+      "id": "1919-belt-ave-saint-louis-mo-63112",
+      "address": "1919 Belt Ave, Saint Louis, MO 63112",
+      "onMarketDate": "12/25/2026",
+      "lastUpdate": "12/25/2026",
+      "area": "MO - St. Louis",
+      "down": "$2,000",
+      "monthly": "$825",
+      "picsLink": "https://photos.icloud.com/shared/album/0f6tJH3FP2RP_zSbObvOnyYbA",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.671256,
+      "lng": -90.2715538
+    },
     {
       "id": "639-42nd-st-unit-b-newport-news-va-23607",
       "address": "639 42nd St Unit B, Newport News, VA 23607",
@@ -184,7 +201,7 @@
       "baths": "3",
       "sqft": "1013",
       "status": "Available",
-      "livability": 0,
+      "livability": 3,
       "lat": 38.6753555,
       "lng": -90.21124329999999
     },
@@ -218,7 +235,7 @@
       "baths": "1",
       "sqft": "1064",
       "status": "Available",
-      "livability": 0,
+      "livability": 4,
       "lat": 38.6270556,
       "lng": -90.0956097
     },
@@ -690,7 +707,7 @@
       "id": "211-n-seba-st-hurst-il-62949",
       "address": "211 N Seba St, Hurst, IL 62949",
       "onMarketDate": "12/8/2026",
-      "lastUpdate": "12/8/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Rural",
       "down": "$2,500",
       "monthly": "$875",
@@ -698,7 +715,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "976",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 37.8325922,
       "lng": -89.1431387
@@ -786,7 +803,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.73219479999999,
       "lng": -76.5589008
     },
@@ -804,7 +820,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.6951315,
       "lng": -76.6994682
     },
@@ -822,7 +837,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.724643,
       "lng": -76.5930439
     },
@@ -945,7 +959,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.8422622,
       "lng": -76.3401572
     },
@@ -963,7 +976,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 36.9874792,
       "lng": -76.4084736
     },
@@ -1074,9 +1086,9 @@
       "id": "431-n-21st-st-east-st-louis-il-62205",
       "address": "431 N 21st St, East St Louis, IL 62205",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/11/2026",
+      "lastUpdate": "12/25/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
+      "down": "$2,500",
       "monthly": "$900",
       "picsLink": "https://drive.google.com/drive/folders/1pO34rGr4Xr5wxk792OlJxW5N2QOQ8MOf?usp=sharing",
       "beds": "2",
@@ -1084,6 +1096,7 @@
       "sqft": "",
       "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-26",
       "lat": 38.6129988,
       "lng": -90.1346982
     },
@@ -1322,7 +1335,6 @@
       "sqft": "748",
       "status": "Available",
       "livability": null,
-      "priceReducedOn": "2026-12-10",
       "lat": 43.02739589999999,
       "lng": -83.6652483
     },
@@ -1581,7 +1593,6 @@
       "sqft": "1053",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8449998,
       "lng": -88.9324286
     },
@@ -3052,7 +3063,7 @@
       "id": "138-s-18th-st-decatur-il-62521",
       "address": "138 S 18th St Decatur IL 62521",
       "onMarketDate": "10/8/2026",
-      "lastUpdate": "12/20/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$1,042",
@@ -3060,7 +3071,7 @@
       "beds": "4",
       "baths": "1.5",
       "sqft": "",
-      "status": "Available",
+      "status": "Off Market",
       "livability": 0,
       "lat": 39.8412516,
       "lng": -88.93230319999999
@@ -3232,7 +3243,6 @@
       "sqft": "963",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6371271,
       "lng": -90.08808859999999
     },
@@ -3420,7 +3430,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.858581,
       "lng": -88.96639189999999
     },
@@ -4256,7 +4265,6 @@
       "sqft": "1268",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 40.6691609,
       "lng": -89.6259517
     },
@@ -4801,7 +4809,6 @@
       "sqft": "1025",
       "status": "Available",
       "livability": 1,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6266439,
       "lng": -90.0965477
     },
@@ -5585,7 +5592,6 @@
       "sqft": "1068",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6816048,
       "lng": -90.1559126
     },
@@ -6300,7 +6306,6 @@
       "sqft": "1359",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.722861,
       "lng": -90.22636589999999
     },
@@ -7889,7 +7894,6 @@
       "sqft": "727",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.7129597,
       "lng": -90.2609465
     },
@@ -7959,7 +7963,6 @@
       "sqft": "1104",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.5624514,
       "lng": -90.1901927
     },
@@ -8973,7 +8976,7 @@
       "id": "305-s-maffit-st-decatur-il-62521",
       "address": "305 S Maffit St Decatur IL 62521",
       "onMarketDate": "11/18/2026",
-      "lastUpdate": "11/18/2026",
+      "lastUpdate": "12/24/2026",
       "area": "IL - Decatur",
       "down": "$3,500",
       "monthly": "$1,295",
@@ -8981,7 +8984,7 @@
       "beds": "4",
       "baths": "3",
       "sqft": "2020",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8391159,
       "lng": -88.94517789999999
@@ -10021,7 +10024,6 @@
       "sqft": "1066",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6133316,
       "lng": -90.1264183
     },
@@ -13127,7 +13129,7 @@
       "id": "5914-lalite-ave-saint-louis-mo-63136",
       "address": "5914 Lalite Ave, Saint Louis, MO 63136",
       "onMarketDate": "5/6/2026",
-      "lastUpdate": "11/23/2026",
+      "lastUpdate": "12/24/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$1,025",
@@ -14055,7 +14057,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 2,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.5149244,
       "lng": -89.1480447
     },
@@ -16166,7 +16167,6 @@
       "sqft": "890",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8520637,
       "lng": -88.97021199999999
     },
@@ -16660,7 +16660,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-10",
       "lat": 38.6299697,
       "lng": -90.0939983
     },
@@ -18728,15 +18727,15 @@
       "id": "208-elm-st-cahokia-il-62206",
       "address": "208 Elm St, Cahokia, IL 62206",
       "onMarketDate": "11/5/2025",
-      "lastUpdate": "2/25/2026",
+      "lastUpdate": "12/25/2026",
       "area": "IL - East St Louis",
-      "down": "$1,300",
-      "monthly": "$750",
-      "picsLink": "https://photos.app.goo.gl/da6dFygfx7kod9HJA",
+      "down": "$2,000",
+      "monthly": "$795",
+      "picsLink": "https://drive.google.com/drive/folders/1k8-zpbMYyhIbEZPReBK97kxG0NGikyjZ",
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
       "lat": 38.5696743,
       "lng": -90.1928956
@@ -18874,7 +18873,6 @@
       "sqft": "1000",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-10",
       "lat": 39.8582896,
       "lng": -88.93425839999999
     },
@@ -25193,7 +25191,7 @@
       "id": "2125-68th-st-saint-louis-mo-63121",
       "address": "2125 68th St, Saint Louis, MO 63121",
       "onMarketDate": "10/1/2026",
-      "lastUpdate": "12/14/2026",
+      "lastUpdate": "12/25/2026",
       "area": "MO - St. Louis",
       "down": "$1,900",
       "monthly": "$775",
@@ -25201,7 +25199,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "1000",
-      "status": "Pending",
+      "status": "Available",
       "livability": 2,
       "lat": 38.6886335,
       "lng": -90.29179309999999
@@ -27636,7 +27634,6 @@
       "sqft": "774",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-11",
       "lat": 39.83412209999999,
       "lng": -88.975177
     },
