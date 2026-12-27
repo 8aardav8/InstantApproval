@@ -19,10 +19,13 @@ Full design context: `/Users/aarondavid/.claude/plans/woolly-sniffing-moon.md`.
 3. **`docs/js/app.js`**: fill in the same `GOOGLE_MAPS_API_KEY` constant at
    the top (it's a publishable/referrer-restricted browser key by design,
    not a secret -- same as any site embedding Google Maps).
-4. **Google Apps Script** (bound to the Sheet, NOT this repo): follow the
-   setup steps documented at the top of `appsscript/dispatch.gs`. This
-   includes a one-time interactive OAuth consent click that only Aaron can
-   do -- it cannot be scripted.
+4. **Google Apps Script** (a standalone script in the site owner's own Google
+   account -- NOT bound to the Filling Sheet and NOT this repo): follow the
+   setup steps at the top of `appsscript/listings-refresh.gs`. It needs a
+   fine-grained token limited to this repo (Contents: read and write) stored
+   as Script Property `GITHUB_PAT`, and a one-time interactive OAuth consent
+   click that only the owner can do. Keeping it outside the sheet means sheet
+   editors cannot open the script or read the token.
 5. **Custom domain** (optional): if keeping `instantapprovalhomes.com`,
    add a CNAME/A record at the domain registrar pointing at GitHub Pages,
    and set it in Settings > Pages > Custom domain.
