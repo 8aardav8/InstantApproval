@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:55:13.112275+00:00",
+  "generatedAt": "2026-12-28T22:55:36.835194+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -10,9 +10,9 @@
       "down": "$3,000",
       "monthly": "$1,100",
       "picsLink": "https://drive.google.com/drive/folders/1OX-SW-oq-bA8SKvE-0ywNiCp2e_51Trq",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "3",
+      "baths": "1",
+      "sqft": "1000",
       "status": "Available",
       "livability": 0,
       "lat": 37.7709443,
