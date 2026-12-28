@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-28T22:53:49.752972+00:00",
+  "generatedAt": "2026-12-28T22:54:22.464055+00:00",
   "listings": [
+    {
+      "id": "1916-hortense-st-murphysboro-il-62966",
+      "address": "1916 Hortense St., Murphysboro, IL 62966",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 37.7709443,
+      "lng": -89.3451314
+    },
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
       "address": "1919 Belt Ave, Saint Louis, MO 63112",
