@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:50:05.474605+00:00",
+  "generatedAt": "2026-12-28T22:50:34.858307+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -4014,17 +4014,17 @@
       "id": "2128-fordney-st-saginaw-mi-48601",
       "address": "2128 Fordney St, Saginaw MI 48601",
       "onMarketDate": "9/15/2026",
-      "lastUpdate": "12/17/2026",
+      "lastUpdate": "12/26/2026",
       "area": "MI",
       "down": "$4,000",
-      "monthly": "$1,099",
+      "monthly": "$825",
       "picsLink": "https://dashboard.resimpli.com/public/files?type=folder&itemId=738c0a0cff96aba973c9603f448f9ac9",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-18",
+      "priceReducedOn": "2026-12-28",
       "lat": 43.4068607,
       "lng": -83.9612247
     },
