@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:18:28.019768+00:00",
+  "generatedAt": "2026-12-28T22:18:56.408250+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -1025,7 +1025,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1181",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8605809,
       "lng": -88.96050129999999
@@ -4627,7 +4627,7 @@
       "id": "2207-k-st-barling-ar-72923",
       "address": "2207 K St. Barling AR 72923",
       "onMarketDate": "8/27/2026",
-      "lastUpdate": "9/10/2026",
+      "lastUpdate": "12/25/2026",
       "area": "AR",
       "down": "$1,500",
       "monthly": "$699",
@@ -4635,7 +4635,7 @@
       "beds": "2",
       "baths": "2",
       "sqft": "955",
-      "status": "Available",
+      "status": "Sold",
       "livability": 0,
       "lat": 35.3355548,
       "lng": -94.31952919999999
