@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:59:36.039966+00:00",
+  "generatedAt": "2026-12-28T22:59:58.942782+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -192,7 +192,7 @@
       "id": "918-28th-st-newport-news-va-23607",
       "address": "918 28th St, Newport News, VA 23607",
       "onMarketDate": "12/23/2026",
-      "lastUpdate": "12/23/2026",
+      "lastUpdate": "12/26/2026",
       "area": "Virginia",
       "down": "$6,500",
       "monthly": "$1,595",
@@ -200,7 +200,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 36.9867483,
       "lng": -76.41326959999999
