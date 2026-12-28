@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:18:56.408250+00:00",
+  "generatedAt": "2026-12-28T22:19:32.316417+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -1017,7 +1017,7 @@
       "id": "1760-n-edward-st-decatur-il-62-526",
       "address": "1760 N Edward St Decatur IL 62,526",
       "onMarketDate": "12/6/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/25/2026",
       "area": "IL - Decatur",
       "down": "$1,000",
       "monthly": "$795",
@@ -1154,7 +1154,7 @@
       "id": "105-baggott-street-zeigler-il-62-999",
       "address": "105 Baggott Street Zeigler IL 62,999",
       "onMarketDate": "12/1/2026",
-      "lastUpdate": "12/15/2026",
+      "lastUpdate": "12/25/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$899",
@@ -1162,7 +1162,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1218",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 37.8964085,
       "lng": -89.04923219999999
@@ -6608,7 +6608,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8576243,
       "lng": -88.9340902
