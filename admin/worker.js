@@ -3111,6 +3111,70 @@ async function writeCoBuyerCell(accessToken, row, slot, cellValue) {
   });
   if (!res.ok) throw new Error(`co-buyer write failed: ${await res.text()}`);
 }
+// TASK-001078 (Aaron, 2026-12-28): when a buyer who already has an ID texts another one, he
+// picks on their page: use it as their ID (the existing picker link replaces it), a co-buyer's
+// ID, or skip. This links a Buyer IDs file as a co-buyer's ID: the first co-buyer slot without
+// an ID keeps its name/email/phone and gets the file; an empty slot gets the name read off the ID.
+async function handleAdminIdFileCoBuyer(request, env) {
+  const idToken = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!idToken) return jsonResponse({ error: "not authenticated" }, 401);
+  const verified = await verifyIdToken(idToken);
+  if (!verified.ok) return jsonResponse({ error: "not authorized", reason: verified.reason }, 403);
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ error: "invalid JSON body" }, 400); }
+  const phone = (body.phone || "").trim(), dropboxPath = (body.dropboxPath || "").trim();
+  if (!phone || !dropboxPath.startsWith(`${DROPBOX_IDS_FOLDER}/`)) return jsonResponse({ error: "missing phone or a Buyer IDs file" }, 400);
+  try {
+    const [dropboxToken, accessToken] = await Promise.all([getDropboxAccessToken(env), getSheetsAccessToken(env)]);
+    const row = await findLoginsRowByPhone(accessToken, phone);
+    if (!row) return jsonResponse({ error: "this buyer has no row yet" }, 404);
+    const idLink = await getIdFileRef(dropboxToken, dropboxPath);
+    const idName = (await cachedOcrIdName(accessToken, idLink).catch(() => "")) || "";
+    const getUrl = new URL(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values:batchGet`);
+    getUrl.searchParams.append("ranges", `'${TABS.logins}'!${LL.coBuyer1}${row}:${LL.coBuyer1}${row}`);
+    getUrl.searchParams.append("ranges", `'${TABS.logins}'!${LL.coBuyer2}${row}:${LL.coBuyer2}${row}`);
+    const got = await fetch(getUrl, { headers: { Authorization: `Bearer ${accessToken}` } });
+    if (!got.ok) throw new Error(`co-buyer read failed: ${await got.text()}`);
+    const vr = (await got.json()).valueRanges || [];
+    const cells = [0, 1].map((i) => ((vr[i] || {}).values || [[]])[0]?.[0] || "");
+    const slotIdx = cells.findIndex((c) => !!parseCoBuyerCell(c) && !extractCoBuyerIdLink(c));
+    const i = slotIdx !== -1 ? slotIdx : cells.findIndex((c) => !parseCoBuyerCell(c));
+    if (i === -1) return jsonResponse({ error: "both co-buyer slots already have an ID" }, 409);
+    const cur = parseCoBuyerCell(cells[i]) || { name: "", email: "", phone: "" };
+    const name = cur.name || idName || "Co-buyer";
+    await writeCoBuyerCell(accessToken, row, i + 1, buildCoBuyerCell(name, cur.email, cur.phone, idLink));
+    return jsonResponse({ ok: true, slot: i + 1, name });
+  } catch (e) {
+    return jsonResponse({ error: "server error", detail: String(e) }, 500);
+  }
+}
+
+// Skip: the file moves to Buyer IDs/Skipped, out of the picker (the folder list is not
+// recursive). Nothing is deleted; moving it back restores it (TASK-001078).
+async function handleAdminIdFileSkip(request, env) {
+  const idToken = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  if (!idToken) return jsonResponse({ error: "not authenticated" }, 401);
+  const verified = await verifyIdToken(idToken);
+  if (!verified.ok) return jsonResponse({ error: "not authorized", reason: verified.reason }, 403);
+  let body;
+  try { body = await request.json(); } catch { return jsonResponse({ error: "invalid JSON body" }, 400); }
+  const dropboxPath = (body.dropboxPath || "").trim();
+  const name = dropboxPath.split("/").pop() || "";
+  if (!dropboxPath.startsWith(`${DROPBOX_IDS_FOLDER}/`) || !name || dropboxPath.slice(DROPBOX_IDS_FOLDER.length + 1).includes("/")) return jsonResponse({ error: "not a Buyer IDs file" }, 400);
+  try {
+    const dropboxToken = await getDropboxAccessToken(env);
+    const res = await fetch("https://api.dropboxapi.com/2/files/move_v2", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${dropboxToken}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from_path: dropboxPath, to_path: `${DROPBOX_IDS_FOLDER}/Skipped/${name}`, autorename: true }),
+    });
+    if (!res.ok) return jsonResponse({ error: "move failed", detail: await res.text() }, 500);
+    return jsonResponse({ ok: true, movedTo: (await res.json()).metadata.path_display });
+  } catch (e) {
+    return jsonResponse({ error: "server error", detail: String(e) }, 500);
+  }
+}
+
 async function handleAdminSetCoBuyer(request, env) {
   const authHeader = request.headers.get("Authorization") || "";
   const idToken = authHeader.replace(/^Bearer\s+/i, "");
@@ -6536,6 +6600,12 @@ async function route(request, env, ctx) {
   }
   if (url.pathname === "/admin/set-dnc" && request.method === "POST") {
     return handleAdminSetDnc(request, env);
+  }
+  if (url.pathname === "/admin/id-file-co-buyer" && request.method === "POST") {
+    return handleAdminIdFileCoBuyer(request, env);
+  }
+  if (url.pathname === "/admin/id-file-skip" && request.method === "POST") {
+    return handleAdminIdFileSkip(request, env);
   }
   if (url.pathname === "/admin/set-co-buyer" && request.method === "POST") {
     return handleAdminSetCoBuyer(request, env);

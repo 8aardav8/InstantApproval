@@ -3924,12 +3924,20 @@ async function restoreFromUrlHash() {
     showDetail(listingMatch[1]);
     return;
   }
-  const buyerMatch = window.location.hash.match(/^#buyer\/(.+)$/);
+  // "#buyer/<phone>/ids" also opens that buyer's ID picker (TASK-001078: the link in the
+  // "already has an ID" message lands straight on the choices).
+  const buyerMatch = window.location.hash.match(/^#buyer\/([^/]+)(\/ids)?$/);
   if (buyerMatch) {
     if (!getStoredAdminToken()) return; // not signed in yet -- retried after sign-in, see handleAdminCredentialResponse
     activateTab("buyers");
     await loadBuyers();
-    showBuyerDetail(decodeURIComponent(buyerMatch[1]));
+    const ph = decodeURIComponent(buyerMatch[1]);
+    showBuyerDetail(ph);
+    if (buyerMatch[2]) {
+      const t = document.querySelector(".buyer-id-photo-clickable, .buyer-no-id-clickable");
+      openIdLightbox(ph, (t && t.dataset.dropboxLink) || null);
+      [...document.querySelectorAll(".id-lightbox-overlay .id-lightbox-browse-btn")].pop()?.click();
+    }
   }
 }
 
@@ -7171,6 +7179,8 @@ async function loadBrowseIdPhotosPanel(overlay, phone, fullName, closeLightbox) 
     `;
     const grid = panel.querySelector(".id-browse-grid");
     const searchInput = panel.querySelector(".id-browse-search-input");
+    const last4 = String(phone || "").replace(/\D/g, "").slice(-4);
+    function fromThisNumber(f) { return last4.length === 4 && new RegExp(`^(?:Quo|Pick) ${last4} | - ${last4}(?: |\\.|$)`).test(f.name || "") ? 1 : 0; }
 
     function renderGrid(list) {
       grid.innerHTML = list.length ? list.map((f) => `
@@ -7179,6 +7189,12 @@ async function loadBrowseIdPhotosPanel(overlay, phone, fullName, closeLightbox) 
           <span class="id-browse-name">${escapeHtml(f.name)}</span>
           ${f.idName ? `<span class="id-browse-ocr-name">OCR: ${escapeHtml(f.idName)}</span>` : ""}
           ${f.date ? `<span class="id-browse-date">Added ${escapeHtml(formatDateWithYear(f.date))}</span>` : ""}
+          ${fromThisNumber(f) ? `<span class="id-browse-from-here">Texted from this number</span>
+          <span class="id-browse-choices">
+            <button type="button" class="btn-primary id-browse-use-btn">Their ID</button>
+            <button type="button" class="btn-outline id-browse-cobuyer-btn">Co-buyer's ID</button>
+            <button type="button" class="btn-outline id-browse-skip-btn">Skip</button>
+          </span>` : ""}
           <button type="button" class="id-browse-edit-btn">Edit name / exp</button>
           <form class="id-browse-edit hidden">
             <input type="text" class="id-browse-edit-name" placeholder="First Last" value="${escapeAttr(idEditNameOf(f))}" autocomplete="off">
@@ -7234,6 +7250,25 @@ async function loadBrowseIdPhotosPanel(overlay, phone, fullName, closeLightbox) 
             st.textContent = `Couldn't save: ${err}`;
           }
         });
+        // TASK-001078 choices for an ID texted from this number: Their ID (same as tapping the
+        // card: replaces the one on file), a co-buyer's ID, or Skip (moved out of this list).
+        const choice = async (pathName, okText, ask) => {
+          if (ask && !confirm(ask)) return;
+          statusEl.textContent = "Saving…";
+          try {
+            const r = await fetch(`${ADMIN_API_URL}${pathName}`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ dropboxPath: item.dataset.path, phone }) });
+            const d = await r.json();
+            if (!r.ok || !d.ok) { statusEl.textContent = `Couldn't save: ${(d && (d.error || d.detail)) || r.status}`; return; }
+            statusEl.textContent = okText(d);
+            await loadBuyers();
+            closeLightbox();
+            const refreshed = findBuyer(phone);
+            if (refreshed) renderBuyerDetail(refreshed);
+          } catch (err) { statusEl.textContent = `Couldn't save: ${err}`; }
+        };
+        item.querySelector(".id-browse-use-btn")?.addEventListener("click", (e) => { e.stopPropagation(); item.click(); });
+        item.querySelector(".id-browse-cobuyer-btn")?.addEventListener("click", (e) => { e.stopPropagation(); choice("/admin/id-file-co-buyer", (d) => `Linked as co-buyer ${d.slot}'s ID (${d.name}).`); });
+        item.querySelector(".id-browse-skip-btn")?.addEventListener("click", (e) => { e.stopPropagation(); choice("/admin/id-file-skip", () => "Skipped. It's in Buyer IDs/Skipped if you need it back."); });
         item.addEventListener("click", async () => {
           if (!confirm(`Link "${item.querySelector(".id-browse-name").textContent}" as ${fullName || phone}'s ID?`)) return;
           statusEl.textContent = "Linking…";
@@ -7257,8 +7292,9 @@ async function loadBrowseIdPhotosPanel(overlay, phone, fullName, closeLightbox) 
       });
     }
 
-    // Newest first (Aaron, 2026-11-19); the server sorts too.
-    files.sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    // Newest first (Aaron, 2026-11-19); the server sorts too. IDs texted from this buyer's
+    // number come first (TASK-001078): the Mac names them "Quo <last 4> ..." or "... - <last 4>".
+    files.sort((a, b) => (fromThisNumber(b) - fromThisNumber(a)) || String(b.date || "").localeCompare(String(a.date || "")));
     function currentList() {
       const q = searchInput.value.trim().toLowerCase();
       if (!q) return files;
