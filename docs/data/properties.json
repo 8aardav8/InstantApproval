@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:56:36.764790+00:00",
+  "generatedAt": "2026-12-28T22:57:26.086139+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -7385,7 +7385,7 @@
       "id": "1714-s-livingston-st-peoria-il-61605",
       "address": "1714 S Livingston St. Peoria IL 61605",
       "onMarketDate": "11/30/2026",
-      "lastUpdate": "12/14/2026",
+      "lastUpdate": "12/28/2026",
       "area": "IL - Peoria",
       "down": "$1,000",
       "monthly": "$717",
@@ -7393,7 +7393,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1050",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.6689733,
       "lng": -89.62787259999999
@@ -15764,7 +15764,7 @@
       "id": "2049-n-gale-ave-peoria-il-61604",
       "address": "2049 N Gale Ave, Peoria, IL 61604",
       "onMarketDate": "10/31/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/26/2026",
       "area": "IL - Peoria",
       "down": "$1,000",
       "monthly": "$830",
@@ -33930,7 +33930,7 @@
       "id": "233-n-11th-st-belleville-il-62220",
       "address": "233 N 11th St, Belleville, IL 62220",
       "onMarketDate": "8/6/2026",
-      "lastUpdate": "12/15/2026",
+      "lastUpdate": "12/26/2026",
       "area": "IL - East St Louis",
       "down": "$1,300",
       "monthly": "$900",
