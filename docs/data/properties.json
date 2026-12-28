@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:56:09.739945+00:00",
+  "generatedAt": "2026-12-28T22:56:36.764790+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -7850,7 +7850,7 @@
       "id": "235-s-whitesboro-st-galesburg-il-61401",
       "address": "235 S Whitesboro St, Galesburg, IL 61401",
       "onMarketDate": "12/2/2026",
-      "lastUpdate": "12/2/2026",
+      "lastUpdate": "12/26/2026",
       "area": "IL - Rural",
       "down": "$2,000",
       "monthly": "$695",
@@ -15772,7 +15772,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "810",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 40.712469,
       "lng": -89.61099279999999
@@ -30615,7 +30615,7 @@
       "id": "908-s-2nd-ave-canton-il-61520",
       "address": "908 S 2nd Ave, Canton, IL 61520",
       "onMarketDate": "",
-      "lastUpdate": "",
+      "lastUpdate": "12/26/2026",
       "area": "IL - Rural",
       "down": "$3,000",
       "monthly": "$995",
