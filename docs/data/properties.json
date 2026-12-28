@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:51:23.711376+00:00",
+  "generatedAt": "2026-12-28T22:52:13.675508+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -3095,16 +3095,17 @@
       "id": "2015-n-union-st-decatur-il-62526",
       "address": "2015 N Union St Decatur IL 62526",
       "onMarketDate": "10/7/2026",
-      "lastUpdate": "11/17/2026",
+      "lastUpdate": "12/26/2026",
       "area": "IL - Decatur",
       "down": "$2,500",
-      "monthly": "$1,095",
+      "monthly": "$995",
       "picsLink": "https://photos.app.goo.gl/zMddvLk8yW3yxvgj9",
       "beds": "4",
       "baths": "1",
       "sqft": "1042",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-28",
       "lat": 39.8623704,
       "lng": -88.95955149999999
     },
