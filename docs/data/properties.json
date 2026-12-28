@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:57:26.086139+00:00",
+  "generatedAt": "2026-12-28T22:58:00.137192+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -56,7 +56,7 @@
       "id": "1118-42nd-st-newport-news-va-23607",
       "address": "1118 42nd St, Newport News, VA 23607",
       "onMarketDate": "12/23/2026",
-      "lastUpdate": "12/23/2026",
+      "lastUpdate": "12/28/2026",
       "area": "Virginia",
       "down": "$4,500",
       "monthly": "$1,295",
@@ -64,7 +64,7 @@
       "beds": "4",
       "baths": "2",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 36.9973016,
       "lng": -76.414887
@@ -175,7 +175,7 @@
       "id": "727-30th-st-newport-news-va-23607",
       "address": "727 30th St, Newport News, VA 23607",
       "onMarketDate": "12/23/2026",
-      "lastUpdate": "12/23/2026",
+      "lastUpdate": "12/28/2026",
       "area": "Virginia",
       "down": "$5,000",
       "monthly": "$1,395",
@@ -183,7 +183,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 36.9862824,
       "lng": -76.4194207
