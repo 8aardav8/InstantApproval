@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:52:32.112201+00:00",
+  "generatedAt": "2026-12-28T22:53:06.419268+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -1239,16 +1239,17 @@
       "id": "1637-east-prairie-street-decatur-il-62-521",
       "address": "1637 East Prairie Street Decatur IL 62,521",
       "onMarketDate": "11/27/2026",
-      "lastUpdate": "12/4/2026",
+      "lastUpdate": "12/26/2026",
       "area": "IL - Decatur",
-      "down": "$2,500",
-      "monthly": "$955",
+      "down": "$1,950",
+      "monthly": "$900",
       "picsLink": "https://drive.google.com/drive/folders/1_XBPO-0iSVZBTTrbvcwe2gz6aoebSdg9?usp=drive_link",
       "beds": "3",
       "baths": "1",
       "sqft": "973",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-28",
       "lat": 39.8427894,
       "lng": -88.93449849999999
     },
