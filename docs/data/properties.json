@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T03:25:38.191959+00:00",
+  "generatedAt": "2026-12-28T03:55:58.656032+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -16004,15 +16004,15 @@
       "id": "811-hornsby-ave-saint-louis-mo-63147",
       "address": "811 Hornsby Ave, Saint Louis, MO 63147",
       "onMarketDate": "7/5/2025",
-      "lastUpdate": "3/27/2026",
+      "lastUpdate": "12/27/2026",
       "area": "MO - St. Louis",
-      "down": "$1,500",
-      "monthly": "$650",
+      "down": "$2,000",
+      "monthly": "$825",
       "picsLink": "https://photos.app.goo.gl/5mWbyQktDjerwDZD7",
       "beds": "2",
       "baths": "1",
       "sqft": "864",
-      "status": "Sold",
+      "status": "Available",
       "livability": 2,
       "lat": 38.7185576,
       "lng": -90.2298539
