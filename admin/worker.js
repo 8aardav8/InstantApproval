@@ -2156,7 +2156,30 @@ async function handleSyncVisitor(request, env) {
 }
 
 // ---------- job 4: ID upload (2026-08-29) ----------
+// One Dropbox sign-in shared while it lasts (2026-12-28): the admin Buyers list asks for ~75 ID thumbnails at once, and each
+// used to refresh the Dropbox token on its own; on 12/24 30 of them failed together. Requests in one Worker instance now
+// share the token (and an in-flight refresh) until 5 minutes before it expires. Keyed by the refresh token, so a changed
+// secret signs in afresh. A failed refresh is not kept.
+let dropboxTokenMemo = null; // { key, token, until } or { key, pending }
 async function getDropboxAccessToken(env) {
+  const key = env.DROPBOX_REFRESH_TOKEN || "";
+  const m = dropboxTokenMemo;
+  if (m && m.key === key) {
+    if (m.pending) return m.pending;
+    if (m.token && Date.now() < m.until) return m.token;
+  }
+  const pending = refreshDropboxAccessToken(env);
+  dropboxTokenMemo = { key, pending };
+  try {
+    const { token, expiresIn } = await pending;
+    dropboxTokenMemo = { key, token, until: Date.now() + Math.max(0, (Number(expiresIn) || 0) - 300) * 1000 };
+    return token;
+  } catch (e) {
+    if (dropboxTokenMemo && dropboxTokenMemo.pending === pending) dropboxTokenMemo = null;
+    throw e;
+  }
+}
+async function refreshDropboxAccessToken(env) {
   // Matches the droplet's own working tools/dropbox.mjs exactly -- client
   // credentials as body params, NOT HTTP Basic Auth. Confirmed live: Basic
   // Auth (the other technically-valid OAuth2 method) was tried first and
@@ -2174,7 +2197,7 @@ async function getDropboxAccessToken(env) {
   });
   if (!res.ok) throw new Error(`dropbox token refresh failed: ${await res.text()}`);
   const data = await res.json();
-  return data.access_token;
+  return { token: data.access_token, expiresIn: data.expires_in };
 }
 
 // "<Last>, <First>" per Aaron's own stated convention -- splits on the
@@ -4793,6 +4816,8 @@ async function handleAdminIdPhoto(request, env) {
     await cache.put(cacheKey, response.clone());
     return response;
   } catch (e) {
+    // Logged so a failure has a reason in the Worker logs (12/24: 30 failed with none recorded).
+    console.error("admin-id-photo failed:", String(e).slice(0, 300));
     return jsonResponse({ error: "server error", detail: String(e) }, 500);
   }
 }

@@ -37,6 +37,7 @@ grep -A1 '^\[observability\]' wrangler-admin.toml | grep -q 'enabled = true' || 
 node tests/login-gate-test.mjs >/dev/null 2>&1 || { echo "REFUSING: sign-in gate tests failed. Run: node tests/login-gate-test.mjs" >&2; exit 1; }
 node tests/browse-ids-test.mjs >/dev/null 2>&1 || { echo "REFUSING: browse-IDs tests failed. Run: node tests/browse-ids-test.mjs" >&2; exit 1; }
 node tests/id-file-choices-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID choices test failed. Run: node tests/id-file-choices-test.mjs" >&2; exit 1; }
+node tests/admin-id-photo-load-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID thumbnails must share one Dropbox sign-in (2026-12-24: 30 failed at once). Run: node tests/admin-id-photo-load-test.mjs" >&2; exit 1; }
 node tests/activity-stamp-test.mjs >/dev/null 2>&1 || { echo "REFUSING: activity-stamp test failed. Run: node tests/activity-stamp-test.mjs" >&2; exit 1; }
 node tests/id-filename-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID filename test failed. Run: node tests/id-filename-test.mjs" >&2; exit 1; }
 node tests/snippet-names-test.mjs >/dev/null 2>&1 || { echo "REFUSING: snippet-name test failed. Run: node tests/snippet-names-test.mjs" >&2; exit 1; }

@@ -6971,15 +6971,30 @@ async function markShown(row, address, action, phone, onDone) {
 // doesn't render via a plain <img src>). Same fetch+POST+blob-URL
 // pattern, just against /admin-id-photo with Google OAuth instead of
 // /id-photo's email gate.
+// A few at a time, one retry (2026-12-28): the Buyers list asked for ~75 ID photos at once on 12/24 and 30 failed together.
+// At most ADMIN_ID_PHOTO_AT_ONCE requests are in flight; a 429 or 5xx is tried once more after a short wait.
+const ADMIN_ID_PHOTO_AT_ONCE = 4;
+let adminIdPhotoActive = 0;
+const adminIdPhotoQueue = [];
+async function adminIdPhotoSlot(job) {
+  if (adminIdPhotoActive >= ADMIN_ID_PHOTO_AT_ONCE) await new Promise((go) => adminIdPhotoQueue.push(go));
+  adminIdPhotoActive++;
+  try { return await job(); } finally { adminIdPhotoActive--; const next = adminIdPhotoQueue.shift(); if (next) next(); }
+}
 async function loadAdminIdPhoto(imgEl, dropboxLink) {
   if (!dropboxLink) return;
   const token = getStoredAdminToken();
   try {
-    const res = await fetch(`${ADMIN_API_URL}/admin-id-photo`, {
+    const ask = () => fetch(`${ADMIN_API_URL}/admin-id-photo`, {
       method: "POST",
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({ dropboxLink }),
     });
+    let res = await adminIdPhotoSlot(ask);
+    if (res.status === 429 || res.status >= 500) {
+      await new Promise((ok) => setTimeout(ok, 1500));
+      res = await adminIdPhotoSlot(ask);
+    }
     if (!res.ok) return; // leave the <img> blank rather than break the page
     const blob = await res.blob();
     const objectUrl = URL.createObjectURL(blob);
