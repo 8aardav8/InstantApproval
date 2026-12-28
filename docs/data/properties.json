@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T05:07:41.897357+00:00",
+  "generatedAt": "2026-12-28T09:45:29.292951+00:00",
   "listings": [
     {
       "id": "1919-belt-ave-saint-louis-mo-63112",
@@ -1061,7 +1061,6 @@
       "sqft": "1394",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-14",
       "lat": 36.5990949,
       "lng": -79.389952
     },
@@ -1507,7 +1506,6 @@
       "sqft": "864",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-14",
       "lat": 38.553163,
       "lng": -90.19807159999999
     },
@@ -7447,7 +7445,6 @@
       "livability": 2,
       "featured": true,
       "banner": "Insurance Included",
-      "priceReducedOn": "2026-12-14",
       "lat": 38.5951921,
       "lng": -90.131517
     },
@@ -12407,7 +12404,6 @@
       "sqft": "1200",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-14",
       "lat": 39.8367373,
       "lng": -88.94902309999999
     },
@@ -15758,7 +15754,6 @@
       "sqft": "810",
       "status": "Pending",
       "livability": 0,
-      "priceReducedOn": "2026-12-14",
       "lat": 40.712469,
       "lng": -89.61099279999999
     },
@@ -18379,7 +18374,6 @@
       "sqft": "1453",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-14",
       "lat": 38.5844363,
       "lng": -90.1734345
     },
