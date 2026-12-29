@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:25:33.547414+00:00",
+  "generatedAt": "2026-12-29T22:26:11.311365+00:00",
   "listings": [
     {
       "id": "1401-north-39th-street-east-saint-louis-il-62204",
@@ -34421,17 +34421,17 @@
       "id": "1924-belt-ave-saint-louis-mo-63112",
       "address": "1924 Belt Ave, Saint Louis, MO  63112",
       "onMarketDate": "10/26/2026",
-      "lastUpdate": "12/16/2026",
+      "lastUpdate": "12/28/2026",
       "area": "MO - St. Louis",
       "down": "$2,500",
-      "monthly": "$875",
+      "monthly": "$825",
       "picsLink": "https://photos.app.goo.gl/PNY6VKyaSrCNSuQ79",
       "beds": "2",
       "baths": "2",
       "sqft": "745",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-16",
+      "priceReducedOn": "2026-12-29",
       "lat": 38.67123710000001,
       "lng": -90.27097189999999
     },
