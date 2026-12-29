@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:33:06.509060+00:00",
+  "generatedAt": "2026-12-29T22:33:52.024219+00:00",
   "listings": [
     {
       "id": "1545-n-folk-st-decatur-il-62526",
@@ -311,16 +311,17 @@
       "id": "1038-e-marengo-ave-flint-mi-48505",
       "address": "1038 E. Marengo Ave, Flint, MI 48505",
       "onMarketDate": "12/19/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/29/2026",
       "area": "MI",
-      "down": "$3,000",
-      "monthly": "$950",
+      "down": "$2,750",
+      "monthly": "$925",
       "picsLink": "https://drive.google.com/drive/folders/1uqjr1x9bstH_5284kQh4KkF_SnaK8A9J?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "704",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-29",
       "lat": 43.0595966,
       "lng": -83.6860356
     },
