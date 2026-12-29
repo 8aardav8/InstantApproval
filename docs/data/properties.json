@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-29T22:29:44.891122+00:00",
+  "generatedAt": "2026-12-29T22:30:29.189360+00:00",
   "listings": [
+    {
+      "id": "1545-n-folk-st-decatur-il-62526",
+      "address": "1545 N Folk St, Decatur, IL 62526",
+      "onMarketDate": "",
+      "lastUpdate": "",
+      "area": "",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/184iz39lwieVs7iCZKxsqkjBuM73XrDQN?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.8580634,
+      "lng": -88.9340928
+    },
     {
       "id": "1401-north-39th-street-east-saint-louis-il-62204",
       "address": "1401 North 39th Street, East Saint Louis, IL 62204",
@@ -362,7 +379,7 @@
       "id": "745-freeman-ave-flint-mi-48507",
       "address": "745 Freeman Ave, Flint, MI 48507",
       "onMarketDate": "12/17/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/28/2026",
       "area": "MI",
       "down": "$2,500",
       "monthly": "$800",
