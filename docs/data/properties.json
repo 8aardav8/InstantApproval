@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:31:56.490445+00:00",
+  "generatedAt": "2026-12-29T22:32:31.808745+00:00",
   "listings": [
     {
       "id": "1545-n-folk-st-decatur-il-62526",
@@ -1664,16 +1664,17 @@
       "id": "6-drexel-drive-cahokia-heights-il-62-206",
       "address": "6 Drexel Drive Cahokia Heights IL 62,206",
       "onMarketDate": "11/15/2026",
-      "lastUpdate": "11/15/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - East St Louis",
-      "down": "$3,000",
-      "monthly": "$925",
+      "down": "$2,500",
+      "monthly": "$800",
       "picsLink": "https://photos.app.goo.gl/1G11jSCRF8xn9vJx9",
       "beds": "3",
       "baths": "1",
       "sqft": "925",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-29",
       "lat": 38.5490926,
       "lng": -90.14570379999999
     },
