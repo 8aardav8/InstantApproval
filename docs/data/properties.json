@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T14:57:58.700839+00:00",
+  "generatedAt": "2026-12-29T15:03:24.906205+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -7621,7 +7621,7 @@
       "id": "5257-alcott-ave-saint-louis-mo-63120",
       "address": "5257 Alcott Ave, Saint Louis, MO 63120",
       "onMarketDate": "4/30/2026",
-      "lastUpdate": "10/7/2026",
+      "lastUpdate": "12/28/2026",
       "area": "MO - St. Louis",
       "down": "$1,200",
       "monthly": "$555",
@@ -7629,7 +7629,7 @@
       "beds": "3",
       "baths": "2",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 2,
       "lat": 38.6953609,
       "lng": -90.2470508
