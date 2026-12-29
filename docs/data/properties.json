@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:22:24.264786+00:00",
+  "generatedAt": "2026-12-29T22:22:52.765346+00:00",
   "listings": [
     {
       "id": "1401-north-39th-street-east-saint-louis-il-62204",
@@ -21031,17 +21031,18 @@
     {
       "id": "209-central-ave-st-david-il-61563-usa",
       "address": "209 Central Ave, St David, IL 61563, USA",
-      "onMarketDate": "9/6/2026",
-      "lastUpdate": "9/11/2026",
+      "onMarketDate": "12/28",
+      "lastUpdate": "12/28",
       "area": "IL - Rural",
-      "down": "$2,500",
-      "monthly": "$800",
-      "picsLink": "https://drive.google.com/drive/folders/1CSheKZQMu9x1q5yFhoc0lRU3lbGWkCJU",
+      "down": "$1,500",
+      "monthly": "$755",
+      "picsLink": "https://drive.google.com/drive/folders/1ZLVl-nNHr9J3K2yeGxlg3OA6bSik9Bsy",
       "beds": "2",
       "baths": "1",
       "sqft": "872",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-29",
       "lat": 40.489912,
       "lng": -90.0554961
     },
