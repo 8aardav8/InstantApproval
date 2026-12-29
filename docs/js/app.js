@@ -4116,6 +4116,9 @@ function defaultBuyersFilter() {
     // signal), this toggle just narrows down to ONLY them when wanted.
     // null | "dnc" -- see the "Show DNC only" toggle button.
     dnc: null,
+    // Aaron 2026-12-29: "I'd like to be able to click to quickly see buyers with each emoji" -- the ⚠️/👀 Operator Atlas
+    // mark at the start of the buyer's Quo name (b.atlasMark, from iah-buyers). null | "⚠️" | "👀"; set by the chips by the count.
+    atlasMark: null,
   };
 }
 // Restored from localStorage if a previous session saved one, added
@@ -4390,6 +4393,7 @@ function buyerMatchesFilters(b) {
   // Added 2026-09-16 -- see BUYERS_FILTER's own comment on why this
   // defaults to null/"any" rather than excluding DNC buyers by default.
   if (f.dnc === "dnc" && !b.dnc) return false;
+  if (f.atlasMark && b.atlasMark !== f.atlasMark) return false;
   return true;
 }
 
@@ -4691,6 +4695,7 @@ function renderBuyersList() {
   if (cardModeBtn) updateCardModeToggleLabel(cardModeBtn);
   const hiddenToggleBtn = document.getElementById("buyers-show-hidden-toggle");
   if (hiddenToggleBtn) updateHiddenToggleLabel(hiddenToggleBtn);
+  renderBuyersAtlasChips();
 
   const listEl = document.getElementById("buyers-list");
   const buyers = sortedBuyers();
@@ -4718,7 +4723,9 @@ function renderBuyersList() {
     // (copyableTextHtml, still used for the email sub-line below) -- a
     // real name/area list isn't a phone/email at all, so that stays plain
     // text either way.
-    const labelHtml = realName ? escapeHtml(realName) + photoFlag : phoneQuoLinkHtml(b.phone) + photoFlag;
+    // The Atlas mark shows first, as it does in Quo (the list's Quo name comes from the Sheet, which may not have it yet).
+    const markHtml = b.atlasMark && !(realName || "").startsWith(b.atlasMark) ? b.atlasMark + " " : "";
+    const labelHtml = markHtml + (realName ? escapeHtml(realName) + photoFlag : phoneQuoLinkHtml(b.phone) + photoFlag);
     const showEmailSub = !(b.areas && b.areas.length > 0 && BUYERS_SORT !== "area");
     const subEmail = showEmailSub && b.loginsMatch ? b.loginsMatch.email : "";
     const sub = showEmailSub ? "" : b.areas.join(", ");
@@ -7684,6 +7691,12 @@ function initBuyersTab() {
   // same day per Aaron's direct follow-up: "I can just toggle by
   // clicking the button at the top of the page and that will work just
   // fine").
+  const atlasChips = document.getElementById("buyers-atlas-chips");
+  if (atlasChips) atlasChips.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-mark]");
+    if (chip) toggleBuyersAtlasMark(chip.dataset.mark);
+  });
+
   const showHiddenBtn = document.getElementById("buyers-show-hidden-toggle");
   if (showHiddenBtn) showHiddenBtn.addEventListener("click", () => {
     BUYERS_FILTER.hidden = BUYERS_FILTER.hidden === "hidden" ? "not-hidden" : "hidden";
@@ -7702,6 +7715,24 @@ function initBuyersTab() {
   // the server-side logic, still there if ever needed again by hand) --
   // by 2026-09-13 it had already run and there were zero blank-stage rows
   // left, so there was nothing left for the button to do.
+}
+
+// The ⚠️ and 👀 chips by the count (Aaron 2026-12-29): each shows how many buyers carry that mark; a tap shows only them,
+// a second tap shows everyone. A chip with no buyers is not shown, unless it is the one switched on.
+const BUYERS_ATLAS_MARKS = ["⚠️", "👀"];
+function renderBuyersAtlasChips() {
+  const el = document.getElementById("buyers-atlas-chips");
+  if (!el) return;
+  const all = BUYERS_CACHE || [];
+  el.innerHTML = BUYERS_ATLAS_MARKS.map((m) => {
+    const n = all.filter((b) => b.atlasMark === m).length, on = BUYERS_FILTER.atlasMark === m;
+    return n || on ? `<button type="button" class="buyers-atlas-chip${on ? " on" : ""}" data-mark="${m}" aria-pressed="${on}">${m} ${n}</button>` : "";
+  }).join("");
+}
+function toggleBuyersAtlasMark(mark) {
+  BUYERS_FILTER.atlasMark = BUYERS_FILTER.atlasMark === mark ? null : mark;
+  saveBuyersFilterState();
+  renderBuyersList();
 }
 
 function updateDateModeToggleLabel(btn) {
