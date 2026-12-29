@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:28:55.245493+00:00",
+  "generatedAt": "2026-12-29T22:29:44.891122+00:00",
   "listings": [
     {
       "id": "1401-north-39th-street-east-saint-louis-il-62204",
@@ -4049,14 +4049,13 @@
       "lastUpdate": "12/28/2026",
       "area": "MI",
       "down": "$4,000",
-      "monthly": "$825",
+      "monthly": "$1,049",
       "picsLink": "https://dashboard.resimpli.com/public/files?type=folder&itemId=738c0a0cff96aba973c9603f448f9ac9",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-28",
       "lat": 43.4068607,
       "lng": -83.9612247
     },
@@ -6174,7 +6173,7 @@
       "id": "1811-n-morgan-st-decatur-il-62526",
       "address": "1811 N Morgan St Decatur, IL 62526",
       "onMarketDate": "7/21/2026",
-      "lastUpdate": "12/15/2026",
+      "lastUpdate": "12/28/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$750",
@@ -6182,7 +6181,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "882",
-      "status": "Pending",
+      "status": "Sold",
       "livability": 0,
       "lat": 39.8605123,
       "lng": -88.94880239999999
