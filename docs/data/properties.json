@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-29T15:57:12.121383+00:00",
+  "generatedAt": "2026-12-29T15:58:41.135121+00:00",
   "listings": [
+    {
+      "id": "1401-north-39th-street-east-saint-louis-il-62204",
+      "address": "1401 North 39th Street, East Saint Louis, IL 62204",
+      "onMarketDate": "12/29/2026",
+      "lastUpdate": "12/29/2026",
+      "area": "IL - East St Louis",
+      "down": "$3,000",
+      "monthly": "$950",
+      "picsLink": "https://photos.google.com/share/AF1QipMyrUQTxti0uFIHGAth27tbO9ACJl6lLmu8rmt3FbkqMvPH2kKVJ3kvnn24XdCHXQ?key=NHlaZ3R0dGVUOHotMTNZWGdtMDdEZUVuZURJYVZn",
+      "beds": "4",
+      "baths": "1.5",
+      "sqft": "1128",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.6284351,
+      "lng": -90.1098616
+    },
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
       "address": "1916 Hortense St., Murphysboro, IL 62966",
