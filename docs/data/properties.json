@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:35:57.841395+00:00",
+  "generatedAt": "2026-12-29T22:36:28.891933+00:00",
   "listings": [
     {
       "id": "1545-n-folk-st-decatur-il-62526",
@@ -17888,17 +17888,18 @@
     {
       "id": "868-w-center-st-decatur-il-62526",
       "address": "868 W Center St, Decatur, IL 62526",
-      "onMarketDate": "12/22/2025",
-      "lastUpdate": "3/4/2026",
+      "onMarketDate": "12/29/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
-      "monthly": "$850",
-      "picsLink": "https://drive.google.com/drive/folders/1W1sZfRSchbE7mIgCD9nb-aEvdLmCsOra?usp=sharing",
+      "monthly": "$700",
+      "picsLink": "https://drive.google.com/drive/folders/1gsF1ylDI2c7NxFu4xRTAaHIu4lOSPGBN?usp=drive_link",
       "beds": "2",
       "baths": "1",
       "sqft": "920",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-29",
       "lat": 39.8569834,
       "lng": -88.9679716
     },
