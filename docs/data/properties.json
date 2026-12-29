@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:38:48.277026+00:00",
+  "generatedAt": "2026-12-29T22:39:23.257258+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -7,10 +7,10 @@
       "onMarketDate": "12/29/2026",
       "lastUpdate": "12/29/2026",
       "area": "IN",
-      "down": "",
-      "monthly": "",
+      "down": "$2,500",
+      "monthly": "$1,100",
       "picsLink": "https://drive.google.com/drive/folders/1n5YCd4udRHjMcD0mJxxSRJTaZg-VZVl0?usp=sharing",
-      "beds": "",
+      "beds": "4",
       "baths": "",
       "sqft": "",
       "status": "Available",
