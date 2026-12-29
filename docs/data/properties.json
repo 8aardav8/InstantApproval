@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-29T22:37:08.230459+00:00",
+  "generatedAt": "2026-12-29T22:38:48.277026+00:00",
   "listings": [
+    {
+      "id": "200-e-garrison-street-dorchester-in-62033",
+      "address": "200 E Garrison Street, Dorchester, IN 62033",
+      "onMarketDate": "12/29/2026",
+      "lastUpdate": "12/29/2026",
+      "area": "IN",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/folders/1n5YCd4udRHjMcD0mJxxSRJTaZg-VZVl0?usp=sharing",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 39.0860128,
+      "lng": -89.8839495
+    },
     {
       "id": "1545-n-folk-st-decatur-il-62526",
       "address": "1545 N Folk St, Decatur, IL 62526",
