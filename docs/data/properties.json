@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T00:33:20.150090+00:00",
+  "generatedAt": "2026-12-29T11:45:01.603120+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -871,7 +871,6 @@
       "sqft": "783",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-15",
       "lat": 36.7262741,
       "lng": -76.5911184
     },
@@ -906,7 +905,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-15",
       "lat": 36.723409,
       "lng": -76.5796931
     },
@@ -924,7 +922,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-15",
       "lat": 37.1363279,
       "lng": -76.5388431
     },
@@ -2170,7 +2167,6 @@
       "sqft": "1144",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-15",
       "lat": 43.0385178,
       "lng": -83.7064172
     },
@@ -8764,7 +8760,6 @@
       "sqft": "752",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-15",
       "lat": 43.0471532,
       "lng": -83.71766889999999
     },
