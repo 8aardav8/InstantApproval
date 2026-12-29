@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:23:44.644380+00:00",
+  "generatedAt": "2026-12-29T22:24:15.230170+00:00",
   "listings": [
     {
       "id": "1401-north-39th-street-east-saint-louis-il-62204",
@@ -30458,11 +30458,11 @@
     {
       "id": "1428-n-gulick-ave-decatur-il-62526",
       "address": "1428 N Gulick Ave, Decatur, IL 62526",
-      "onMarketDate": "9/18/2026",
-      "lastUpdate": "9/18/2026",
+      "onMarketDate": "12/28/2026",
+      "lastUpdate": "12/28/2026",
       "area": "IL - Decatur",
-      "down": "$1,000",
-      "monthly": "$395",
+      "down": "$5,000",
+      "monthly": "$0",
       "picsLink": "https://www.dropbox.com/scl/fo/k9z5ejrm0qo0icv5egqk2/ADQObaH77SviY_S1eJwR1rI?rlkey=opcdg28wngd0jpyqxkibpl6lm&st=aik0908z&dl=0",
       "beds": "2",
       "baths": "1",
