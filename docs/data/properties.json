@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T15:12:47.721879+00:00",
+  "generatedAt": "2026-12-29T15:17:44.953946+00:00",
   "listings": [
     {
       "id": "1916-hortense-st-murphysboro-il-62966",
@@ -4523,16 +4523,17 @@
       "id": "517-n-31st-street-east-saint-louis-il-62205",
       "address": "517 N 31st Street East Saint Louis IL 62205",
       "onMarketDate": "12/16/2026",
-      "lastUpdate": "12/16/2026",
+      "lastUpdate": "12/28/2026",
       "area": "IL - East St Louis",
       "down": "$2,500",
-      "monthly": "$899",
+      "monthly": "$850",
       "picsLink": "https://drive.google.com/drive/folders/15WSiqBo0b24IrDWP1rEfhgRqryBKzxUA?usp=sharing",
       "beds": "3",
       "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-29",
       "lat": 38.6117028,
       "lng": -90.12334709999999
     },
