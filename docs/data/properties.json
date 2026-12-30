@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:18:53.417839+00:00",
+  "generatedAt": "2026-12-30T09:31:18.850871+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -1614,9 +1614,9 @@
       "id": "1613-parklane-dr-cahokia-il-62-206",
       "address": "1613 Parklane Dr Cahokia IL 62,206",
       "onMarketDate": "11/17/2026",
-      "lastUpdate": "11/17/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - East St Louis",
-      "down": "$4,000",
+      "down": "$3,000",
       "monthly": "$1,250",
       "picsLink": "https://photos.app.goo.gl/vvWNLrT6VVtxaMsC8",
       "beds": "4",
@@ -1624,6 +1624,7 @@
       "sqft": "988",
       "status": "Available",
       "livability": 4,
+      "priceReducedOn": "2026-12-30",
       "lat": 38.5515884,
       "lng": -90.1696147
     },
