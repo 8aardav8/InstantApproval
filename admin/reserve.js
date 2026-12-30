@@ -23,6 +23,8 @@ import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 //   SQUARE_WEBHOOK_SIGNATURE_KEY  from the webhook subscription
 //   RESERVE_PUBLIC                "true" shows the button to buyers; anything
 //                                 else = Aaron (admin sign-in) only
+//   FILLING_TELEGRAM_CHAT_ID      the FILLING group chat id; missing = alerts go to
+//                                 Aaron's own chat (and the hourly check says so)
 //   RESERVE_AUTO_SEND             "true" emails the invoice at once; anything
 //                                 else leaves a draft for Aaron to send
 
@@ -33,6 +35,9 @@ const SQUARE_HOSTS = { sandbox: "https://connect.squareupsandbox.com", productio
 const STREETVIEW_KEY = "AIzaSyDopPbLVJJXmv5kj8piuRv0W1tZlSDUBG0";
 const SITE_ORIGIN = "https://instantapprovalhomes.com";
 export const AARON_PHONE_DISPLAY = "(618) 418-4180";
+// Square's invoices page (Aaron 2026-12-30). Square documents no link to one invoice or into its phone app; this opens the
+// dashboard in a browser, phone or computer.
+export const SQUARE_INVOICES_URL = "https://app.squareup.com/dashboard/invoices";
 
 export const MSG = {
   // Aaron 11/13 picked "Push to book a tour" (the Schedule a Viewing button sits right above Reserve).
@@ -132,60 +137,126 @@ const shortDate = (ymd) => new Date(ymd + "T12:00:00Z").toLocaleDateString("en-U
 export const street = (address) => (address || "").split(/,(?=\s*[A-Za-z])/)[0].trim();
 // Reminder notes (Aaron approved 2026-11-13). Square adds them to its own
 // reminder email, which already shows the amount, due date and Pay button.
-export function reminderBefore(address, depositCents) {
-  return `Your home at ${street(address)} is not reserved yet. Pay the ${fmtMoney(depositCents)} deposit to hold it before someone else does.`;
+export function reminderBefore(address, cents, what = "deposit") {
+  return `Your home at ${street(address)} is not reserved yet. Pay the ${fmtMoney(cents)} ${what} to hold it before someone else does.`;
 }
 export function reminderAfter(address, restCents, dueYmd) {
   return `Your home at ${street(address)} is reserved. Please pay the remaining ${fmtMoney(restCents)} by ${shortDate(dueYmd)} to keep your reservation.`;
 }
-// Invoice message: plain-language version 2, approved 2026-11-13 with
-// Aaron's edits ("As soon as it's received…", "(Or the whole $3,000 now.)", "Once the full $3,000 is received,", "packet line between steps 1 and 2", "Your full closing packet will be ready to review the day after payment."). Full
-// agreed terms stay underneath for the record.
-export function buildInvoice({ locationId, orderId, customerId, buyer, listing, downCents, terms, isIL = false, now = Date.now(), timeZone }) {
+// Invoice messages: plain-language version 2, approved 2026-11-13 with
+// Aaron's edits ("As soon as it's received…", "Once the full $3,000 is
+// received,", "packet line between steps 1 and 2", "Your full closing packet
+// will be ready to review the day after payment.").
+// Three single-payment invoices since 2026-12-30 (Aaron: with a payment
+// schedule "I cannot have them check the box to say that it was goods and
+// services"; his pick "Three invoices"): the 50% deposit, the rest, and the
+// full amount, all drafts. He sends the deposit or the full one, then the rest
+// if needed, and deletes the drafts he doesn't use. Each invoice has its own
+// order (Square allows one invoice per order). "(Or the whole $3,000 now.)"
+// left the deposit message: that invoice can't take more than the deposit.
+// Aaron's names (2026-12-30): "deposit, balance, and full upfront amount".
+export const INVOICE_KINDS = ["deposit", "balance", "full"];
+export function invoiceAmounts(downCents, terms) {
+  return { deposit: terms.deposit, balance: terms.remaining, full: downCents };
+}
+export function orderLineName(kind, address) {
+  return ({ deposit: "Deposit", balance: "Balance", full: "Full upfront amount" })[kind] + `: ${address}`;
+}
+export function buildInvoices({ locationId, customerId, buyer, listing, downCents, terms, isIL = false, now = Date.now(), timeZone }) {
   const first = (buyer.name || "").trim().split(/\s+/)[0];
+  const hi = `Hi${first ? " " + first : ""},`;
   const dep = fmtMoney(terms.deposit), rest = fmtMoney(terms.remaining), all = fmtMoney(downCents);
-  const message = [
-    `Hi${first ? " " + first : ""},`,
-    "",
-    `Here's how to reserve ${street(listing.address)}:`,
-    "",
-    // Blank lines between steps and between bullets (Aaron 11/13).
-    `1. Pay ${dep} now to hold the home. As soon as it's received, we take it off the market for you.`,
-    "Your full closing packet will be ready to review the day after payment.",
-    "",
-    `2. Pay the other ${rest} within 7 days. (Or the whole ${all} now.)`,
-    "",
-    `3. Once the full ${all} is received, we can close and the home is yours.`,
-    "",
-    "Good to know:",
-    "",
-    isIL
-      ? `- You can get the ${dep} deposit back if you ask in writing within 3 business days after you pay it. After that, it's only refundable if someone else paid for this home first or we can't sell it to you.`
-      : `- The ${dep} deposit is not refundable, unless someone else paid for this home first or we can't sell it to you.`,
-    "",
-    `- If the rest isn't paid within 7 days, the home goes back on the market and the deposit is kept.`,
-    "",
-    "- The home is sold as-is.",
-    // No terms text here (Aaron 11/13: "remove all the terms wording… they've
-    // already seen it on the website and they're about to receive the deposit
-    // agreement through e-signatures"). The record of what they agreed to is
-    // the Square Deposits "Terms Agreed" column.
-  ].join("\n");
-  return {
-    location_id: locationId, order_id: orderId, primary_recipient: { customer_id: customerId },
-    title: `${buyer.name ? buyer.name + " - " : ""}${listing.address}`.slice(0, 255),
-    description: message.slice(0, 65000),
-    payment_requests: [
-      { request_type: "DEPOSIT", fixed_amount_requested_money: { amount: terms.deposit, currency: "USD" }, due_date: invoiceDate(0, now, timeZone), tipping_enabled: false },
-      { request_type: "BALANCE", due_date: invoiceDate(7, now, timeZone), tipping_enabled: false,
-        reminders: [-6, -3, 0, 1, 3].map((d) => ({ relative_scheduled_days: d, message: reminderBefore(listing.address, terms.deposit) })) },
+  const today = invoiceDate(0, now, timeZone), restDue = invoiceDate(7, now, timeZone);
+  const refundLine = isIL
+    ? `- You can get the ${dep} deposit back if you ask in writing within 3 business days after you pay it. After that, it's only refundable if someone else paid for this home first or we can't sell it to you.`
+    : `- The ${dep} deposit is not refundable, unless someone else paid for this home first or we can't sell it to you.`;
+  const messages = {
+    deposit: [
+      hi, "", `Here's how to reserve ${street(listing.address)}:`, "",
+      // Blank lines between steps and between bullets (Aaron 11/13).
+      `1. Pay ${dep} now to hold the home. As soon as it's received, we take it off the market for you.`,
+      "Your full closing packet will be ready to review the day after payment.", "",
+      `2. Pay the ${rest} balance within 7 days. It comes as a separate invoice.`, "",
+      `3. Once the full ${all} is received, we can close and the home is yours.`, "",
+      "Good to know:", "", refundLine, "",
+      `- If the balance isn't paid within 7 days, the home goes back on the market and the deposit is kept.`, "",
+      "- The home is sold as-is.",
     ],
+    full: [
+      hi, "", `Here's how to reserve ${street(listing.address)}:`, "",
+      `1. Pay the full ${all} now. As soon as it's received, we take the home off the market for you.`,
+      "Your full closing packet will be ready to review the day after payment.", "",
+      `2. Then we can close and the home is yours.`, "",
+      "Good to know:", "", isIL
+        ? `- ${dep} of this payment is the deposit. You can get it back if you ask in writing within 3 business days after you pay it. After that, it's only refundable if someone else paid for this home first or we can't sell it to you.`
+        : `- ${dep} of this payment is the deposit. It is not refundable, unless someone else paid for this home first or we can't sell it to you.`, "",
+      "- The home is sold as-is.",
+    ],
+    balance: [
+      hi, "", `This is the balance of the upfront amount for ${street(listing.address)}: ${rest}.`, "",
+      `Please pay it within 7 days of paying your deposit to keep your reservation. Once it's received, we can close and the home is yours.`, "",
+      "Good to know:", "",
+      `- If it isn't paid within 7 days of the deposit, the home goes back on the market and the deposit is kept.`, "",
+      "- The home is sold as-is.",
+    ],
+  };
+  // No terms text here (Aaron 11/13: "remove all the terms wording… they've
+  // already seen it on the website and they're about to receive the deposit
+  // agreement through e-signatures"). The record of what they agreed to is
+  // the Square Deposits "Terms Agreed" column.
+  const label = { deposit: "Deposit", balance: "Balance", full: "Full upfront amount" };
+  const requests = {
+    deposit: { request_type: "BALANCE", due_date: today, tipping_enabled: false, reminders: [1, 3].map((d) => ({ relative_scheduled_days: d, message: reminderBefore(listing.address, terms.deposit) })) },
+    full: { request_type: "BALANCE", due_date: today, tipping_enabled: false, reminders: [1, 3].map((d) => ({ relative_scheduled_days: d, message: reminderBefore(listing.address, downCents, "upfront amount") })) },
+    // Moved to 7 days after the deposit, with these notes rewritten, when the deposit is paid (moveBalanceDueSafely).
+    balance: { request_type: "BALANCE", due_date: restDue, tipping_enabled: false, reminders: [-6, -3, 0, 1, 3].map((d) => ({ relative_scheduled_days: d, message: reminderAfter(listing.address, terms.remaining, restDue) })) },
+  };
+  const out = {};
+  for (const kind of INVOICE_KINDS) out[kind] = {
+    location_id: locationId, primary_recipient: { customer_id: customerId },
+    title: `${buyer.name ? buyer.name + " - " : ""}${listing.address} - ${label[kind]}`.slice(0, 255),
+    description: messages[kind].join("\n").slice(0, 65000),
+    payment_requests: [requests[kind]],
     delivery_method: "EMAIL",
-    sale_or_service_date: invoiceDate(0, now, timeZone),
+    sale_or_service_date: today,
     store_payment_method_enabled: true,
     accepted_payment_methods: { card: true, cash_app_pay: true, bank_account: false, square_gift_card: false, buy_now_pay_later: false },
   };
+  return out;
 }
+// The Square Deposits "Invoice ID" cell: "deposit:ID balance:ID full:ID" since
+// 2026-12-30; rows from before hold one invoice id (deposit + balance schedule).
+export function invoiceIdsCell(ids) { return INVOICE_KINDS.map((k) => `${k}:${ids[k]}`).join(" "); }
+export function parseInvoiceIds(cell) {
+  const s = String(cell || "").trim();
+  if (!/\bdeposit:/.test(s)) return s ? { legacy: s, all: [s] } : { all: [] };
+  const out = { all: [] };
+  for (const m of s.matchAll(/\b(deposit|balance|full):(\S+)/g)) { out[m[1]] = m[2]; out.all.push(m[2]); }
+  return out;
+}
+// Square's reason codes for a declined card, in plain words (Aaron 2026-12-30:
+// a buyer's card "wasn't accepted" by Square but went through Chase QuickAccept).
+export const DECLINE_WORDS = {
+  ADDRESS_VERIFICATION_FAILURE: "the billing ZIP code didn't match the card",
+  INVALID_POSTAL_CODE: "the billing ZIP code didn't match the card",
+  CVV_FAILURE: "the security code (CVV) didn't match",
+  INVALID_EXPIRATION: "the expiration date was wrong",
+  EXPIRATION_FAILURE: "the expiration date was wrong",
+  CARD_EXPIRED: "the card is expired",
+  INSUFFICIENT_FUNDS: "not enough funds or credit",
+  TRANSACTION_LIMIT: "over the card's spending limit",
+  CARD_DECLINED_VERIFICATION_REQUIRED: "the bank wanted extra verification the buyer didn't finish",
+  CARD_DECLINED_CALL_ISSUER: "the bank said to call them",
+  CARD_NOT_SUPPORTED: "Square doesn't take this kind of card",
+  INVALID_ACCOUNT: "the card number wasn't valid",
+  PAN_FAILURE: "the card number wasn't valid",
+  GENERIC_DECLINE: "the card's bank declined it without a reason",
+  CARD_DECLINED: "the card's bank declined it without a reason",
+  BLOCKED_BY_BLOCKLIST: "Square's own fraud rules blocked it",
+  PAYMENT_LIMIT_EXCEEDED: "over Square's limit for this account",
+  AMOUNT_TOO_HIGH: "over Square's limit for this account",
+};
+export function declineWords(code) { return DECLINE_WORDS[code] || (code ? `Square's code ${code}` : "no reason given"); }
 
 // ---------- deposit agreement drafts in eSignatures (2026-11-13) ----------
 // Aaron: "If a property gets reserved, let's have the automation create it
@@ -312,14 +383,26 @@ export function createReserve(deps) {
     await gfetch(token, `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, { method: "PUT", body: JSON.stringify({ range, values: [[value]] }) });
   }
 
+  // Every Reserve message goes to the FILLING group (RULE-000199; Aaron 2026-12-30: "I'd like to be getting a alert the second
+  // that someone clicks that button"). Before, they went to his one-to-one chat and Telegram's answer was never read, so a
+  // lost alert (a buyer's click, 2026-12-29) left no trace. Now: the answer is checked, a refusal is tried once more,
+  // then sent to his one-to-one chat instead, and any failure is logged. Never throws: an alert never blocks the buyer.
   async function telegram(env, text) {
-    if (!env.TELEGRAM_BOT_TOKEN) return;
-    try {
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-      });
-    } catch (e) { /* best effort */ }
+    if (!env.TELEGRAM_BOT_TOKEN) { console.error("reserve telegram: no bot token; not sent:", text.slice(0, 200)); return false; }
+    const send = async (chat_id, body) => {
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id, text: body, disable_web_page_preview: true }) });
+        if (res.ok) return true;
+        console.error(`reserve telegram: ${chat_id} refused ${res.status}: ${(await res.text()).slice(0, 200)}`);
+      } catch (e) { console.error(`reserve telegram: ${chat_id} failed: ${String(e).slice(0, 200)}`); }
+      return false;
+    };
+    // The FILLING group (RULE-000199: every IAH/Filling message goes there). Its id is a Worker secret, kept out of this public repo.
+    const group = env.FILLING_TELEGRAM_CHAT_ID;
+    if (group && (await send(group, text) || await send(group, text))) return true;
+    if (await send(AARON_TELEGRAM_CHAT_ID, `(Couldn't post this in the FILLING group.)\n${text}`)) return true;
+    console.error("reserve telegram: NOT SENT anywhere:", text.slice(0, 300));
+    return false;
   }
 
   function squareEnv(env) { return env.SQUARE_ENV === "production" ? "production" : "sandbox"; }
@@ -401,6 +484,23 @@ export function createReserve(deps) {
   }
 
   // POST /reserve-check {listingId} -- eligibility + the exact terms to show.
+  // Aaron 2026-12-30: "When a buyer is ready to pay, I must not dilly dally ... real time notifications and updates from the
+  // second they click that reserve button and click through the disclaimer." So the moment the Reserve pop-up opens (this
+  // check), the FILLING group hears who, which home and what they were shown; the request after they tick the box sends
+  // the next alert. Once per buyer and home per 30 minutes (KV), so reopening the pop-up doesn't repeat it.
+  async function alertOpened(env, who, r, listingId) {
+    try {
+      const key = `reserve_opened:${who.phone}:${String(listingId || "").slice(0, 120)}`;
+      if (env.BUYERS_KV && await env.BUYERS_KV.get(key)) return;
+      const name = (r.buyer && r.buyer.name) || "(no name)", home = r.listing ? r.listing.address : listingId;
+      const test = who.actingAdmin ? " (admin test)" : "";
+      await telegram(env, r.ok
+        ? `🔔 Reserve opened${test}: ${name} ${who.phone} is reading the terms for ${home} now (deposit ${fmtMoney(r.terms.deposit)} of ${fmtMoney(r.downCents)}).`
+        : `🔔 Reserve tried${test}: ${name} ${who.phone} on ${home}, but was told: "${r.message}"`);
+      if (env.BUYERS_KV) await env.BUYERS_KV.put(key, "1", { expirationTtl: 1800 });
+    } catch (e) { console.error("reserve opened alert failed:", String(e).slice(0, 200)); }
+  }
+
   async function handleCheck(request, env) {
     const body = await readBody(request);
     const who = await identify(request, env, body);
@@ -409,6 +509,7 @@ export function createReserve(deps) {
     try {
       const token = await getSheetsAccessToken(env);
       const r = await evaluate(token, await loadLayout(token), who.phone, String(body.listingId || ""));
+      await alertOpened(env, who, r, body.listingId);
       if (!r.ok) return jsonResponse({ ok: false, code: r.code, message: r.message });
       return jsonResponse({ ok: true, address: r.listing.address, down: fmtMoney(r.downCents), deposit: fmtMoney(r.terms.deposit), remaining: fmtMoney(r.terms.remaining), isIL: r.isIL, terms: r.terms.items, checkbox: r.terms.checkbox });
     } catch (e) {
@@ -440,6 +541,7 @@ export function createReserve(deps) {
     }
     if (!r.ok) {
       if (r.code === "not-toured" || r.code === "no-buyer") await telegram(env, `🏠 Reserve refused (not toured): ${r.buyer ? r.buyer.name : "unknown buyer"} ${who.phone} tried ${r.listing ? r.listing.address : body.listingId}. They were told to call if it's a mistake.`);
+      else await telegram(env, `🏠 Reserve refused: ${r.buyer ? r.buyer.name : "unknown buyer"} ${who.phone} on ${r.listing ? r.listing.address : body.listingId}. They were told: "${r.message}"`);
       return jsonResponse({ ok: false, code: r.code, message: r.message });
     }
 
@@ -460,44 +562,53 @@ export function createReserve(deps) {
 
     const agreedAt = new Date().toISOString();
     // --- core: the Square invoice ---
-    let invoice;
+    let invoices;
     try {
       const customerId = await findOrCreateCustomer(env, r.buyer);
       const timeZone = await locationTimeZone(env);
       // Earlier requests for this home count, so a new one after a canceled invoice is new.
       const earlier = depRows.slice(1).filter((x) => x[dep.phone] === who.phone && normAddr(x[dep.address]) === normAddr(r.listing.address) && x[dep.env] === envName).length;
+      const bodies = buildInvoices({ locationId: env.SQUARE_LOCATION_ID, customerId, buyer: r.buyer, listing: r.listing, downCents: r.downCents, terms: r.terms, isIL: r.isIL, timeZone });
+      const amounts = invoiceAmounts(r.downCents, r.terms);
       const make = async (salt) => {
-      const orderBody = { location_id: env.SQUARE_LOCATION_ID, customer_id: customerId, reference_id: (r.listing.rowId || "").slice(0, 40),
-          line_items: [{ name: `Upfront amount: ${r.listing.address}`.slice(0, 512), quantity: "1", base_price_money: { amount: r.downCents, currency: "USD" } }] };
-      const order = await squareOnce(env, "/v2/orders", { idempotency_key: await stableKey("order", who.phone, earlier, salt, invoiceDate(0, Date.now(), timeZone), orderBody), order: orderBody });
-      const invoiceBody = buildInvoice({ locationId: env.SQUARE_LOCATION_ID, orderId: order.order.id, customerId, buyer: r.buyer, listing: r.listing, downCents: r.downCents, terms: r.terms, isIL: r.isIL, timeZone });
-      return (await squareOnce(env, "/v2/invoices", { idempotency_key: await stableKey("invoice", who.phone, earlier, salt, invoiceBody), invoice: invoiceBody })).invoice;
+        const out = {};
+        for (const kind of INVOICE_KINDS) {
+          const orderBody = { location_id: env.SQUARE_LOCATION_ID, customer_id: customerId, reference_id: (r.listing.rowId || "").slice(0, 40),
+            line_items: [{ name: orderLineName(kind, r.listing.address).slice(0, 512), quantity: "1", base_price_money: { amount: amounts[kind], currency: "USD" } }] };
+          const order = await squareOnce(env, "/v2/orders", { idempotency_key: await stableKey("order", who.phone, earlier, salt, invoiceDate(0, Date.now(), timeZone), orderBody), order: orderBody });
+          const invoiceBody = { ...bodies[kind], order_id: order.order.id };
+          out[kind] = (await squareOnce(env, "/v2/invoices", { idempotency_key: await stableKey("invoice", who.phone, earlier, salt, invoiceBody), invoice: invoiceBody })).invoice;
+        }
+        return out;
       };
-      invoice = await make("");
-      // A repeated key can give back an invoice that was deleted or canceled in Square since. Then make a really new one.
-      const alive = await square(env, "GET", `/v2/invoices/${invoice.id}`).then((x) => x.invoice.status !== "CANCELED", (e) => !/ 404: /.test(String(e)));
-      if (!alive) invoice = await make(crypto.randomUUID());
+      invoices = await make("");
+      // A repeated key can give back an invoice that was deleted or canceled in Square since. Then make really new ones.
+      const alive = async (inv) => square(env, "GET", `/v2/invoices/${inv.id}`).then((x) => x.invoice.status !== "CANCELED", (e) => !/ 404: /.test(String(e)));
+      if (!(await Promise.all(INVOICE_KINDS.map((k) => alive(invoices[k])))).every(Boolean)) invoices = await make(crypto.randomUUID());
     } catch (e) {
       await telegram(env, `⚠️ Reserve request FAILED at Square: ${r.buyer.name} ${who.phone}, ${r.listing.address}, deposit ${fmtMoney(r.terms.deposit)}.\n${String(e).slice(0, 500)}`);
       return jsonResponse({ ok: false, message: MSG.needsCall, detail: String(e) }, 502);
     }
+    const idsCell = invoiceIdsCell({ deposit: invoices.deposit.id, balance: invoices.balance.id, full: invoices.full.id });
 
-    // --- best effort from here on: each failure is reported, none undoes the invoice ---
+    // --- best effort from here on: each failure is reported, none undoes the invoices ---
     const problems = [];
-    try { await attachStreetView(env, invoice.id, r.listing.address); } catch (e) { problems.push(`photo: ${String(e).slice(0, 200)}`); }
+    for (const kind of INVOICE_KINDS) { try { await attachStreetView(env, invoices[kind].id, r.listing.address); } catch (e) { problems.push(`photo (${kind}): ${String(e).slice(0, 200)}`); } }
     let status = "Draft", publicUrl = "";
+    // Auto-send (off today) would send only the deposit invoice; the full and rest ones stay drafts for Aaron.
     if (autoSend(env)) {
       try {
-        const cur = (await square(env, "GET", `/v2/invoices/${invoice.id}`)).invoice;
+        const id = invoices.deposit.id;
+        const cur = (await square(env, "GET", `/v2/invoices/${id}`)).invoice;
         const pub = cur.status && cur.status !== "DRAFT" ? cur // the buyer's other request already sent it
-          : (await squareOnce(env, `/v2/invoices/${invoice.id}/publish`, { idempotency_key: await stableKey("publish", invoice.id, cur.version), version: cur.version })).invoice;
+          : (await squareOnce(env, `/v2/invoices/${id}/publish`, { idempotency_key: await stableKey("publish", id, cur.version), version: cur.version })).invoice;
         status = "Sent"; publicUrl = pub.public_url || "";
       } catch (e) { problems.push(`send: ${String(e).slice(0, 200)}`); }
     }
     try {
       const rowVals = [];
       const set = (k, v) => { rowVals[dep[k]] = v; };
-      set("requestedAt", new Date().toISOString()); set("invoiceId", invoice.id); set("status", status); set("env", envName);
+      set("requestedAt", new Date().toISOString()); set("invoiceId", idsCell); set("status", status); set("env", envName);
       set("phone", who.phone); set("name", r.buyer.name); set("email", r.buyer.email); set("address", r.listing.address);
       set("propRowId", r.listing.rowId); set("state", r.state); set("down", fmtMoney(r.downCents)); set("deposit", fmtMoney(r.terms.deposit));
       set("paidAt", ""); set("amountPaid", ""); set("note", problems.join("; "));
@@ -509,7 +620,7 @@ export function createReserve(deps) {
         `Ticked: "${r.terms.checkbox}"`, "", ...r.terms.items,
       ].join("\n"));
       for (let i = 0; i < rowVals.length; i++) if (rowVals[i] === undefined) rowVals[i] = "";
-      await appendRow(token, layout.tab(D), depRows.length, rowVals, dep.invoiceId, invoice.id);
+      await appendRow(token, layout.tab(D), depRows.length, rowVals, dep.invoiceId, idsCell);
     } catch (e) { problems.push(`sheet log: ${String(e).slice(0, 200)}`); }
 
     const where = envName === "production" ? "" : " [SANDBOX TEST]";
@@ -517,12 +628,13 @@ export function createReserve(deps) {
       `🏠 Reservation request${where}: ${r.buyer.name || "(no name)"} ${who.phone}`,
       `${r.listing.address}${r.isIL ? " (IL: refundable 3 business days)" : ""}`,
       `Down ${fmtMoney(r.downCents)} → deposit ${fmtMoney(r.terms.deposit)}`,
-      status === "Sent" ? `Invoice emailed to ${r.buyer.email}. ${publicUrl}` : `Draft invoice ready in Square: Invoices → Drafts. Before you tap Send, switch on "Goods and services confirmation" (More Options).`,
+      status === "Sent" ? `Deposit invoice emailed to ${r.buyer.email}. ${publicUrl}\nThe Balance (${fmtMoney(r.terms.remaining)}) and Full upfront amount (${fmtMoney(r.downCents)}) invoices are drafts.` : `3 draft invoices in Square (Invoices → Drafts): Deposit ${fmtMoney(r.terms.deposit)}, Balance ${fmtMoney(r.terms.remaining)}, Full upfront amount ${fmtMoney(r.downCents)}. Send the Deposit or the Full upfront amount, then the Balance if needed; delete the drafts you don't use. Before you tap Send, switch on "Goods and services confirmation" (More Options).`,
+      SQUARE_INVOICES_URL,
       problems.length ? `⚠️ Not done: ${problems.join("; ")}` : "",
     ].filter(Boolean).join("\n"));
 
     return jsonResponse({ ok: true, message: status === "Sent"
-      ? `Your invoice was emailed to ${r.buyer.email}. Pay the ${fmtMoney(r.terms.deposit)} deposit (or the full ${fmtMoney(r.downCents)}) to reserve this home.`
+      ? `Your deposit invoice was emailed to ${r.buyer.email}. Paying the ${fmtMoney(r.terms.deposit)} deposit reserves this home.`
       : `Reservation request received. Your invoice will be emailed to ${r.buyer.email} shortly. Paying the ${fmtMoney(r.terms.deposit)} deposit reserves this home.` });
   }
 
@@ -623,6 +735,19 @@ export function createReserve(deps) {
     return jsonResponse({ ok: true });
   }
 
+  const paidOn = (inv) => ((inv && inv.payment_requests) || []).reduce((sum, q) => sum + (((q.total_completed_amount_money || {}).amount) || 0), 0);
+  const overpaid = (paid, down) => (down && paid > down ? `\n⚠️ That is ${fmtMoney(paid - down)} more than the upfront amount (${fmtMoney(down)}): refund the extra in Square.` : "");
+  // What was paid across a row's three invoices. `known` is an invoice already in hand (the webhook's); a deleted one counts 0.
+  async function paidAcross(env, ids, known, downCents) {
+    let paidCents = 0;
+    for (const id of ids.all) {
+      let inv = known && known.id === id ? known : null;
+      if (!inv) { try { inv = (await square(env, "GET", `/v2/invoices/${id}`)).invoice; } catch (e) { if (!/ 404: /.test(String(e))) throw e; } }
+      paidCents += paidOn(inv);
+    }
+    return { paidCents, fullyPaid: downCents > 0 && paidCents >= downCents };
+  }
+
   // Returns the Telegram text, or "" for a repeat delivery.
   async function recordPayment(env, inv) {
     const token = await getSheetsAccessToken(env);
@@ -630,17 +755,19 @@ export function createReserve(deps) {
     const D = RESERVE_GIDS.deposits, P = RESERVE_GIDS.props, L = RESERVE_GIDS.logins;
     const c = (k) => layout.one(k, D);
     const rows = await readRows(token, layout.tab(D));
-    const i = rows.findIndex((x, n) => n > 0 && x[c("iah.dep.invoiceId")] === inv.id);
+    const i = rows.findIndex((x, n) => n > 0 && parseInvoiceIds(x[c("iah.dep.invoiceId")]).all.includes(inv.id));
     if (i < 0) return `💰 Square invoice ${inv.id} was paid, but it isn't in the Square Deposits tab (not made by the Reserve button?). Nothing changed.`;
     const rec = rows[i], sheetRow = i + 1;
-    // The invoice is the full down payment with 50% due now (Aaron
-    // 2026-11-13, "Full down, 50% due now"). Paying the deposit reserves
-    // the home; paying the rest only updates the log. Square sends one
-    // event per payment, possibly more than once.
+    // Paying the deposit (or the full amount) reserves the home; paying the
+    // rest only updates the log. Square sends one event per payment, possibly
+    // more than once. Since 2026-12-30 a row has three invoices (deposit,
+    // rest, full) and what was paid is added up across all of them; a row
+    // from before has one invoice with a deposit + balance schedule.
+    const ids = parseInvoiceIds(rec[c("iah.dep.invoiceId")]);
     const prev = rec[c("iah.dep.status")] || "";
     if (prev === "Paid in full") return ""; // already handled
-    const paidCents = (inv.payment_requests || []).reduce((sum, q) => sum + (((q.total_completed_amount_money || {}).amount) || 0), 0);
-    const fullyPaid = inv.status === "PAID";
+    const downCents = parseMoneyCents(rec[c("iah.dep.down")]) || 0;
+    const { paidCents, fullyPaid } = ids.legacy ? { paidCents: paidOn(inv), fullyPaid: inv.status === "PAID" } : await paidAcross(env, ids, inv, downCents);
     const depositCents = parseMoneyCents(rec[c("iah.dep.deposit")]) || Infinity;
     const reservedNow = fullyPaid || paidCents >= depositCents;
     const next = fullyPaid ? "Paid in full" : reservedNow ? "Deposit paid" : "Partly paid";
@@ -655,7 +782,7 @@ export function createReserve(deps) {
     if (!reservedNow) return `💰 Partial payment, below the deposit: ${who}, ${address}, ${fmtMoney(paidCents)} of ${fmtMoney(depositCents)}. Not reserved yet; nothing else changed.`;
     if (prev === "Deposit paid") {
       if (flagged) return `⚠️ ${who} paid MORE on ${address} (${fmtMoney(paidCents)} total), but they were the second payer. Refund all of it in Square.`;
-      return fullyPaid ? `💰 PAID IN FULL: ${who}, ${address}, ${fmtMoney(paidCents)}. Set their Stage to Full Down Received when the paperwork is ready.` : `💰 More paid: ${who}, ${address}, ${fmtMoney(paidCents)} so far.`;
+      return fullyPaid ? `💰 PAID IN FULL: ${who}, ${address}, ${fmtMoney(paidCents)}. Set their Stage to Full Down Received when the paperwork is ready.${overpaid(paidCents, downCents)}` : `💰 More paid: ${who}, ${address}, ${fmtMoney(paidCents)} so far.`;
     }
 
     // Someone else paid first? (Aaron chose "Allow both"; terms item 6a refunds the second.)
@@ -667,11 +794,14 @@ export function createReserve(deps) {
     const propStatus = pi > 0 ? (props[pi][pStatusIdx] || "").trim() : "";
     if (otherPaid) {
       await putCell(token, tab, sheetRow, c("iah.dep.note"), "Second payer: refund per terms item 6(a)");
-      return `⚠️ SECOND deposit paid on ${address}: ${who}, ${fmtMoney(paidCents)}. Another buyer paid first. Per terms item 6(a), refund this one in Square and cancel the rest of their invoice. Sheet not changed otherwise.`;
+      return `⚠️ SECOND deposit paid on ${address}: ${who}, ${fmtMoney(paidCents)}. Another buyer paid first. Per terms item 6(a), refund this one in Square and cancel their other invoice(s). Sheet not changed otherwise.`;
     }
     const sellerName = pi > 0 ? (props[pi][layout.one("iah.prop.seller", P)] || "").trim() : "";
-    const due = fullyPaid ? { line: "", want: "" } : await moveBalanceDueSafely(env, inv.id, address, Math.max(0, (parseMoneyCents(rec[c("iah.dep.down")]) || 0) - paidCents));
-    const agreementLine = due.line + await draftAgreementSafely(env, token, tab, sheetRow, c, rec, inv, paidCents, sellerName, due.want);
+    const restId = ids.legacy || ids.balance;
+    const due = fullyPaid ? { line: "", want: "" } : await moveBalanceDueSafely(env, restId, address, Math.max(0, downCents - paidCents));
+    // Which drafts are left over: the full one once the deposit is in, the deposit and rest ones once the full amount is.
+    const tidy = ids.legacy ? "" : fullyPaid ? `\nIn Square, delete the unused Deposit and Balance drafts.${overpaid(paidCents, downCents)}` : "\nIn Square, delete the unused Full upfront amount draft, and send the Balance invoice if you haven't.";
+    const agreementLine = due.line + tidy + await draftAgreementSafely(env, token, tab, sheetRow, c, rec, restId, paidCents, sellerName, due.want);
     // Fake (sandbox) money never changes the real listing or buyer.
     if (rec[c("iah.dep.env")] !== "production") {
       return `💰 [SANDBOX TEST] Deposit paid: ${who}, ${address}, ${fmtMoney(paidCents)}. Real Sheet NOT changed; live it would set the home to Pending (now "${propStatus || "row not found"}") and the buyer to Deposit Received.${agreementLine}`;
@@ -689,7 +819,7 @@ export function createReserve(deps) {
     } else done.push("buyer row not found, Stage not changed");
     const il = rec[c("iah.dep.state")] === "IL" ? "\nIL home: refundable if they ask in writing within 3 business days." : "";
     const head = fullyPaid ? `💰 PAID IN FULL (deposit + rest)` : `💰 DEPOSIT PAID`;
-    return `${head}: ${who}, ${address}, ${fmtMoney(paidCents)}.\n${done.join("; ")}.${fullyPaid ? "" : "\n7-day clock to pay the rest starts now."}${il}${agreementLine}`;
+    return `${head}: ${who}, ${address}, ${fmtMoney(paidCents)}.\n${SQUARE_INVOICES_URL}\n${done.join("; ")}.${fullyPaid ? "" : "\n7-day clock to pay the balance starts now."}${il}${agreementLine}`;
   }
 
   // The terms say the rest is due 7 days after the DEPOSIT is paid, but the
@@ -707,21 +837,23 @@ export function createReserve(deps) {
       const note = reminderAfter(address, restCents, want);
       const reminders = (bal.reminders || []).filter((x) => x.status !== "SENT").map((x) => ({ uid: x.uid, relative_scheduled_days: x.relative_scheduled_days, message: note }));
       await square(env, "PUT", `/v2/invoices/${invoiceId}`, { idempotency_key: crypto.randomUUID(), invoice: { version: cur.version, payment_requests: [{ uid: bal.uid, due_date: want, ...(reminders.length ? { reminders } : {}) }] } });
-      return { line: `\nRest now due ${want} in Square (7 days after the deposit); reminders now say it's reserved.`, want };
+      return { line: `\nBalance now due ${want} in Square (7 days after the deposit); reminders now say it's reserved.`, want };
     } catch (e) {
       return { line: `\n⚠️ Couldn't update Square (rest due ${want}, "reserved" reminders); change it by hand. ${String(e).slice(0, 200)}`, want };
     }
   }
 
   // Best effort: never blocks recording the payment. Returns a Telegram line.
-  async function draftAgreementSafely(env, token, tab, sheetRow, c, rec, inv, paidCents, sellerName, dueYmd) {
+  // payInvoiceId: where the balance is paid (the Balance invoice; for an old row, its one invoice).
+  async function draftAgreementSafely(env, token, tab, sheetRow, c, rec, payInvoiceId, paidCents, sellerName, dueYmd) {
     if (/^https?:\/\//.test((rec[c("iah.dep.agreement")] || "").trim())) return ""; // already made (a link); a note or blank never blocks
     if (!env.ESIGNATURES_TOKEN) return "\n⚠️ Deposit agreement not drafted: eSignatures isn't set up on the server.";
     const address = rec[c("iah.dep.address")];
     const kind = agreementTemplateFor(address, rec[c("iah.dep.state")]);
     if (!kind) return `\n⚠️ No deposit agreement template for ${rec[c("iah.dep.state")] || "this state"}; make it by hand.`;
     try {
-      const full = (await square(env, "GET", `/v2/invoices/${inv.id}`)).invoice;
+      let payLink = "";
+      try { payLink = ((await square(env, "GET", `/v2/invoices/${payInvoiceId}`)).invoice || {}).public_url || ""; } catch (e) { /* deleted: no link */ }
       const paidYmd = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
       const t = AGREEMENT_TEMPLATE;
       const sandbox = rec[c("iah.dep.env")] !== "production";
@@ -732,13 +864,13 @@ export function createReserve(deps) {
           template_id: t.id, save_as_draft: "yes", test: sandbox ? "yes" : "no",
           // Title as Aaron edited it on the first draft (no date prefix).
           title: `${street(address)} - Deposit Receipt & Deposit Agreement - ${rec[c("iah.dep.name")] || "Buyer"}`.slice(0, 250),
-          metadata: `square:${inv.id}`,
+          metadata: `square:${payInvoiceId}`,
           // Buyer signs first, then the seller (Aaron's edits on the first draft).
           signers: [
             { name: rec[c("iah.dep.name")] || "Buyer", email: rec[c("iah.dep.email")] || undefined, mobile: rec[c("iah.dep.phone")] || undefined, signing_order: "1" },
             { name: sellerName || "Seller", email: SELLER_EMAIL_PLACEHOLDER, signing_order: "2" },
           ],
-          placeholder_fields: agreementPlaceholders({ kind, paidYmd, paidCents, downCents: parseMoneyCents(rec[c("iah.dep.down")]) || 0, dueYmd: dueYmd || invoiceDate(7) /* the same date moveBalanceDueSafely set in Square */, sellerName, buyerName: rec[c("iah.dep.name")], address, payLink: full.public_url }),
+          placeholder_fields: agreementPlaceholders({ kind, paidYmd, paidCents, downCents: parseMoneyCents(rec[c("iah.dep.down")]) || 0, dueYmd: dueYmd || invoiceDate(7) /* the same date moveBalanceDueSafely set in Square */, sellerName, buyerName: rec[c("iah.dep.name")], address, payLink }),
         }),
       });
       const j = await res.json().catch(() => ({}));
@@ -747,7 +879,7 @@ export function createReserve(deps) {
       const link = contract.draft_contract_url || `https://esignatures.com/draft_contracts/${contract.id}/edit`;
       const stateName = STATE_NAME[kind.toUpperCase()];
       await putCell(token, tab, sheetRow, c("iah.dep.agreement"), `${link} (${stateName}${sandbox ? ", TEST" : ""})`);
-      return `\n📝 Deposit agreement drafted${sandbox ? " (eSignatures test mode)" : ""} (${stateName}): ${link}\nSeller signer: ${sellerName || "name not on the Sheet"}, email is a stand-in. Put in their real email/phone, check it, then send.`;
+      return `\n📝 Deposit agreement drafted${sandbox ? " (eSignatures test mode)" : ""} (${stateName}): ${link}\nSeller signer: ${sellerName || "name not on the Sheet"}, email is a stand-in. Put in their real email/phone, check it, then send.${payLink ? "" : " The Balance invoice isn't sent yet, so the agreement has no pay link: send it, then paste its link in."}`;
     } catch (e) {
       return `\n⚠️ Deposit agreement draft FAILED: ${String(e).slice(0, 300)}`;
     }
@@ -769,6 +901,56 @@ export function createReserve(deps) {
     return true;
   }
 
+  // A buyer's card declined on an open reservation's invoice (Aaron 2026-12-30: a buyer's card "wasn't accepted" by
+  // Square, then went through Chase QuickAccept). Square keeps each failed try as a FAILED payment on the invoice's order,
+  // with its reason. Returns the new ones as alert lines; each is told once (KV reserve_declines_told; without KV every time).
+  // openOrders: Square order id -> who.
+  async function newDeclines(env, openOrders, now) {
+    const told = new Set(env.BUYERS_KV ? JSON.parse((await env.BUYERS_KV.get("reserve_declines_told")) || "[]") : []);
+    const fresh = [];
+    let cursor = "";
+    for (let page = 0; page < 5; page++) {
+      const q = new URLSearchParams({ location_id: env.SQUARE_LOCATION_ID, begin_time: new Date(now - 7 * 864e5).toISOString(), limit: "100" });
+      if (cursor) q.set("cursor", cursor);
+      const res = await square(env, "GET", `/v2/payments?${q}`);
+      for (const p of res.payments || []) {
+        if (p.status !== "FAILED" || !openOrders.has(p.order_id) || told.has(p.id)) continue;
+        const code = (((p.card_details || {}).errors || [])[0] || {}).code || "";
+        const card = p.card_details && p.card_details.card ? `${p.card_details.card.card_brand || "card"}` : "card";
+        fresh.push({ id: p.id, text: `${openOrders.get(p.order_id)}: a ${card} payment of ${fmtMoney(((p.amount_money || {}).amount) || 0)} was DECLINED in Square at ${p.created_at}: ${declineWords(code)}.` });
+      }
+      cursor = res.cursor || ""; if (!cursor) break;
+    }
+    for (const f of fresh) told.add(f.id);
+    if (fresh.length && env.BUYERS_KV) await env.BUYERS_KV.put("reserve_declines_told", JSON.stringify([...told].slice(-500)));
+    return fresh.map((f) => f.text);
+  }
+
+  // Every 5 minutes between the hourly checks (Aaron 2026-12-30: "Is there any way to have card declines come to me faster
+  // than one hour? ... more frequent for the first day or so"): reservations asked for in the last 3 days and still open,
+  // and only the declined-card part. Quiet unless a card was declined.
+  async function runDeclineCheck(env, { now = Date.now() } = {}) {
+    if (!env.SQUARE_TOKEN || !env.SQUARE_LOCATION_ID) return { skipped: true };
+    const token = await getSheetsAccessToken(env);
+    const layout = await loadLayout(token);
+    const D = RESERVE_GIDS.deposits, c = (k) => layout.one(k, D), envName = squareEnv(env);
+    const rows = await readRows(token, layout.tab(D));
+    const openOrders = new Map();
+    for (let i = 1; i < rows.length; i++) {
+      const rec = rows[i], st = rec[c("iah.dep.status")] || "";
+      if (rec[c("iah.dep.env")] !== envName || !/^(Draft|Sent|Partly paid|Deposit paid)$/.test(st)) continue;
+      if (!(now - Date.parse(rec[c("iah.dep.requestedAt")] || "") <= 3 * 864e5)) continue;
+      const who = `${rec[c("iah.dep.name")] || "(no name)"}, ${street(rec[c("iah.dep.address")] || "")}`;
+      for (const id of parseInvoiceIds(rec[c("iah.dep.invoiceId")]).all) {
+        try { const inv = (await square(env, "GET", `/v2/invoices/${id}`)).invoice; if (inv.order_id) openOrders.set(inv.order_id, who); } catch (e) { /* deleted draft: nothing to watch */ }
+      }
+    }
+    if (!openOrders.size) return { watched: 0, declined: 0 };
+    const lines = await newDeclines(env, openOrders, now);
+    for (const line of lines) await telegram(env, `💳 ${line}\nThey may need help paying. ${SQUARE_INVOICES_URL}`);
+    return { watched: openOrders.size, declined: lines.length };
+  }
+
   // ---------- Health check (2026-11-13) ----------
   // Aaron: "I don't want there to be glitches and they go unnoticed for me
   // while potential buyers are having problems." Runs every hour (cron in
@@ -781,7 +963,7 @@ export function createReserve(deps) {
     const problems = [], fixed = [];
     const envName = squareEnv(env);
     const counts = { draft: 0, waiting: 0, deposit: 0 };
-    for (const k of ["SQUARE_TOKEN", "SQUARE_LOCATION_ID", "SQUARE_WEBHOOK_SIGNATURE_KEY", "ESIGNATURES_TOKEN", "TELEGRAM_BOT_TOKEN"]) if (!env[k]) problems.push(`Server setting ${k} is missing.`);
+    for (const k of ["SQUARE_TOKEN", "SQUARE_LOCATION_ID", "SQUARE_WEBHOOK_SIGNATURE_KEY", "ESIGNATURES_TOKEN", "TELEGRAM_BOT_TOKEN", "FILLING_TELEGRAM_CHAT_ID"]) if (!env[k]) problems.push(`Server setting ${k} is missing.`);
     if (env.RESERVE_PUBLIC === "true" && envName !== "production") problems.push("Buyers can see the Reserve button but Square is in SANDBOX (test) mode: their invoices would be fake.");
     let tz = "America/Los_Angeles";
     try {
@@ -828,38 +1010,51 @@ export function createReserve(deps) {
       let rows = [];
       try { rows = await readRows(token, layout.tab(D)); } catch (e) { problems.push(`Couldn't read the Square Deposits tab: ${String(e).slice(0, 160)}`); }
       const today = invoiceDate(0, now, tz);
+      const openOrders = new Map(); // Square order id -> who, for the declined-card report below
       for (let i = 1; i < rows.length; i++) {
-        const rec = rows[i], id = rec[c("iah.dep.invoiceId")], st = rec[c("iah.dep.status")] || "";
-        if (!id || rec[c("iah.dep.env")] !== envName || !/^(Draft|Sent|Partly paid|Deposit paid)$/.test(st)) continue;
+        const rec = rows[i], ids = parseInvoiceIds(rec[c("iah.dep.invoiceId")]), st = rec[c("iah.dep.status")] || "";
+        if (!ids.all.length || rec[c("iah.dep.env")] !== envName || !/^(Draft|Sent|Partly paid|Deposit paid)$/.test(st)) continue;
         const who = `${rec[c("iah.dep.name")] || "(no name)"}, ${street(rec[c("iah.dep.address")] || "")}`;
-        let inv;
-        try { inv = (await square(env, "GET", `/v2/invoices/${id}`)).invoice; }
-        catch (e) { problems.push(`${who}: invoice not found in Square (${String(e).slice(0, 100)}).`); continue; }
-        const paidCents = (inv.payment_requests || []).reduce((s, q) => s + (((q.total_completed_amount_money || {}).amount) || 0), 0);
+        // Since 2026-12-30 Aaron deletes the drafts he doesn't use, so a deleted invoice is normal; only all of them gone is a problem.
+        const invs = {}; let readFailed = false;
+        for (const id of ids.all) {
+          try { invs[id] = (await square(env, "GET", `/v2/invoices/${id}`)).invoice; }
+          catch (e) { if (!/ 404: /.test(String(e))) { problems.push(`${who}: couldn't read invoice ${id} in Square (${String(e).slice(0, 100)}).`); readFailed = true; } }
+        }
+        if (readFailed) continue;
+        const alive = Object.values(invs);
+        if (!alive.length) { problems.push(`${who}: ${ids.all.length > 1 ? "all its invoices are" : "invoice"} not found in Square (deleted?), but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
+        for (const inv of alive) if (inv.order_id) openOrders.set(inv.order_id, who);
+        const downCents = parseMoneyCents(rec[c("iah.dep.down")]) || 0;
+        const paidCents = alive.reduce((s, inv) => s + paidOn(inv), 0);
+        const fully = ids.legacy ? alive[0].status === "PAID" : downCents > 0 && paidCents >= downCents;
         const sheetPaid = parseMoneyCents(rec[c("iah.dep.amountPaid")]) || 0;
-        if (paidCents > sheetPaid || (inv.status === "PAID" && st !== "Paid in full")) {
+        if (paidCents > sheetPaid || (fully && st !== "Paid in full")) {
           try {
-            const msg = await recordPayment(env, inv);
+            const msg = await recordPayment(env, alive.find((x) => paidOn(x) > 0) || alive[0]);
             fixed.push(`${who}: a payment (${fmtMoney(paidCents)} total) hadn't been recorded because Square's notice never arrived. Recorded it now.`);
             if (msg) await telegram(env, msg);
           } catch (e) { problems.push(`${who}: paid ${fmtMoney(paidCents)} in Square, but recording it FAILED: ${String(e).slice(0, 160)}`); }
           continue;
         }
-        if (inv.status === "CANCELED" || inv.status === "REFUNDED") { problems.push(`${who}: ${inv.status.toLowerCase()} in Square, but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
-        if (inv.status === "DRAFT") {
+        const live = alive.filter((inv) => inv.status !== "CANCELED" && inv.status !== "REFUNDED");
+        if (!live.length) { problems.push(`${who}: ${alive[0].status.toLowerCase()} in Square, but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
+        if (live.every((inv) => inv.status === "DRAFT")) {
           counts.draft++;
           const hours = (now - Date.parse(rec[c("iah.dep.requestedAt")] || "")) / 36e5;
-          if (hours >= 2) problems.push(`${who}: invoice still a DRAFT ${Math.floor(hours)} hours after they asked. The buyer is waiting: switch on goods and services confirmation and send it (Square → Invoices → Drafts).`);
+          if (hours >= 2) problems.push(`${who}: invoice still a DRAFT ${Math.floor(hours)} hours after they asked. The buyer is waiting: switch on goods and services confirmation and send it (Square → Invoices → Drafts). ${SQUARE_INVOICES_URL}`);
           continue;
         }
         if (st === "Draft") { try { await putCell(token, layout.tab(D), i + 1, c("iah.dep.status"), "Sent"); } catch (e) { /* next run */ } }
         if (st === "Deposit paid") {
           counts.deposit++;
           if (daily && !/^https?:\/\//.test((rec[c("iah.dep.agreement")] || "").trim())) problems.push(`${who}: deposit paid but no deposit agreement draft yet (Agreement column). Make it in eSignatures.`);
-          const bal = (inv.payment_requests || []).find((q) => q.request_type === "BALANCE");
-          if (daily && bal && bal.due_date && bal.due_date < today) problems.push(`${who}: the rest (${fmtMoney(Math.max(0, (parseMoneyCents(rec[c("iah.dep.down")]) || 0) - paidCents))}) was due ${bal.due_date} and isn't paid. Your call per the terms.`);
+          const restInv = ids.legacy ? alive[0] : invs[ids.balance];
+          const bal = restInv && (restInv.payment_requests || []).find((q) => q.request_type === "BALANCE");
+          if (daily && bal && bal.due_date && bal.due_date < today) problems.push(`${who}: the balance (${fmtMoney(Math.max(0, downCents - paidCents))}) was due ${bal.due_date} and isn't paid. Your call per the terms.`);
         } else counts.waiting++;
       }
+      if (openOrders.size) { try { problems.push(...await newDeclines(env, openOrders, now)); } catch (e) { problems.push(`Couldn't check Square for declined cards: ${String(e).slice(0, 160)}`); } }
     }
 
     const tag = envName === "production" ? "" : " [SANDBOX]";
@@ -890,5 +1085,5 @@ export function createReserve(deps) {
     return jsonResponse({ ok: true });
   }
 
-  return { handleStatus, handleCheck, handleRequest, handleWebhook, addShownOnComplete, runHealthCheck, handleClientError };
+  return { handleStatus, handleCheck, handleRequest, handleWebhook, addShownOnComplete, runHealthCheck, runDeclineCheck, handleClientError };
 }

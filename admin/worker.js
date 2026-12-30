@@ -6832,6 +6832,11 @@ export default {
   // run (9am Central) also sends the "all good" line and the daily-only checks.
   async scheduled(event, env, ctx) {
     await ensureLayout(env);
+    // Between the hourly checks: only the declined-card check on recent reservations (Aaron 2026-12-30).
+    if (new Date(event.scheduledTime).getUTCMinutes() !== 0) {
+      ctx.waitUntil(reserve.runDeclineCheck(env, { now: event.scheduledTime }).catch((e) => console.error("decline check failed:", String(e).slice(0, 300))));
+      return;
+    }
     ctx.waitUntil(reserve.runHealthCheck(env, { daily: new Date(event.scheduledTime).getUTCHours() === 15 })
       .then((r) => ({ ok: true, ...r }), (e) => ({ ok: false, crash: String(e) }))
       // Last result kept for checking the checker (wrangler kv key get reserve_health_last).
