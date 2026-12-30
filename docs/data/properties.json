@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:51:38.275037+00:00",
+  "generatedAt": "2026-12-30T09:55:14.109712+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -708,7 +708,7 @@
       "id": "305-north-7th-street-cahokia-il-62201",
       "address": "305 North 7th Street, Cahokia, IL 62201",
       "onMarketDate": "12/9/2026",
-      "lastUpdate": "12/10/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - East St Louis",
       "down": "$2,000",
       "monthly": "$643",
@@ -716,7 +716,7 @@
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 38.6257734,
       "lng": -90.155113
