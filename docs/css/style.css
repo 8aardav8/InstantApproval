@@ -1585,3 +1585,18 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .detail-ribbons { border-radius: 0 0 12px 12px; overflow: hidden; }
 #view-detail .detail-photo { display: block; }
 .similar-homes { margin: 22px 0 8px; }
+
+/* After-showing page (2026-12-30): one-tap answers, big and simple */
+.showing-content { max-height: calc(100vh - 40px); overflow-y: auto; }
+.showing-reserve-btn { width: 100%; margin: 4px 0 8px; }
+.showing-sub { margin: 18px 0 8px; font-size: 15px; color: var(--navy); }
+.showing-q { margin: 0 0 12px; }
+.showing-ask { font-size: 14px; margin-bottom: 6px; }
+.showing-choices { display: flex; flex-wrap: wrap; gap: 6px; }
+.showing-choice { padding: 8px 12px; border-radius: 18px; border: 1px solid #c9d3e0; background: #fff; color: #1a2b4a; font-size: 14px; cursor: pointer; }
+.showing-choice.picked { background: var(--navy); border-color: var(--navy); color: #fff; }
+.showing-comment { width: 100%; box-sizing: border-box; font-size: 14px; padding: 8px; border-radius: 8px; border: 1px solid #c9d3e0; }
+.showing-send { width: 100%; margin-top: 10px; }
+.showing-close { width: 100%; margin-top: 6px; }
+/* Above the sign-in screen (z 1000): the feedback needs no sign-in, the link itself names the showing. Reserve still signs them in. */
+#showing-overlay { z-index: 1100; }

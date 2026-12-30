@@ -40,6 +40,7 @@ node tests/id-file-choices-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID choi
 node tests/admin-id-photo-load-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID thumbnails must share one Dropbox sign-in (2026-12-24: 30 failed at once). Run: node tests/admin-id-photo-load-test.mjs" >&2; exit 1; }
 node tests/buyers-atlas-chips-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the Buyers list ⚠️/👀 chips must show and filter (2026-12-29). Run: node tests/buyers-atlas-chips-test.mjs" >&2; exit 1; }
 node tests/telegram-alert-test.mjs >/dev/null 2>&1 || { echo "REFUSING: site alerts must go through admin/telegram.js (checked, FILLING group, fallback; 2026-12-30). Run: node tests/telegram-alert-test.mjs" >&2; exit 1; }
+node tests/showing-feedback-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the after-showing text or feedback page is broken. Run: node tests/showing-feedback-test.mjs" >&2; exit 1; }
 node tests/activity-stamp-test.mjs >/dev/null 2>&1 || { echo "REFUSING: activity-stamp test failed. Run: node tests/activity-stamp-test.mjs" >&2; exit 1; }
 node tests/id-filename-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID filename test failed. Run: node tests/id-filename-test.mjs" >&2; exit 1; }
 node tests/snippet-names-test.mjs >/dev/null 2>&1 || { echo "REFUSING: snippet-name test failed. Run: node tests/snippet-names-test.mjs" >&2; exit 1; }

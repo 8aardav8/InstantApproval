@@ -1361,6 +1361,71 @@ function reserveAuthHeaders() {
   return h; // the session header is added by installSessionFetch
 }
 
+// ---------- After-showing page (2026-12-30) ----------
+// The link in the after-showing text (#showing/<token>) opens that home's page with a card on top: a big green Reserve
+// button and the 30-second feedback form, every answer one tap (Aaron 2026-12-30: "super simple to fill out in a couple
+// clicks"). The questions come from the server (admin/showing-feedback.js), so they live in one place.
+async function openShowingFeedback(token) {
+  let data;
+  try { data = await (await fetch(`${ADMIN_API_URL}/showing-feedback?t=${encodeURIComponent(token)}`)).json(); }
+  catch { data = { ok: false, message: "Couldn't reach the server. Please try again." }; }
+  const norm = (a) => String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const listing = data.ok ? ALL_LISTINGS.find((l) => norm(l.address) === norm(data.address)) : null;
+  if (listing) { showDetail(listing.id); history.replaceState(null, "", `#showing/${token}`); } // a reload keeps the form
+  closeShowingFeedback();
+  const overlay = document.createElement("div");
+  overlay.id = "showing-overlay";
+  overlay.className = "id-lightbox-overlay";
+  overlay.addEventListener("click", (e) => { if (e.target === overlay) closeShowingFeedback(); });
+  const box = document.createElement("div");
+  box.className = "id-lightbox-content reserve-content showing-content";
+  overlay.appendChild(box);
+  document.body.appendChild(overlay);
+  if (!data.ok) {
+    box.innerHTML = `<h3 class="reserve-title">Your showing</h3><p class="reserve-message">${escapeHtml(data.message || "Something went wrong.")}</p><button type="button" class="btn-secondary" onclick="closeShowingFeedback()">Close</button>`;
+    return;
+  }
+  const street = escapeHtml(String(data.address).split(",")[0]);
+  const canReserve = listing && listing.status === "Available";
+  const answers = Object.assign({}, data.answers || {});
+  box.innerHTML = `<h3 class="reserve-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
+    ${canReserve ? `<p class="reserve-message">If ${street} felt like home, reserve it before someone else does.</p>
+    <button type="button" class="btn-primary btn-big btn-reserve showing-reserve-btn">Reserve This Home</button>`
+      : `<p class="reserve-message">${street} is no longer available, but your feedback helps us find you the right one.</p>`}
+    <h4 class="showing-sub">Not the one? 30 seconds of feedback</h4>
+    <div class="showing-questions">${data.questions.map((q) => `<div class="showing-q" data-q="${q.id}"><div class="showing-ask">${escapeHtml(q.ask)}</div><div class="showing-choices">${q.choices.map((c) => `<button type="button" class="showing-choice${answers[q.id] === c ? " picked" : ""}" data-v="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}</div></div>`).join("")}
+    <textarea class="showing-comment" maxlength="${data.commentMax || 500}" rows="2" placeholder="Anything else? (optional)">${escapeHtml(answers.comment || "")}</textarea></div>
+    <button type="button" class="btn-primary showing-send">${data.answers ? "Update my answers" : "Send"}</button>
+    <p class="showing-status reserve-message"></p>
+    <button type="button" class="btn-secondary showing-close" onclick="closeShowingFeedback()">${listing ? "See the home" : "Close"}</button>`;
+  const rb = box.querySelector(".showing-reserve-btn");
+  if (rb) rb.addEventListener("click", () => { closeShowingFeedback(); openReserve(listing.id); });
+  box.querySelectorAll(".showing-q").forEach((qEl) => qEl.addEventListener("click", (e) => {
+    const b = e.target.closest(".showing-choice"); if (!b) return;
+    const was = answers[qEl.dataset.q] === b.dataset.v;
+    qEl.querySelectorAll(".showing-choice").forEach((x) => x.classList.remove("picked"));
+    if (was) delete answers[qEl.dataset.q]; else { answers[qEl.dataset.q] = b.dataset.v; b.classList.add("picked"); }
+  }));
+  const send = box.querySelector(".showing-send"), status = box.querySelector(".showing-status");
+  send.addEventListener("click", async () => {
+    const comment = box.querySelector(".showing-comment").value.trim();
+    const payload = Object.assign({}, answers); delete payload.comment; if (comment) payload.comment = comment;
+    if (!Object.keys(payload).length) { status.textContent = "Tap at least one answer first."; return; }
+    send.disabled = true; status.textContent = "Sending...";
+    try {
+      const r = await (await fetch(`${ADMIN_API_URL}/showing-feedback`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, answers: payload }) })).json();
+      if (!r.ok) throw new Error(r.message || "Something went wrong.");
+      status.textContent = "Thank you! We'll use this to find you the right home.";
+      send.textContent = "Update my answers";
+    } catch (e) { status.textContent = `${e.message && !/fetch|load/i.test(e.message) ? e.message : "Couldn't send. Please try again."}`; }
+    send.disabled = false;
+  });
+}
+function closeShowingFeedback() {
+  const el = document.getElementById("showing-overlay");
+  if (el) el.remove();
+}
+
 function closeReserve() {
   const el = document.getElementById("reserve-overlay");
   if (el) el.remove();
@@ -3919,6 +3984,8 @@ function initInstallUI() {
 // yet, this waits rather than silently failing; handleAdminCredentialResponse
 // calls this again once he does sign in (see its own updated comment).
 async function restoreFromUrlHash() {
+  const showingMatch = window.location.hash.match(/^#showing\/([A-Za-z0-9_-]{10,40})$/);
+  if (showingMatch) { openShowingFeedback(showingMatch[1]); return; }
   const listingMatch = window.location.hash.match(/^#listing\/(.+)$/);
   if (listingMatch) {
     showDetail(listingMatch[1]);

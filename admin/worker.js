@@ -1,5 +1,6 @@
 import { createReserve } from "./reserve.js";
 import { sendAlert } from "./telegram.js";
+import { createShowingLink, handleShowingFeedback, DEFAULT_TEMPLATE as SHOWING_TEXT_DEFAULT, streetOf } from "./showing-feedback.js";
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 import { followupTarget } from "./followups.js";
 import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow, sysSheetId, PRIVATE_SHEET_ID } from "./layout.js";
@@ -2600,6 +2601,8 @@ async function handleAdminUpdateAppointment(request, env) {
     let buyerText = null;
     if (status === "Canceled" && (!before || before.status !== "Canceled")) buyerText = await sendAppointmentText(env, accessToken, { kind: "canceled", row, address, date });
     else if (!status && (!before || before.status === "Canceled" || before.date !== date || before.address !== address)) buyerText = await sendAppointmentText(env, accessToken, { kind: "booked", row, address, date });
+    // After-showing text with the Reserve / feedback link, the first time a slot turns Completed (2026-12-30).
+    if (status === "Completed" && (!before || before.status !== "Completed")) buyerText = await sendShowingText(env, accessToken, { row, address, date });
     let shownAdded = null;
     if (status === "Completed") {
       try { shownAdded = await reserve.addShownOnComplete(env, phone, address); }
@@ -2795,7 +2798,7 @@ async function handleAdminSetIdName(request, env) {
 // Blank = how each behaved before the setting existed. "On" (the first,
 // two-way version) reads as Auto. Keep in step with AUTO_TEXT_DEFAULTS in
 // appointment-notifier-worker.js.
-const AUTO_TEXT_DEFAULTS = { status_change: "Auto", day_of_reminder: "Auto", price_drop: "Approve", appointment_booked: "Approve", appointment_canceled: "Approve" };
+const AUTO_TEXT_DEFAULTS = { status_change: "Auto", day_of_reminder: "Auto", price_drop: "Approve", appointment_booked: "Approve", appointment_canceled: "Approve", showing_completed: "Approve" };
 const AUTO_TEXT_KEYS = new Set(Object.keys(AUTO_TEXT_DEFAULTS));
 const AUTO_SEND_MODES = new Set(["Auto", "Approve", "Off"]);
 export function autoSendValue(key, cell) {
@@ -5702,6 +5705,50 @@ async function sendAppointmentText(env, accessToken, { kind, row, address, date 
   }
 }
 
+// After a showing is marked Completed: one text with a link to that home's page, holding the green Reserve button and
+// the 30-second feedback form (admin/showing-feedback.js). Templates page key showing_completed, Approve to start (Aaron,
+// 2026-12-30: "Edit it on Templates page"). Skips DNC buyers and showings more than 7 days old; a KV mark stops a second
+// text for the same buyer + home + day. Best-effort: never throws, the appointment write already succeeded.
+async function sendShowingText(env, accessToken, { row, address, date }) {
+  const key = "showing_completed";
+  try {
+    const weekAgo = new Date(Date.now() - 7 * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+    if (!date || date < weekAgo) return { skipped: "older than 7 days" };
+    const tpl = (await readSysRows(accessToken, "templates", "text-templates")).slice(1).find((r) => (r[0] || "").trim() === key);
+    const mode = autoSendValue(key, tpl ? tpl[5] : "");
+    if (mode === "Off") return { skipped: "Off" };
+    const rowRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(loginsRowRange(row))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+    if (!rowRes.ok) throw new Error(`buyer row read failed: ${rowRes.status}`);
+    const rowArr = ((await rowRes.json()).values || [[]])[0] || [];
+    const phone = toE164(cellOf(rowArr, "phone"));
+    const name = (cellOf(rowArr, "name") || "").trim();
+    if (!phone) return { skipped: "no phone" };
+    if (/^(true|yes|1|x|dnc)$/i.test(String(cellOf(rowArr, "dnc") || "").trim())) return { skipped: "DNC" };
+    const link = await createShowingLink(env.BUYERS_KV, { phone, name, address, date });
+    const fields = { address, street: streetOf(address), date: prettyApptDate(date), name, first_name: name.split(/\s+/)[0] || "there", link, site_url: "www.InstantApprovalHomes.com" };
+    const text = ((tpl && tpl[2]) || SHOWING_TEXT_DEFAULT).replace(/\{\{\s*(\w+)\s*\}\}/g, (_, k) => (k in fields ? fields[k] : ""));
+    const who = `${name || phone} (${phone}), ${address} on ${fields.date}`;
+    if (mode !== "Auto") {
+      await telegramToAaron(env, `🟢 Approval — after-showing text for ${who}. Proposed text:\n\n${text}\n\nNOT sent automatically: set to Approve on the Templates page. Send manually via Quo if wanted.`);
+      return { proposed: true, text };
+    }
+    const markKey = `appt-text:${key}:${phone}:${address}:${date}`;
+    if (env.BUYERS_KV && (await env.BUYERS_KV.get(markKey))) return { skipped: "already sent" };
+    if (env.BUYERS_KV) await env.BUYERS_KV.put(markKey, "1", { expirationTtl: 60 * 24 * 3600 });
+    try {
+      await sendQuoText(env, phone, text);
+      await telegramToAaron(env, `📱 Sent — after-showing text to ${who}.\n\n${text}`);
+      return { sent: true, text };
+    } catch (e) {
+      await telegramToAaron(env, `🚩 Flag — after-showing text to ${who} FAILED and will not be retried (${String(e).slice(0, 200)}). Send manually via Quo if wanted:\n\n${text}`);
+      return { failed: true };
+    }
+  } catch (e) {
+    await telegramToAaron(env, `🚩 Flag — couldn't prepare the after-showing text for ${address} on ${date} (${String(e).slice(0, 200)}). Nothing was sent.`);
+    return { error: String(e) };
+  }
+}
+
 async function sendQuoText(env, e164To, content) {
   const res = await fetch(`${QUO_BASE}/messages`, {
     method: "POST",
@@ -6475,6 +6522,7 @@ async function route(request, env, ctx) {
   const url = new URL(request.url);
 
   if (url.pathname === "/reserve-status" && request.method === "GET") return reserve.handleStatus(request, env);
+  if (url.pathname === "/showing-feedback" && (request.method === "GET" || request.method === "POST")) return handleShowingFeedback(request, env, { json: jsonResponse, alert: (text) => sendAlert(env, text, AARON_TELEGRAM_CHAT_ID) });
   if (url.pathname === "/reserve-check" && request.method === "POST") return reserve.handleCheck(request, env);
   if (url.pathname === "/reserve-request" && request.method === "POST") return reserve.handleRequest(request, env);
   // Server-to-server from Square; signature-checked inside.
