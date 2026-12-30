@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:05:22.210241+00:00",
+  "generatedAt": "2026-12-30T02:08:23.926018+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -32621,16 +32621,17 @@
       "id": "717-beardsley-ct-saint-louis-mo-63135",
       "address": "717 Beardsley Ct, Saint Louis, MO 63135",
       "onMarketDate": "",
-      "lastUpdate": "",
+      "lastUpdate": "12/29/2026",
       "area": "MO - St. Louis",
-      "down": "$3,000",
-      "monthly": "$950",
-      "picsLink": "https://photos.app.goo.gl/rPEU8ZH17JbxMJFC8",
+      "down": "$2,000",
+      "monthly": "$895",
+      "picsLink": "https://drive.google.com/drive/folders/11aQefwsEWQE9pTy6TB6Hxy5irMFSKmjj?usp=sharing",
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 3,
+      "priceReducedOn": "2026-12-29",
       "lat": 38.7357103,
       "lng": -90.2979321
     },
