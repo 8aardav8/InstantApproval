@@ -1,4 +1,5 @@
 import { createReserve } from "./reserve.js";
+import { sendAlert } from "./telegram.js";
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 import { followupTarget } from "./followups.js";
 import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow, sysSheetId, PRIVATE_SHEET_ID } from "./layout.js";
@@ -885,11 +886,7 @@ async function pushTelegramPing(env, name, email, phone, quoResult, kind = "new"
     lines.push("(Quo lookup/update failed -- check the Worker logs.)");
   }
   try {
-    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: lines.join("\n") }),
-    });
+    await sendAlert(env, lines.join("\n"), AARON_TELEGRAM_CHAT_ID);
   } catch (e) {
     // Swallowed deliberately -- see comment above.
   }
@@ -962,10 +959,7 @@ function gateAppendProblem(ok, body, status) {
 async function alertGateCaptureProblem(env, problem, { name, email, phone }) {
   if (!env.TELEGRAM_BOT_TOKEN) return;
   const text = `⚠️ A site sign-up may not have saved to the Gate Capture Log (${problem}).\nName: ${name || "-"}\nPhone: ${phone || "-"}\nEmail: ${email || "-"}\nCheck the bottom of that tab and add it by hand if it's missing.`;
-  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-  }).catch(() => {});
+  await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
 }
 async function handleGateCapture(request, env) {
   let body;
@@ -1070,14 +1064,7 @@ async function handleGateLogin(request, env) {
     // access itself -- exactly the case this needs to survive.
     if (env.TELEGRAM_BOT_TOKEN) {
       try {
-        await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            chat_id: AARON_TELEGRAM_CHAT_ID,
-            text: `🚩 Gate login FAILED after retrying -- info was captured (Gate Capture Log) but never made it to App: Logins.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nError: ${String(e).slice(0, 300)}`,
-          }),
-        });
+        await sendAlert(env, `🚩 Gate login FAILED after retrying -- info was captured (Gate Capture Log) but never made it to App: Logins.\nName: ${name}\nEmail: ${email}\nPhone: ${phone}\nError: ${String(e).slice(0, 300)}`, AARON_TELEGRAM_CHAT_ID);
       } catch (notifyErr) {
         // Swallowed -- this is already the failure path, nothing further
         // downstream to hand a second failure to.
@@ -1646,11 +1633,7 @@ async function handleUpdateName(request, env) {
     // response returns in Workers).
     if (env.TELEGRAM_BOT_TOKEN && oldName !== name) {
       const text = `Login name CHANGED (My Info) — ${phone || email}.\nOld: ${oldName || "(blank)"}\nNew: ${name}`;
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-      }).catch(() => {});
+      await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
     }
 
     return jsonResponse({ ok: true });
@@ -1804,11 +1787,7 @@ async function handleUploadCoBuyerId(request, env) {
 
     if (env.TELEGRAM_BOT_TOKEN) {
       const text = `Co-buyer ID uploaded — ${coName} (co-buyer of ${primaryName}), ${coPhone}.\nFiled as: ${filename}\n${DROPBOX_BUYER_IDS_FOLDER_LINK}`;
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-      }).catch(() => {});
+      await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
     }
 
     return jsonResponse({ ok: true });
@@ -4946,11 +4925,7 @@ async function handleUploadId(request, env) {
           `Property: ${property}\n` +
           `Wants to inspect: ${inspectionDate} (tours 9 AM to dark; they call 1 hr ahead to confirm, from 8 AM)` +
           (appointmentSaved ? "" : "\n(Note: could not save this appointment to App: Logins -- check manually.)");
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-      }).catch(() => {});
+      await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
     }
 
     return jsonResponse({ ok: true });
@@ -5028,11 +5003,7 @@ async function handleUploadMyId(request, env) {
 
     if (env.TELEGRAM_BOT_TOKEN) {
       const text = `ID uploaded via My Info — ${name}, ${phone}, ${email}.\nFiled as: ${filename}\n${DROPBOX_BUYER_IDS_FOLDER_LINK}`;
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-      }).catch(() => {});
+      await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
     }
 
     return jsonResponse({ ok: true });
@@ -5469,14 +5440,7 @@ async function pingPhoneMismatch(env, { email, typed, onFile, row, name }) {
   const key = `phone-mismatch:${typed}`;
   try {
     if (env.BUYERS_KV && (await env.BUYERS_KV.get(key))) return;
-    await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: AARON_TELEGRAM_CHAT_ID,
-        text: `⚠️ Site sign-in blocked: phone doesn't match the one on file.\nName: ${name}\nEmail: ${email}\nTyped: ${typed}\nOn file: ${onFile} (App: Logins row ${row})\nIf the typed number is really theirs, correct the Phone column on that row and they can sign in.`,
-      }),
-    });
+    await sendAlert(env, `⚠️ Site sign-in blocked: phone doesn't match the one on file.\nName: ${name}\nEmail: ${email}\nTyped: ${typed}\nOn file: ${onFile} (App: Logins row ${row})\nIf the typed number is really theirs, correct the Phone column on that row and they can sign in.`, AARON_TELEGRAM_CHAT_ID);
     if (env.BUYERS_KV) await env.BUYERS_KV.put(key, "1", { expirationTtl: 6 * 60 * 60 });
   } catch (e) {
     // Swallowed -- the visitor still gets the clear message either way.
@@ -5693,9 +5657,7 @@ export function prettyApptDate(ymd) {
 }
 async function telegramToAaron(env, text) {
   if (!env.TELEGRAM_BOT_TOKEN) return;
-  await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text }),
-  }).catch(() => {});
+  await sendAlert(env, text, AARON_TELEGRAM_CHAT_ID);
 }
 async function sendAppointmentText(env, accessToken, { kind, row, address, date }) {
   try {
@@ -6246,11 +6208,7 @@ async function processQuoMessage(env, payload) {
       // have had a real chance to complete.
       if (env.TELEGRAM_BOT_TOKEN) {
         const text2 = `Phone number CHANGED (visitor-confirmed) — ${email}.\nOld: ${oldPhone || "(blank)"}\nNew: ${newPhone}`;
-        await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: text2 }),
-        }).catch(() => {});
+        await sendAlert(env, text2, AARON_TELEGRAM_CHAT_ID);
       }
 
       await sendQuoText(env, fromE164, "Thanks! Your phone number has been updated.").catch(() => {});
@@ -6283,11 +6241,7 @@ async function processQuoMessage(env, payload) {
 
     if (env.TELEGRAM_BOT_TOKEN) {
       const text3 = `Email CHANGED (visitor-confirmed) — was ${oldEmail}.\nNew: ${newEmail}`;
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: text3 }),
-      }).catch(() => {});
+      await sendAlert(env, text3, AARON_TELEGRAM_CHAT_ID);
     }
 
     await sendQuoText(env, fromE164, "Thanks! Your email has been updated.").catch(() => {});
@@ -6297,11 +6251,7 @@ async function processQuoMessage(env, payload) {
     // No retry from Quo any more (it already got its 200), so say it out loud.
     console.error("quo-webhook confirmation failed", fromE164, String(e));
     if (env.TELEGRAM_BOT_TOKEN) {
-      await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: `Phone/email change confirmation FAILED for ${fromE164} (they replied YES): ${String(e).slice(0, 300)}` }),
-      }).catch(() => {});
+      await sendAlert(env, `Phone/email change confirmation FAILED for ${fromE164} (they replied YES): ${String(e).slice(0, 300)}`, AARON_TELEGRAM_CHAT_ID);
     }
   }
 }
@@ -6809,10 +6759,7 @@ async function ensureLayout(env) {
     sheetId: SHEET_ID,
     getToken: () => getSheetsAccessToken(env),
     kv: env.BUYERS_KV, // shared layout cache (2026-11-19, 429 fix)
-    alert: (text) => fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: AARON_TELEGRAM_CHAT_ID, text: `⚠️ IAH site: ${text}` }),
-    }),
+    alert: (text) => sendAlert(env, `⚠️ IAH site: ${text}`, AARON_TELEGRAM_CHAT_ID),
   });
 }
 

@@ -1,4 +1,5 @@
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
+import { sendAlert } from "./telegram.js";
 // ---------- "Reserve this home": Square deposit invoices (2026-11-13) ----------
 // Aaron: "a button on each property page if it's available that allows the
 // person to reserve that property by paying a 50% nonrefundable deposit,
@@ -383,27 +384,9 @@ export function createReserve(deps) {
     await gfetch(token, `/values/${encodeURIComponent(range)}?valueInputOption=RAW`, { method: "PUT", body: JSON.stringify({ range, values: [[value]] }) });
   }
 
-  // Every Reserve message goes to the FILLING group (RULE-000199; Aaron 2026-12-30: "I'd like to be getting a alert the second
-  // that someone clicks that button"). Before, they went to his one-to-one chat and Telegram's answer was never read, so a
-  // lost alert (a buyer's click, 2026-12-29) left no trace. Now: the answer is checked, a refusal is tried once more,
-  // then sent to his one-to-one chat instead, and any failure is logged. Never throws: an alert never blocks the buyer.
-  async function telegram(env, text) {
-    if (!env.TELEGRAM_BOT_TOKEN) { console.error("reserve telegram: no bot token; not sent:", text.slice(0, 200)); return false; }
-    const send = async (chat_id, body) => {
-      try {
-        const res = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ chat_id, text: body, disable_web_page_preview: true }) });
-        if (res.ok) return true;
-        console.error(`reserve telegram: ${chat_id} refused ${res.status}: ${(await res.text()).slice(0, 200)}`);
-      } catch (e) { console.error(`reserve telegram: ${chat_id} failed: ${String(e).slice(0, 200)}`); }
-      return false;
-    };
-    // The FILLING group (RULE-000199: every IAH/Filling message goes there). Its id is a Worker secret, kept out of this public repo.
-    const group = env.FILLING_TELEGRAM_CHAT_ID;
-    if (group && (await send(group, text) || await send(group, text))) return true;
-    if (await send(AARON_TELEGRAM_CHAT_ID, `(Couldn't post this in the FILLING group.)\n${text}`)) return true;
-    console.error("reserve telegram: NOT SENT anywhere:", text.slice(0, 300));
-    return false;
-  }
+  // Every Reserve message goes to the FILLING group, checked, retried and with a fallback: admin/telegram.js (2026-12-30).
+  async function telegram(env, text) { return sendAlert(env, text, AARON_TELEGRAM_CHAT_ID); }
+
 
   function squareEnv(env) { return env.SQUARE_ENV === "production" ? "production" : "sandbox"; }
 

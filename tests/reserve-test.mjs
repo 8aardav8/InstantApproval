@@ -117,7 +117,7 @@ function world({ shown = A, appts = [], status = 'Available', down = '$3,000', a
     const body = init.body && typeof init.body === 'string' ? JSON.parse(init.body) : null;
     if (url.hostname === 'oauth2.googleapis.com' && url.pathname === '/token') return json({ access_token: 'fake' });
     if (url.hostname === 'oauth2.googleapis.com' && url.pathname === '/tokeninfo') return url.searchParams.get('id_token') === 'ADMIN' ? json({ aud: OAUTH_CLIENT_ID, email: AARON_EMAIL, email_verified: 'true' }) : json({}, 400);
-    if (url.hostname === 'api.telegram.org') { w.tgTries = (w.tgTries || []).concat([body.chat_id]); if (w.tgRefuse && w.tgRefuse[body.chat_id]) return json({ ok: false, description: 'Forbidden' }, 403); w.telegrams.push(body.text); w.tgChats.push(body.chat_id); return json({ ok: true }); }
+    if (url.hostname === 'api.telegram.org') { w.tgTries = (w.tgTries || []).concat([body.chat_id]); if (w.tgRefuse && w.tgRefuse[body.chat_id]) return json({ ok: false, description: 'Forbidden' }, 403); w.telegrams.push(body.text.replace(/^Worker\n/, '')); w.tgChats.push(body.chat_id); return json({ ok: true }); }
     if (url.hostname === 'esignatures.com' && url.pathname.startsWith('/api/templates/')) return json({ data: {} }, w.esigTplStatus);
     if (url.hostname === 'instantapprovalhomes.com') return new Response(w.siteJs);
     if (url.hostname === 'esignatures.com') { if (w.esigFail) return json({ error: 'boom' }, 500); w.esig.push(body); return json({ status: 'queued', data: { contract: { id: `C${w.esig.length}`, status: 'draft', draft_contract_url: `https://esignatures.com/draft_contracts/C${w.esig.length}/edit` } } }); }
