@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T01:28:03.567811+00:00",
+  "generatedAt": "2026-12-30T02:05:03.024286+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -33573,16 +33573,17 @@
       "id": "1819-bella-clare-dr-saint-louis-mo-63136",
       "address": "1819 Bella Clare Dr, Saint Louis, MO 63136",
       "onMarketDate": "",
-      "lastUpdate": "",
+      "lastUpdate": "12/29/2026",
       "area": "MO - St. Louis",
-      "down": "$2,500",
-      "monthly": "$950",
-      "picsLink": "https://drive.google.com/drive/folders/1jygJ9cFfHOYeqWHiPsU6bs3hK0SAUGkG",
+      "down": "$2,000",
+      "monthly": "$895",
+      "picsLink": "https://drive.google.com/drive/folders/1XvuLHxY2q5ZG9uQ5Xl2jNjCD2lkCwgU9?usp=sharing",
       "beds": "",
       "baths": "",
       "sqft": "",
-      "status": "Sold",
+      "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2026-12-29",
       "lat": 38.7539379,
       "lng": -90.2690241
     },
