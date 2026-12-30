@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T02:08:39.357919+00:00",
+  "generatedAt": "2026-12-30T06:06:53.005266+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -10687,7 +10687,6 @@
       "sqft": "704",
       "status": "Available",
       "livability": 0,
-      "priceReducedOn": "2026-12-16",
       "lat": 39.8432472,
       "lng": -88.9222774
     },
