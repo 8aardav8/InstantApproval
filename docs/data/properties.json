@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T09:04:21.280926+00:00",
+  "generatedAt": "2026-12-30T09:18:36.031495+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -4304,7 +4304,7 @@
       "id": "136-illinois-st-east-alton-il-62024",
       "address": "136 Illinois St East Alton IL 62024",
       "onMarketDate": "9/7/2026",
-      "lastUpdate": "10/26/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - East St Louis",
       "down": "$2,000",
       "monthly": "$950",
@@ -4312,7 +4312,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "",
-      "status": "Available",
+      "status": "Sold",
       "livability": 3,
       "lat": 38.88493709999999,
       "lng": -90.1201956
