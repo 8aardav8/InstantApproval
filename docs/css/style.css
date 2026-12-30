@@ -1588,6 +1588,7 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 
 /* After-showing page (2026-12-30): one-tap answers, big and simple */
 .showing-content { max-height: calc(100vh - 40px); overflow-y: auto; }
+.showing-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin: 0 0 12px; display: block; }
 .showing-reserve-btn { width: 100%; margin: 4px 0 8px; }
 .showing-sub { margin: 18px 0 8px; font-size: 15px; color: var(--navy); }
 .showing-q { margin: 0 0 12px; }

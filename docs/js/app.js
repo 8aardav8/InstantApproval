@@ -1388,7 +1388,9 @@ async function openShowingFeedback(token) {
   const street = escapeHtml(String(data.address).split(",")[0]);
   const canReserve = listing && listing.status === "Available";
   const answers = Object.assign({}, data.answers || {});
-  box.innerHTML = `<h3 class="reserve-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
+  // Street View of the home at the top, to jog their memory (Aaron 2026-12-30: "does it load a street view image to jog their memory?").
+  box.innerHTML = `<img class="showing-photo" src="${streetViewUrl(data.address, 640, 360)}" onerror="this.onerror=null;this.src=NO_PHOTO_IMG" alt="${escapeHtml(data.address)}">
+    <h3 class="reserve-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
     ${canReserve ? `<p class="reserve-message">If ${street} felt like home, reserve it before someone else does.</p>
     <button type="button" class="btn-primary btn-big btn-reserve showing-reserve-btn">Reserve This Home</button>`
       : `<p class="reserve-message">${street} is no longer available, but your feedback helps us find you the right one.</p>`}

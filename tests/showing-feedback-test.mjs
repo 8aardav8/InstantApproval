@@ -105,6 +105,7 @@ const APP = readFileSync(new URL('../docs/js/app.js', import.meta.url), 'utf8'),
 eq('the site opens #showing/<token> links', /#showing\\\/\(\[A-Za-z0-9_-\]\{10,40\}\)\$/.test(APP) && APP.includes('openShowingFeedback(showingMatch[1])'), true);
 const z = (sel) => Number((new RegExp(sel.replace(/[.#]/g, (m) => '\\' + m) + ' \\{[^}]*?z-index: (\\d+)').exec(CSS) || [])[1]);
 eq('the feedback card is above the sign-in screen', z('#showing-overlay') > z('.login-gate'), true);
+eq('the card shows a Street View photo of the home', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('class="showing-photo" src="${streetViewUrl(data.address'), true);
 eq('the page uses no helper that only exists inside the property page', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('ICON_KEY'), false);
 console.log(`\n${fail ? `${fail} failed` : 'all passed'}`);
 process.exit(fail ? 1 : 0);
