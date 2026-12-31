@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:37:28.788739+00:00",
+  "generatedAt": "2026-12-31T00:41:00.052761+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -9893,16 +9893,16 @@
     {
       "id": "2550-east-main-street-decatur-il-62521",
       "address": "2550 East Main Street Decatur, IL 62521",
-      "onMarketDate": "6/24/2026",
-      "lastUpdate": "11/23/2026",
+      "onMarketDate": "12/29/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
       "monthly": "$850",
-      "picsLink": "https://drive.google.com/drive/folders/1_5AxhhViBmAKYZhCIHIi-0q8GCDFGR_D?usp=sharing",
+      "picsLink": "https://drive.google.com/drive/folders/1Fjla6mQKFSZNc_HouJpckyZLJ6t_uleb?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "950",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 39.8430331,
       "lng": -88.9175288
@@ -12837,7 +12837,7 @@
       "id": "222-manning-ave-saint-louis-mo-63135",
       "address": "222 Manning Ave, Saint Louis, MO 63135",
       "onMarketDate": "5/2/2026",
-      "lastUpdate": "12/7/2026",
+      "lastUpdate": "12/29/2026",
       "area": "MO - St. Louis",
       "down": "$3,000",
       "monthly": "$1,075",
