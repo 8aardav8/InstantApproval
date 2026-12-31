@@ -225,6 +225,46 @@ export function buildInvoices({ locationId, customerId, buyer, listing, downCent
   };
   return out;
 }
+// One invoice for the whole upfront amount (Aaron 2026-12-31: "We can create
+// a single invoice ... for the amount of the full down payment, but there will
+// be the option that they can pay a smaller amount towards it"; his pick "Yes,
+// switch to one"). Square's API can't switch on Partial payments (developer
+// forum, "API Invoice missing Allow Partial Payment"), so it stays a draft and
+// Aaron switches it on, with goods and services, before he sends it. Due 7 days
+// out; moveBalanceDueSafely moves it to 7 days after the deposit once paid.
+export function buildOneInvoice({ locationId, customerId, buyer, listing, downCents, terms, isIL = false, now = Date.now(), timeZone }) {
+  const first = (buyer.name || "").trim().split(/\s+/)[0];
+  const dep = fmtMoney(terms.deposit), rest = fmtMoney(terms.remaining), all = fmtMoney(downCents);
+  const today = invoiceDate(0, now, timeZone), due = invoiceDate(7, now, timeZone);
+  const message = [
+    `Hi${first ? " " + first : ""},`, "", `Here's how to reserve ${street(listing.address)}:`, "",
+    `1. Pay the ${dep} deposit now to hold the home. When you pay, choose to pay part of this invoice and enter ${dep}. (You can also pay the full ${all} now.) As soon as it's received, we take the home off the market for you.`,
+    "Your full closing packet will be ready to review the day after payment.", "",
+    `2. Pay the ${rest} balance on this same invoice within 7 days of paying your deposit.`, "",
+    `3. Once the full ${all} is received, we can close and the home is yours.`, "",
+    "Good to know:", "", isIL
+      ? `- You can get the ${dep} deposit back if you ask in writing within 3 business days after you pay it. After that, it's only refundable if someone else paid for this home first or we can't sell it to you.`
+      : `- The ${dep} deposit is not refundable, unless someone else paid for this home first or we can't sell it to you.`, "",
+    `- If the balance isn't paid within 7 days of your deposit, the home goes back on the market and the deposit is kept.`, "",
+    "- The home is sold as-is.",
+  ];
+  return {
+    location_id: locationId, primary_recipient: { customer_id: customerId },
+    title: `${buyer.name ? buyer.name + " - " : ""}${listing.address} - Upfront amount`.slice(0, 255),
+    description: message.join("\n").slice(0, 65000),
+    // Before the deposit these say "not reserved yet"; moveBalanceDueSafely rewrites the unsent ones to "reserved" once it's paid.
+    payment_requests: [{ request_type: "BALANCE", due_date: due, tipping_enabled: false, reminders: [-6, -3, 0, 1, 3].map((d) => ({ relative_scheduled_days: d, message: reminderBefore(listing.address, terms.deposit) })) }],
+    delivery_method: "EMAIL",
+    sale_or_service_date: today,
+    store_payment_method_enabled: true,
+    // Bank transfer stays off: Square doesn't allow partial payments with it on.
+    accepted_payment_methods: { card: true, cash_app_pay: true, bank_account: false, square_gift_card: false, buy_now_pay_later: false },
+  };
+}
+export const ONE_INVOICE_LINE = (address) => `Upfront amount: ${address}`;
+// What Aaron does before tapping Send (said in the FILLING alert and the 2-hour draft reminder).
+export const BEFORE_SEND = `Before you tap Send, switch on "Partial payments" and "Goods and services confirmation".`;
+
 // The Square Deposits "Invoice ID" cell: "deposit:ID balance:ID full:ID" since
 // 2026-12-30; rows from before hold one invoice id (deposit + balance schedule).
 export function invoiceIdsCell(ids) { return INVOICE_KINDS.map((k) => `${k}:${ids[k]}`).join(" "); }
@@ -627,6 +667,48 @@ export function createReserve(deps) {
   }
 
   function autoSend(env) { return env.RESERVE_AUTO_SEND === "true"; }
+
+  // A sample one-invoice draft for Aaron to open in Square (2026-12-31: "create
+  // an invoice for me to actually open up in Square ... verify that I can switch
+  // on partial payments and goods and services"). Started by a builder writing
+  // KV reserve_sample_request = {"address": "...", "down": 300000}; the next
+  // 5-minute run takes the key first (so it runs once), makes the draft to
+  // "Sample Buyer (preview)" (no email or phone, so nothing can reach anyone),
+  // and posts to FILLING. The result is kept in KV reserve_sample_last.
+  async function runSampleRequest(env) {
+    if (!env.BUYERS_KV) return null;
+    const raw = await env.BUYERS_KV.get("reserve_sample_request");
+    if (!raw) return null;
+    await env.BUYERS_KV.delete("reserve_sample_request");
+    let result;
+    try {
+      const req = JSON.parse(raw);
+      const downCents = Math.round(Number(req.down));
+      if (!req.address || !(downCents > 0)) throw new Error("needs address and down (cents)");
+      const isIL = /,\s*IL\b|\bIL\s+\d{5}/i.test(req.address);
+      const terms = reserveTerms({ address: req.address, downCents, isIL });
+      const customer = (await squareOnce(env, "/v2/customers", { idempotency_key: await stableKey("sample-customer", raw), given_name: "Sample", family_name: "Buyer (preview)", note: "Made for Aaron to preview the one-invoice Reserve draft. Safe to delete." })).customer;
+      const timeZone = await locationTimeZone(env);
+      const body = buildOneInvoice({ locationId: env.SQUARE_LOCATION_ID, customerId: customer.id, buyer: { name: "Sample Buyer (preview)" }, listing: { address: req.address }, downCents, terms, isIL, timeZone });
+      const orderBody = { location_id: env.SQUARE_LOCATION_ID, customer_id: customer.id, line_items: [{ name: ONE_INVOICE_LINE(req.address).slice(0, 512), quantity: "1", base_price_money: { amount: downCents, currency: "USD" } }] };
+      const order = await squareOnce(env, "/v2/orders", { idempotency_key: await stableKey("sample-order", raw), order: orderBody });
+      let inv, note = "";
+      try { inv = (await squareOnce(env, "/v2/invoices", { idempotency_key: await stableKey("sample-invoice", raw), invoice: { ...body, order_id: order.order.id } })).invoice; }
+      catch (e) {
+        // Square may want an email for an emailed invoice even as a draft; the sample has none on purpose.
+        inv = (await squareOnce(env, "/v2/invoices", { idempotency_key: await stableKey("sample-invoice-manual", raw), invoice: { ...body, delivery_method: "SHARE_MANUALLY", order_id: order.order.id } })).invoice;
+        note = ` (set to "share manually", because Square wouldn't make an emailed one without an email: ${String(e).slice(0, 150)})`;
+      }
+      try { await attachStreetView(env, inv.id, req.address); } catch (e) { note += ` Photo not added: ${String(e).slice(0, 120)}`; }
+      result = { ok: true, invoiceId: inv.id, customerId: customer.id, note };
+      await telegram(env, `🧾 Sample Reserve invoice (preview only, nobody is billed): a draft for ${fmtMoney(downCents)} on ${req.address}, to "Sample Buyer (preview)".${note}\nOpen it in Square → Invoices → Drafts. ${BEFORE_SEND} Then delete the draft (and the Sample Buyer customer) without sending.\n${SQUARE_INVOICES_URL}`);
+    } catch (e) {
+      result = { ok: false, error: String(e).slice(0, 500) };
+      await telegram(env, `⚠️ Sample Reserve invoice FAILED: ${result.error}`);
+    }
+    await env.BUYERS_KV.put("reserve_sample_last", JSON.stringify({ at: new Date().toISOString(), ...result }), { expirationTtl: 30 * 86400 });
+    return result;
+  }
 
   async function findOrCreateCustomer(env, buyer) {
     const found = await square(env, "POST", "/v2/customers/search", { query: { filter: { phone_number: { exact: buyer.phone } } }, limit: 1 });
@@ -1076,5 +1158,5 @@ export function createReserve(deps) {
     return jsonResponse({ ok: true });
   }
 
-  return { handleStatus, handleCheck, handleRequest, handleWebhook, addShownOnComplete, runHealthCheck, runDeclineCheck, handleClientError };
+  return { handleStatus, handleCheck, handleRequest, handleWebhook, addShownOnComplete, runHealthCheck, runDeclineCheck, handleClientError, runSampleRequest };
 }

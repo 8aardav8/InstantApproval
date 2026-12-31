@@ -5,7 +5,7 @@
 import { generateKeyPairSync, createHmac } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import worker from '../admin/worker.js';
-import { HEALTH_COLUMNS, street, parseMoneyCents, listingState, hasToured, reserveTerms, buildInvoices, parseInvoiceIds, invoiceIdsCell, declineWords, SQUARE_INVOICES_URL, invoiceDate, agreementTemplateFor, addBusinessDays, agreementPlaceholders, AGREEMENT_TEMPLATE, SELLER_EMAIL_PLACEHOLDER, MSG, RESERVE_GIDS } from '../admin/reserve.js';
+import { HEALTH_COLUMNS, street, parseMoneyCents, listingState, hasToured, reserveTerms, buildInvoices, buildOneInvoice, BEFORE_SEND, parseInvoiceIds, invoiceIdsCell, declineWords, SQUARE_INVOICES_URL, invoiceDate, agreementTemplateFor, addBusinessDays, agreementPlaceholders, AGREEMENT_TEMPLATE, SELLER_EMAIL_PLACEHOLDER, MSG, RESERVE_GIDS } from '../admin/reserve.js';
 
 let fail = 0;
 const eq = (name, got, want) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${ok ? '' : `: got ${JSON.stringify(got)}, want ${JSON.stringify(want)}`}`); };
@@ -500,7 +500,7 @@ const balReq = (paid, due = '2099-01-01') => [{ uid: 'DEP', request_type: 'DEPOS
   const calls = []; const fake = { ...worker.__reserveForTests };
   globalThis.fetch = world().fetch; const pend = [];
   await worker.scheduled({ scheduledTime: Date.parse('2026-11-14T18:05:00Z') }, PROD, { waitUntil: (p) => pend.push(p) }); await Promise.all(pend);
-  eq('cron at :05: only the decline check runs (no Reserve check message, no health record)', pend.length, 1); }
+  eq('cron at :05: only the decline check and the (idle) sample-invoice check run, no health check', [pend.length, (await Promise.all(pend)).includes(null)], [2, true]); }
 eq('no group id: the hourly check reports the missing setting', (await health(world(), { ...PROD, FILLING_TELEGRAM_CHAT_ID: '' }, { daily: false })).problems.some((x) => x.includes('FILLING_TELEGRAM_CHAT_ID')), true);
 { const w = world({ metaDrop: 'iah.prop.down' }); const r = await call(w, '/reserve-check', { listingId: LID });
   eq('Sheet failure on a buyer\'s check -> call-us message AND Aaron told', [r.data.message, w.telegrams.some((x) => x.includes('Reserve button FAILED'))], [MSG.needsCall, true]); }
@@ -516,6 +516,34 @@ eq('no group id: the hourly check reports the missing setting', (await health(wo
   const w2 = world(); globalThis.fetch = w2.fetch; const p2 = [];
   await worker.scheduled({ scheduledTime: Date.parse('2026-11-14T18:00:00Z') }, PROD, { waitUntil: (p) => p2.push(p) }); await Promise.all(p2);
   eq('cron: 15:00 UTC run sends the morning line, others stay quiet', [w.telegrams.length, w2.telegrams.length], [1, 0]); }
+
+// ---------- one invoice for the whole upfront amount (Aaron 2026-12-31, "Yes, switch to one") ----------
+{ const terms = reserveTerms({ address: A, downCents: 300000, isIL: true }); const now = Date.parse('2026-12-31T18:00:00Z');
+  const inv = buildOneInvoice({ locationId: 'LOC1', customerId: 'C', buyer: { name: 'Pat Example' }, listing: { address: A }, downCents: 300000, terms, isIL: true, now, timeZone: 'America/Chicago' });
+  eq('one invoice: a single payment request for the whole amount, due 7 days out', [inv.payment_requests.length, inv.payment_requests[0].request_type, inv.payment_requests[0].due_date], [1, 'BALANCE', '2027-01-07']);
+  eq('one invoice: bank transfer off (Square blocks partial payments with it on), card + Cash App', JSON.stringify(inv.accepted_payment_methods), JSON.stringify({ card: true, cash_app_pay: true, bank_account: false, square_gift_card: false, buy_now_pay_later: false }));
+  eq('one invoice: message says how to pay only the deposit, on this same invoice', [inv.description.includes('choose to pay part of this invoice and enter $1,500'), inv.description.includes('$1,500 balance on this same invoice within 7 days'), inv.description.includes('full $3,000')], [true, true, true]);
+  eq('one invoice: IL refund line; no mention of a separate invoice', [inv.description.includes('3 business days'), /separate invoice/.test(inv.description)], [true, false]);
+  eq('one invoice: "not reserved yet" reminders, 5 of them (rewritten once the deposit is in)', [inv.payment_requests[0].reminders.length, inv.payment_requests[0].reminders.every((r) => r.message.includes('not reserved yet') && r.message.includes('$1,500'))], [5, true]);
+  eq('one invoice: titled Upfront amount', inv.title, `Pat Example - ${A} - Upfront amount`);
+  eq('before-send line names both switches', [BEFORE_SEND.includes('Partial payments'), BEFORE_SEND.includes('Goods and services')], [true, true]); }
+
+// ---------- the sample draft for Aaron (runs once from a KV request) ----------
+{ const w = world(); globalThis.fetch = w.fetch;
+  const kv = new Map(); const KV = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); }, delete: async (k) => { kv.delete(k); } };
+  const env = { ...PROD, BUYERS_KV: KV };
+  eq('sample: nothing asked -> nothing made', [await worker.__reserveForTests.runSampleRequest(env), w.square.length], [null, 0]);
+  kv.set('reserve_sample_request', JSON.stringify({ address: A, down: 300000 }));
+  const r = await worker.__reserveForTests.runSampleRequest(env);
+  const inv = w.invoices[r.invoiceId];
+  eq('sample: one draft for the whole amount, never published', [r.ok, w.orders.length, w.orders[0].line_items[0].base_price_money.amount, Object.keys(w.invoices).length, Object.keys(w.published).length], [true, 1, 300000, 1, 0]);
+  eq('sample: to "Sample Buyer (preview)", one payment request', [inv.title.startsWith('Sample Buyer (preview) - '), inv.payment_requests.length], [true, 1]);
+  eq('sample: request taken first, so it runs once; result kept', [kv.has('reserve_sample_request'), JSON.parse(kv.get('reserve_sample_last')).invoiceId], [false, r.invoiceId]);
+  eq('sample: FILLING told to switch on both and delete it after', w.telegrams.some((x) => x.includes('Sample Reserve invoice') && x.includes(BEFORE_SEND) && x.includes('delete the draft')), true);
+  eq('sample: a second run does nothing', [await worker.__reserveForTests.runSampleRequest(env), Object.keys(w.invoices).length], [null, 1]);
+  kv.set('reserve_sample_request', '{"address":""}');
+  const bad = await worker.__reserveForTests.runSampleRequest(env);
+  eq('sample: a bad request fails loudly, makes nothing', [bad.ok, Object.keys(w.invoices).length, w.telegrams.some((x) => x.includes('Sample Reserve invoice FAILED'))], [false, 1, true]); }
 
 console.log(`\n${fail} failed`);
 process.exit(fail ? 1 : 0);

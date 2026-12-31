@@ -6827,6 +6827,8 @@ export default {
   // run (9am Central) also sends the "all good" line and the daily-only checks.
   async scheduled(event, env, ctx) {
     await ensureLayout(env);
+    // A sample Reserve invoice, only when a builder left the request in KV (reserve.js runSampleRequest).
+    ctx.waitUntil(reserve.runSampleRequest(env).catch((e) => console.error("sample invoice failed:", String(e).slice(0, 300))));
     // Between the hourly checks: only the declined-card check on recent reservations (Aaron 2026-12-30).
     if (new Date(event.scheduledTime).getUTCMinutes() !== 0) {
       ctx.waitUntil(reserve.runDeclineCheck(env, { now: event.scheduledTime }).catch((e) => console.error("decline check failed:", String(e).slice(0, 300))));
