@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2026-12-31T00:49:22.884968+00:00",
+  "generatedAt": "2026-12-31T00:50:11.308072+00:00",
   "listings": [
+    {
+      "id": "3217-kemp-dr-saint-louis-mo-63121",
+      "address": "3217 Kemp Dr, Saint Louis, MO 63121",
+      "onMarketDate": "12/30/2026",
+      "lastUpdate": "12/30/2026",
+      "area": "MO - St. Louis",
+      "down": "",
+      "monthly": "",
+      "picsLink": "https://drive.google.com/drive/u/0/folders/1azdYgyPr902uc84sPPQInNpHgYDTU-dj",
+      "beds": "",
+      "baths": "",
+      "sqft": "",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.694617,
+      "lng": -90.2886075
+    },
     {
       "id": "200-e-garrison-street-dorchester-il-62033",
       "address": "200 E Garrison Street, Dorchester, IL 62033",
