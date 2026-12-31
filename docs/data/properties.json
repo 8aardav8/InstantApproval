@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:39:02.536737+00:00",
+  "generatedAt": "2026-12-31T23:39:46.703497+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -10118,7 +10118,7 @@
       "id": "1286-e-vanderhoof-st-decatur-il-62521",
       "address": "1286 E Vanderhoof St., Decatur, IL, 62521",
       "onMarketDate": "6/22/2026",
-      "lastUpdate": "10/28/2026",
+      "lastUpdate": "12/31/2026",
       "area": "IL - Decatur",
       "down": "$1,800",
       "monthly": "$750",
@@ -10126,7 +10126,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "871",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.829897,
       "lng": -88.93851599999999
