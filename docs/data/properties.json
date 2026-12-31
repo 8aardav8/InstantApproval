@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:54:23.198987+00:00",
+  "generatedAt": "2026-12-31T00:55:31.420209+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -1134,7 +1134,7 @@
       "id": "422-w-thomas-st-danville-va-24-540",
       "address": "422 W Thomas St Danville VA 24,540",
       "onMarketDate": "12/4/2026",
-      "lastUpdate": "12/13/2026",
+      "lastUpdate": "12/30/2026",
       "area": "Virginia",
       "down": "$2,500",
       "monthly": "$1,250",
@@ -1142,7 +1142,7 @@
       "beds": "2",
       "baths": "2",
       "sqft": "1394",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 36.5990949,
       "lng": -79.389952
@@ -2399,7 +2399,7 @@
       "id": "825-w-elm-street-decatur-il-62-522",
       "address": "825 W Elm Street Decatur IL 62,522",
       "onMarketDate": "10/27/2026",
-      "lastUpdate": "12/22/2026",
+      "lastUpdate": "12/30/2026",
       "area": "IL - Decatur",
       "down": "$3,000",
       "monthly": "$995",
@@ -2407,7 +2407,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "936",
-      "status": "Sold",
+      "status": "Pending",
       "livability": 0,
       "lat": 39.8515167,
       "lng": -88.9666599
@@ -35281,7 +35281,7 @@
       "id": "1915-high-st-portsmouth-va-23704",
       "address": "1915 High St, Portsmouth, VA 23704",
       "onMarketDate": "12/29/2026",
-      "lastUpdate": "12/29/2026",
+      "lastUpdate": "12/30/2026",
       "area": "Virginia",
       "down": "$6,000",
       "monthly": "$1,975",
@@ -35289,7 +35289,7 @@
       "beds": "4",
       "baths": "2",
       "sqft": "1612",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "priceReducedOn": "2026-12-30",
       "lat": 36.8346135,
