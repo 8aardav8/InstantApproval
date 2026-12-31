@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:47:28.652930+00:00",
+  "generatedAt": "2026-12-31T00:47:56.386164+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-il-62033",
@@ -35262,17 +35262,18 @@
     {
       "id": "1915-high-st-portsmouth-va-23704",
       "address": "1915 High St, Portsmouth, VA 23704",
-      "onMarketDate": "",
-      "lastUpdate": "",
+      "onMarketDate": "12/29/2026",
+      "lastUpdate": "12/29/2026",
       "area": "Virginia",
-      "down": "$8,000",
-      "monthly": "$2,175",
+      "down": "$6,000",
+      "monthly": "$1,975",
       "picsLink": "https://drive.google.com/drive/folders/11QpjqB3EfabCUwAuFMnUv1KlYl28LeiI",
       "beds": "",
       "baths": "",
       "sqft": "",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-30",
       "lat": 36.8346135,
       "lng": -76.32333
     },
