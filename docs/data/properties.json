@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:50:11.308072+00:00",
+  "generatedAt": "2026-12-31T00:50:34.453410+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -7,11 +7,11 @@
       "onMarketDate": "12/30/2026",
       "lastUpdate": "12/30/2026",
       "area": "MO - St. Louis",
-      "down": "",
-      "monthly": "",
+      "down": "$4,000",
+      "monthly": "$1,095",
       "picsLink": "https://drive.google.com/drive/u/0/folders/1azdYgyPr902uc84sPPQInNpHgYDTU-dj",
-      "beds": "",
-      "baths": "",
+      "beds": "2",
+      "baths": "1",
       "sqft": "",
       "status": "Available",
       "livability": 0,
