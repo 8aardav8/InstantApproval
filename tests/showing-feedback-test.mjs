@@ -124,6 +124,8 @@ const SW = readFileSync(new URL('../docs/sw.js', import.meta.url), 'utf8');
 eq('the offline helper asks for fresh site files every time', /fetch\(event\.request, \{ cache: "no-cache" \}\)/.test(SW), true);
 eq('the Pull to refresh banner shows above the card', z('.pull-refresh-indicator') > z('#showing-overlay'), true);
 eq('pull-to-refresh works on the card, and keeps its link', APP.includes('closest("#showing-overlay")') && /!\/\^#showing\\\/\/\.test\(location\.hash\)/.test(APP), true);
+eq('heading in Aaron\'s words, centered (2026-12-30)', [APP.includes('Not the one? Help us help you with 30 seconds of feedback'), /\.showing-sub \{[^}]*text-align: center/.test(CSS)], [true, true]);
+eq('the card fills the phone (no wide black border)', /\.showing-content \{[^}]*width: 100% !important/.test(CSS) && /#showing-overlay \{ padding: 4px; \}/.test(CSS), true);
 eq('the page uses no helper that only exists inside the property page', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('ICON_KEY'), false);
 console.log(`\n${fail ? `${fail} failed` : 'all passed'}`);
 process.exit(fail ? 1 : 0);

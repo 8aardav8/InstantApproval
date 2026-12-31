@@ -1411,7 +1411,7 @@ async function openShowingFeedback(token) {
     <div><h3 class="reserve-title showing-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
     <p class="showing-lead">${canReserve ? `Felt like home? Reserve ${street} before someone else does.` : `${street} is no longer available, but your feedback helps us find you the right one.`}</p></div></div>
     ${canReserve ? `<button type="button" class="btn-primary btn-reserve showing-reserve-btn">Reserve This Home</button>` : ""}
-    <h4 class="showing-sub">Not the one? 30 seconds of feedback</h4>
+    <h4 class="showing-sub">Not the one? Help us help you with 30 seconds of feedback</h4>
     <div class="showing-questions">${data.questions.map((q) => `<div class="showing-q" data-q="${q.id}"><div class="showing-ask">${escapeHtml(showingAsk(q, listing))}</div><div class="showing-choices">${q.choices.map((c) => `<button type="button" class="showing-choice${answers[q.id] === c ? " picked" : ""}" data-v="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}</div></div>`).join("")}
     <textarea class="showing-comment" maxlength="${data.commentMax || 500}" rows="1" placeholder="Anything else? (optional)">${escapeHtml(answers.comment || "")}</textarea></div>
     <p class="showing-status"></p>

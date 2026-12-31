@@ -1586,25 +1586,27 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 #view-detail .detail-photo { display: block; }
 .similar-homes { margin: 22px 0 8px; }
 
-/* After-showing page (2026-12-30): fits one phone screen, questions bold and easy to skim */
-.showing-content { position: relative; padding: 12px !important; max-height: calc(100dvh - 16px) !important; overflow-y: auto; }
-.showing-head { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
-.showing-photo { width: 96px; height: 72px; flex: none; object-fit: cover; border-radius: 8px; display: block; }
-.showing-title { margin: 0 0 2px !important; font-size: 16px !important; }
-.showing-lead { margin: 0; font-size: 13px; line-height: 1.35; }
-.showing-reserve-btn { width: 100%; margin: 0 0 4px; padding: 11px 12px; font-size: 16px; font-weight: 700; }
-.showing-sub { margin: 8px 0 6px; font-size: 14px; color: var(--navy); }
-.showing-q { margin: 0 0 6px; }
-.showing-ask { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #1a2b4a; }
-.showing-choices { display: flex; flex-wrap: wrap; gap: 4px; }
-.showing-choice { padding: 5px 9px; border-radius: 16px; border: 1px solid #c9d3e0; background: #fff; color: #1a2b4a; font-size: 13.5px; cursor: pointer; }
+/* After-showing page (2026-12-30): fills the phone screen with no scrolling, questions bold and easy to skim (Aaron:
+   "make the questions written in bold font", "fit in one phone screen", then "it could be bigger on the screen ... a lot of
+   black space all around it"). Sizes grow with the screen height (vh), so a taller phone gets bigger text, not empty space. */
+#showing-overlay { padding: 4px; }
+.showing-content { position: relative; box-sizing: border-box; width: 100% !important; max-width: 560px !important; padding: clamp(10px, 1.67vh, 18px) !important; max-height: calc(100dvh - 8px) !important; overflow-y: auto; }
+.showing-head { display: flex; gap: 10px; align-items: center; margin: 0 0 clamp(6px, 1.12vh, 12px); }
+.showing-photo { width: clamp(90px, 13.95vh, 140px); aspect-ratio: 4 / 3; height: auto; flex: none; object-fit: cover; border-radius: 8px; display: block; }
+.showing-title { margin: 0 0 2px !important; font-size: clamp(16px, 2.42vh, 22px) !important; padding-right: 34px; }
+.showing-lead { margin: 0; padding-right: 30px; font-size: clamp(13px, 1.86vh, 17px); line-height: 1.35; }
+.showing-reserve-btn { width: 100%; margin: 0 0 4px; padding: clamp(10px, 1.58vh, 15px) 12px; font-size: clamp(16px, 2.33vh, 20px); font-weight: 700; }
+.showing-sub { margin: clamp(6px, 1.12vh, 12px) 0 clamp(6px, 0.93vh, 10px); font-size: clamp(15px, 2.19vh, 19px); color: var(--navy); text-align: center; line-height: 1.25; text-wrap: balance; }
+.showing-q { margin: 0 0 clamp(5px, 0.88vh, 10px); }
+.showing-ask { font-size: clamp(14px, 2vh, 18px); font-weight: 700; margin-bottom: 4px; color: #1a2b4a; }
+.showing-choices { display: flex; flex-wrap: wrap; gap: 5px; }
+.showing-choice { padding: clamp(5px, 0.74vh, 8px) clamp(9px, 1.49vh, 14px); border-radius: 18px; border: 1px solid #c9d3e0; background: #fff; color: #1a2b4a; font-size: clamp(13.5px, 1.91vh, 17px); cursor: pointer; }
 .showing-choice.picked { background: var(--navy); border-color: var(--navy); color: #fff; }
-.showing-comment { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid #c9d3e0; resize: vertical; }
+.showing-comment { width: 100%; box-sizing: border-box; font-family: inherit; font-size: clamp(14px, 1.95vh, 17px); padding: 6px 8px; border-radius: 8px; border: 1px solid #c9d3e0; resize: vertical; }
 .showing-status { margin: 4px 0 0; font-size: 13px; }
 .showing-status:empty { display: none; }
-.showing-actions { display: flex; gap: 8px; margin-top: 8px; }
-.showing-actions button { flex: 1; margin: 0; }
+.showing-actions { display: flex; gap: 8px; margin-top: clamp(6px, 1.12vh, 12px); }
+.showing-actions button { flex: 1; margin: 0; font-size: clamp(15px, 2.14vh, 19px); padding: clamp(9px, 1.4vh, 14px); }
 .showing-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(26,43,74,0.85); color: #fff; font-size: 28px; line-height: 40px; padding: 0; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
-.showing-title { padding-right: 34px; }
 /* Above the sign-in screen (z 1000): the feedback needs no sign-in, the link itself names the showing. Reserve still signs them in. */
 #showing-overlay { z-index: 1100; }
