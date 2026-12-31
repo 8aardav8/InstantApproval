@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T23:39:46.703497+00:00",
+  "generatedAt": "2026-12-31T23:40:22.737143+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -1649,7 +1649,7 @@
       "id": "2-riverside-ct-toledo-oh-43-611",
       "address": "2 Riverside Ct Toledo OH 43,611",
       "onMarketDate": "11/16/2026",
-      "lastUpdate": "11/16/2026",
+      "lastUpdate": "12/31/2026",
       "area": "OH",
       "down": "$3,000",
       "monthly": "$949",
@@ -1657,7 +1657,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "574",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "lat": 41.6710119,
       "lng": -83.5070854
