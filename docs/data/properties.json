@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:41:00.052761+00:00",
+  "generatedAt": "2026-12-31T00:41:32.453104+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -9897,13 +9897,14 @@
       "lastUpdate": "12/29/2026",
       "area": "IL - Decatur",
       "down": "$2,000",
-      "monthly": "$850",
+      "monthly": "$820",
       "picsLink": "https://drive.google.com/drive/folders/1Fjla6mQKFSZNc_HouJpckyZLJ6t_uleb?usp=sharing",
       "beds": "2",
       "baths": "1",
       "sqft": "950",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-30",
       "lat": 39.8430331,
       "lng": -88.9175288
     },
