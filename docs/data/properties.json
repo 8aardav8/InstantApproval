@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:42:46.641523+00:00",
+  "generatedAt": "2026-12-31T00:43:43.328070+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -1973,16 +1973,17 @@
       "id": "1815-w-butler-st-peoria-il-61605",
       "address": "1815 W Butler St Peoria IL 61605",
       "onMarketDate": "11/6/2026",
-      "lastUpdate": "11/6/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - Peoria",
-      "down": "$1,500",
-      "monthly": "$850",
+      "down": "$1,250",
+      "monthly": "$800",
       "picsLink": "https://drive.google.com/drive/folders/1kLE9dMKcJ8CReLPBjEBulhr_E8RrtscW",
       "beds": "2",
       "baths": "1",
       "sqft": "819",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-30",
       "lat": 40.6842623,
       "lng": -89.62137969999999
     },
