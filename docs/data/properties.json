@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:41:32.453104+00:00",
+  "generatedAt": "2026-12-31T00:42:46.641523+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -336,7 +336,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "704",
-      "status": "Available",
+      "status": "Pending",
       "livability": 0,
       "priceReducedOn": "2026-12-29",
       "lat": 43.0595966,
@@ -12005,16 +12005,17 @@
       "id": "1665-n-union-st-decatur-il-62526",
       "address": "1665 N Union St, Decatur IL 62526",
       "onMarketDate": "11/9/2026",
-      "lastUpdate": "11/9/2026",
+      "lastUpdate": "12/29/2026",
       "area": "IL - Decatur",
-      "down": "$2,500",
-      "monthly": "$895",
+      "down": "$2,000",
+      "monthly": "$875",
       "picsLink": "https://drive.google.com/drive/folders/1yJyGv-ZcSP9iWwXoHEifnJ6QoZHdpB7F?usp=drive_link",
       "beds": "3",
       "baths": "1.5",
       "sqft": "700",
       "status": "Available",
       "livability": 0,
+      "priceReducedOn": "2026-12-30",
       "lat": 39.8593736,
       "lng": -88.9595222
     },
