@@ -9,14 +9,16 @@
 // One link per showing: https://instantapprovalhomes.com/#showing/<token>. The token is random and unguessable; KV
 // showing_fb:<token> holds { phone, name, address, date } for 120 days. The page shows the home, the green Reserve
 // button, and these questions (the page draws them from GET /showing-feedback, so this list is the only copy).
+// askAmount is used when the page knows the home's amount, filled in from it (Aaron 2026-12-30: "we know the amounts, we
+// could plug them into the question"); otherwise ask. Kept to one line each so the card fits one phone screen.
 
 export const SITE_URL = "https://instantapprovalhomes.com";
 export const FEEDBACK_TTL = 120 * 24 * 3600;
 
 export const FEEDBACK_QUESTIONS = [
   { id: "liked", ask: "Did you like the home?", seller: "Liked it", choices: ["Yes", "Maybe", "No"] },
-  { id: "down", ask: "Was the down payment fair for the home's condition?", seller: "Down payment for the condition", choices: ["Fair", "A bit high", "Too high"] },
-  { id: "monthly", ask: "Was the monthly payment fair for the condition?", seller: "Monthly payment for the condition", choices: ["Fair", "A bit high", "Too high"] },
+  { id: "down", ask: "Was the down payment fair for the condition?", askAmount: "Was {down} down fair for the condition?", seller: "Down payment for the condition", choices: ["Fair", "A bit high", "Too high"] },
+  { id: "monthly", ask: "Was the monthly payment fair for the condition?", askAmount: "Was {monthly} a month fair for the condition?", seller: "Monthly payment for the condition", choices: ["Fair", "A bit high", "Too high"] },
   { id: "condition", ask: "Was the condition what you expected?", seller: "Condition vs. what they expected", choices: ["Better", "As expected", "Worse"] },
   { id: "area", ask: "How was the neighborhood?", seller: "Neighborhood", choices: ["Good", "OK", "Not for me"] },
   { id: "size", ask: "Did the size and layout fit you?", seller: "Size and layout", choices: ["Fits", "Too small", "Too big"] },
@@ -78,7 +80,7 @@ export async function handleShowingFeedback(request, env, { json, alert }) {
   const first = String(showing.name || "").trim().split(/\s+/)[0] || "";
   if (request.method !== "POST") {
     const prev = JSON.parse((await env.BUYERS_KV.get(`showing_fb_ans:${t}`)) || "null");
-    return json({ ok: true, address: showing.address, firstName: first, questions: FEEDBACK_QUESTIONS.map(({ id, ask, choices }) => ({ id, ask, choices })), commentMax: COMMENT_MAX, answers: prev ? prev.answers : null });
+    return json({ ok: true, address: showing.address, firstName: first, questions: FEEDBACK_QUESTIONS.map(({ id, ask, askAmount, choices }) => ({ id, ask, askAmount, choices })), commentMax: COMMENT_MAX, answers: prev ? prev.answers : null });
   }
   const answers = cleanAnswers(body.answers);
   if (!answers) return json({ ok: false, message: "Tap at least one answer first." }, 400);

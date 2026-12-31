@@ -106,6 +106,19 @@ eq('the site opens #showing/<token> links', /#showing\\\/\(\[A-Za-z0-9_-\]\{10,4
 const z = (sel) => Number((new RegExp(sel.replace(/[.#]/g, (m) => '\\' + m) + ' \\{[^}]*?z-index: (\\d+)').exec(CSS) || [])[1]);
 eq('the feedback card is above the sign-in screen', z('#showing-overlay') > z('.login-gate'), true);
 eq('the card shows a Street View photo of the home', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('class="showing-photo" src="${streetViewUrl(data.address'), true);
+// The page's helpers, run on their own (vm), with fake homes.
+const grab = (name) => { const st = APP.indexOf(`function ${name}(`); let d = 0, i = APP.indexOf('{', st); for (; i < APP.length; i++) { if (APP[i] === '{') d++; else if (APP[i] === '}' && --d === 0) break; } return APP.slice(st, i + 1); };
+const { default: vm } = await import('node:vm');
+const ctx = { ALL_LISTINGS: [{ id: 'a', address: '12 Oak St, Dorchester, IL 62033', down: '$3,000', monthly: '$950' }, { id: 'b', address: '9 Elm Ave, Alton, IL 62002' }, { id: 'c', address: '9 Elm Ave, Belleville, IL 62220' }] };
+vm.createContext(ctx); vm.runInContext(`${grab('showingAsk')}\n${grab('showingListing')}`, ctx);
+const downQ = FEEDBACK_QUESTIONS.find((q) => q.id === 'down'), monQ = FEEDBACK_QUESTIONS.find((q) => q.id === 'monthly');
+eq('the money questions name the home\'s amounts (Aaron 2026-12-30)', [ctx.showingAsk(downQ, ctx.ALL_LISTINGS[0]), ctx.showingAsk(monQ, ctx.ALL_LISTINGS[0])], ['Was $3,000 down fair for the condition?', 'Was $950 a month fair for the condition?']);
+eq('…and read cleanly with no amount', ctx.showingAsk(downQ, null), 'Was the down payment fair for the condition?');
+eq('home found by exact address', ctx.showingListing('12 Oak St, Dorchester, IL 62033')?.id, 'a');
+eq('…or with a wrong state (the 12/30 preview hid the Reserve button)', ctx.showingListing('12 Oak St, Dorchester, IN 62033')?.id, 'a');
+eq('…two homes on one street: the ZIP decides', ctx.showingListing('9 Elm Ave, Belleville, MO 62220')?.id, 'c');
+eq('…two homes on one street and no ZIP match: no guess', ctx.showingListing('9 Elm Ave, Somewhere'), null);
+eq('the questions are bold, to skim', /\.showing-ask \{[^}]*font-weight: 700/.test(CSS), true);
 eq('the page uses no helper that only exists inside the property page', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('ICON_KEY'), false);
 console.log(`\n${fail ? `${fail} failed` : 'all passed'}`);
 process.exit(fail ? 1 : 0);

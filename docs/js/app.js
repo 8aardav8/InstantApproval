@@ -1365,12 +1365,27 @@ function reserveAuthHeaders() {
 // The link in the after-showing text (#showing/<token>) opens that home's page with a card on top: a big green Reserve
 // button and the 30-second feedback form, every answer one tap (Aaron 2026-12-30: "super simple to fill out in a couple
 // clicks"). The questions come from the server (admin/showing-feedback.js), so they live in one place.
+// "Was {down} down fair...?" -> "Was $3,000 down fair...?" with the home's own amount; without it, the plain question.
+function showingAsk(q, listing) {
+  const m = /\{(down|monthly)\}/.exec(q.askAmount || "");
+  return m && listing && listing[m[1]] ? q.askAmount.replace(m[0], listing[m[1]]) : q.ask;
+}
+function showingListing(address) {
+  const norm = (a) => String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const street = (a) => norm(String(a || "").split(",")[0]), zip = (a) => (String(a || "").match(/\b(\d{5})(?:-\d{4})?\s*$/) || [])[1] || "";
+  const exact = ALL_LISTINGS.find((l) => norm(l.address) === norm(address));
+  if (exact) return exact;
+  const sameStreet = ALL_LISTINGS.filter((l) => street(l.address) === street(address));
+  return sameStreet.find((l) => zip(l.address) && zip(l.address) === zip(address)) || (sameStreet.length === 1 ? sameStreet[0] : null);
+}
 async function openShowingFeedback(token) {
   let data;
   try { data = await (await fetch(`${ADMIN_API_URL}/showing-feedback?t=${encodeURIComponent(token)}`)).json(); }
   catch { data = { ok: false, message: "Couldn't reach the server. Please try again." }; }
   const norm = (a) => String(a || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const listing = data.ok ? ALL_LISTINGS.find((l) => norm(l.address) === norm(data.address)) : null;
+  // The home: the exact address, else the same street and ZIP, else the only home on that street (a preview with the
+  // wrong state hid the Reserve button, 2026-12-30; a small mismatch must never hide it).
+  const listing = data.ok ? showingListing(data.address) : null;
   if (listing) { showDetail(listing.id); history.replaceState(null, "", `#showing/${token}`); } // a reload keeps the form
   closeShowingFeedback();
   const overlay = document.createElement("div");
@@ -1389,17 +1404,18 @@ async function openShowingFeedback(token) {
   const canReserve = listing && listing.status === "Available";
   const answers = Object.assign({}, data.answers || {});
   // Street View of the home at the top, to jog their memory (Aaron 2026-12-30: "does it load a street view image to jog their memory?").
-  box.innerHTML = `<img class="showing-photo" src="${streetViewUrl(data.address, 640, 360)}" onerror="this.onerror=null;this.src=NO_PHOTO_IMG" alt="${escapeHtml(data.address)}">
-    <h3 class="reserve-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
-    ${canReserve ? `<p class="reserve-message">If ${street} felt like home, reserve it before someone else does.</p>
-    <button type="button" class="btn-primary btn-big btn-reserve showing-reserve-btn">Reserve This Home</button>`
-      : `<p class="reserve-message">${street} is no longer available, but your feedback helps us find you the right one.</p>`}
+  // Fits one phone screen with no scrolling, questions in bold (Aaron 2026-12-30: "make the questions written in bold font,
+  // just make it easy to skim" and "make the photo a little smaller so that the questions fit in one phone screen").
+  // A big X in the corner instead of a Close button, so it takes no height (Aaron 2026-12-30).
+  box.innerHTML = `<button type="button" class="showing-x" aria-label="Close" onclick="closeShowingFeedback()">&times;</button><div class="showing-head"><img class="showing-photo" src="${streetViewUrl(data.address, 240, 180)}" onerror="this.onerror=null;this.src=NO_PHOTO_IMG" alt="${escapeHtml(data.address)}">
+    <div><h3 class="reserve-title showing-title">${data.firstName ? `Thanks for coming, ${escapeHtml(data.firstName)}!` : "Thanks for coming!"}</h3>
+    <p class="showing-lead">${canReserve ? `Felt like home? Reserve ${street} before someone else does.` : `${street} is no longer available, but your feedback helps us find you the right one.`}</p></div></div>
+    ${canReserve ? `<button type="button" class="btn-primary btn-reserve showing-reserve-btn">Reserve This Home</button>` : ""}
     <h4 class="showing-sub">Not the one? 30 seconds of feedback</h4>
-    <div class="showing-questions">${data.questions.map((q) => `<div class="showing-q" data-q="${q.id}"><div class="showing-ask">${escapeHtml(q.ask)}</div><div class="showing-choices">${q.choices.map((c) => `<button type="button" class="showing-choice${answers[q.id] === c ? " picked" : ""}" data-v="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}</div></div>`).join("")}
-    <textarea class="showing-comment" maxlength="${data.commentMax || 500}" rows="2" placeholder="Anything else? (optional)">${escapeHtml(answers.comment || "")}</textarea></div>
-    <button type="button" class="btn-primary showing-send">${data.answers ? "Update my answers" : "Send"}</button>
-    <p class="showing-status reserve-message"></p>
-    <button type="button" class="btn-secondary showing-close" onclick="closeShowingFeedback()">${listing ? "See the home" : "Close"}</button>`;
+    <div class="showing-questions">${data.questions.map((q) => `<div class="showing-q" data-q="${q.id}"><div class="showing-ask">${escapeHtml(showingAsk(q, listing))}</div><div class="showing-choices">${q.choices.map((c) => `<button type="button" class="showing-choice${answers[q.id] === c ? " picked" : ""}" data-v="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}</div></div>`).join("")}
+    <textarea class="showing-comment" maxlength="${data.commentMax || 500}" rows="1" placeholder="Anything else? (optional)">${escapeHtml(answers.comment || "")}</textarea></div>
+    <p class="showing-status"></p>
+    <div class="showing-actions"><button type="button" class="btn-primary showing-send">${data.answers ? "Update answers" : "Send"}</button></div>`;
   const rb = box.querySelector(".showing-reserve-btn");
   if (rb) rb.addEventListener("click", () => { closeShowingFeedback(); openReserve(listing.id); });
   box.querySelectorAll(".showing-q").forEach((qEl) => qEl.addEventListener("click", (e) => {
@@ -1418,7 +1434,7 @@ async function openShowingFeedback(token) {
       const r = await (await fetch(`${ADMIN_API_URL}/showing-feedback`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ t: token, answers: payload }) })).json();
       if (!r.ok) throw new Error(r.message || "Something went wrong.");
       status.textContent = "Thank you! We'll use this to find you the right home.";
-      send.textContent = "Update my answers";
+      send.textContent = "Update answers";
     } catch (e) { status.textContent = `${e.message && !/fetch|load/i.test(e.message) ? e.message : "Couldn't send. Please try again."}`; }
     send.disabled = false;
   });

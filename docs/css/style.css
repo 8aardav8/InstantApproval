@@ -1586,18 +1586,25 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 #view-detail .detail-photo { display: block; }
 .similar-homes { margin: 22px 0 8px; }
 
-/* After-showing page (2026-12-30): one-tap answers, big and simple */
-.showing-content { max-height: calc(100vh - 40px); overflow-y: auto; }
-.showing-photo { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; margin: 0 0 12px; display: block; }
-.showing-reserve-btn { width: 100%; margin: 4px 0 8px; }
-.showing-sub { margin: 18px 0 8px; font-size: 15px; color: var(--navy); }
-.showing-q { margin: 0 0 12px; }
-.showing-ask { font-size: 14px; margin-bottom: 6px; }
-.showing-choices { display: flex; flex-wrap: wrap; gap: 6px; }
-.showing-choice { padding: 8px 12px; border-radius: 18px; border: 1px solid #c9d3e0; background: #fff; color: #1a2b4a; font-size: 14px; cursor: pointer; }
+/* After-showing page (2026-12-30): fits one phone screen, questions bold and easy to skim */
+.showing-content { position: relative; padding: 12px !important; max-height: calc(100dvh - 16px) !important; overflow-y: auto; }
+.showing-head { display: flex; gap: 10px; align-items: center; margin: 0 0 8px; }
+.showing-photo { width: 96px; height: 72px; flex: none; object-fit: cover; border-radius: 8px; display: block; }
+.showing-title { margin: 0 0 2px !important; font-size: 16px !important; }
+.showing-lead { margin: 0; font-size: 13px; line-height: 1.35; }
+.showing-reserve-btn { width: 100%; margin: 0 0 4px; padding: 11px 12px; font-size: 16px; font-weight: 700; }
+.showing-sub { margin: 8px 0 6px; font-size: 14px; color: var(--navy); }
+.showing-q { margin: 0 0 6px; }
+.showing-ask { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: #1a2b4a; }
+.showing-choices { display: flex; flex-wrap: wrap; gap: 4px; }
+.showing-choice { padding: 5px 9px; border-radius: 16px; border: 1px solid #c9d3e0; background: #fff; color: #1a2b4a; font-size: 13.5px; cursor: pointer; }
 .showing-choice.picked { background: var(--navy); border-color: var(--navy); color: #fff; }
-.showing-comment { width: 100%; box-sizing: border-box; font-size: 14px; padding: 8px; border-radius: 8px; border: 1px solid #c9d3e0; }
-.showing-send { width: 100%; margin-top: 10px; }
-.showing-close { width: 100%; margin-top: 6px; }
+.showing-comment { width: 100%; box-sizing: border-box; font-family: inherit; font-size: 14px; padding: 6px 8px; border-radius: 8px; border: 1px solid #c9d3e0; resize: vertical; }
+.showing-status { margin: 4px 0 0; font-size: 13px; }
+.showing-status:empty { display: none; }
+.showing-actions { display: flex; gap: 8px; margin-top: 8px; }
+.showing-actions button { flex: 1; margin: 0; }
+.showing-x { position: absolute; top: 6px; right: 6px; z-index: 2; width: 40px; height: 40px; border-radius: 50%; border: none; background: rgba(26,43,74,0.85); color: #fff; font-size: 28px; line-height: 40px; padding: 0; cursor: pointer; box-shadow: 0 1px 4px rgba(0,0,0,0.3); }
+.showing-title { padding-right: 34px; }
 /* Above the sign-in screen (z 1000): the feedback needs no sign-in, the link itself names the showing. Reserve still signs them in. */
 #showing-overlay { z-index: 1100; }
