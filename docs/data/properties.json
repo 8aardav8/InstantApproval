@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:47:56.386164+00:00",
+  "generatedAt": "2026-12-31T00:48:47.693089+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-il-62033",
@@ -25547,12 +25547,12 @@
     {
       "id": "6109-lillian-ave-saint-louis-mo-63136",
       "address": "6109 Lillian Ave, Saint Louis, MO 63136",
-      "onMarketDate": "",
+      "onMarketDate": "12/30/2026",
       "lastUpdate": "11/24/2026",
       "area": "MO - St. Louis",
       "down": "$2,500",
       "monthly": "$895",
-      "picsLink": "https://drive.google.com/drive/folders/1Btc6qWdtcd7NIWPzFE9x08a481LteZ0i?usp=sharing",
+      "picsLink": "https://photos.google.com/share/AF1QipO6p2-Oh0vSWO0kdWbbD9m6x3DWcQ12lBjZP2jgXrhtX4QVDe10qxBBT6vwA3Tzxg?key=dFk2eWh6ZEJBN3lxekR5WjBqb0M1eUhRazBiLUVB",
       "beds": "2",
       "baths": "1",
       "sqft": "",
@@ -35268,9 +35268,9 @@
       "down": "$6,000",
       "monthly": "$1,975",
       "picsLink": "https://drive.google.com/drive/folders/11QpjqB3EfabCUwAuFMnUv1KlYl28LeiI",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "4",
+      "baths": "2",
+      "sqft": "1612",
       "status": "Available",
       "livability": 0,
       "priceReducedOn": "2026-12-30",
