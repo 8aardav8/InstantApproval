@@ -296,7 +296,7 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
    regardless of how much real landscape width is available. */
 @media (orientation: landscape) and (min-width: 640px) {
   .card-grid { grid-template-columns: repeat(3, 1fr); }
-  main, .profile-bar, .topbar { max-width: 900px; }
+  main, .profile-bar, .topbar { max-width: 900px; } /* .install-banner: same, set after its own rule */
 }
 .card {
   position: relative; /* anchors .card-heart's absolute positioning, added 2026-08-29 */
@@ -511,7 +511,11 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 .install-banner {
   display: flex; align-items: center; gap: 10px; padding: 10px 14px;
   background: var(--navy); color: #fff;
+  /* Same width as the top bar and the page, not edge to edge (Aaron 2026-12-30: "it stretches way out to the left and
+     right ... make it just fit the rest of the page content width"). The landscape rule below widens all of them together. */
+  max-width: 640px; margin: 0 auto;
 }
+@media (orientation: landscape) and (min-width: 640px) { .install-banner { max-width: 900px; } } /* in step with main/.topbar */
 .install-banner-icon { font-size: 20px; flex: 0 0 auto; }
 .install-banner-text { flex: 1; font-size: 13px; font-weight: 600; line-height: 1.3; }
 .install-banner-btn { padding: 8px 16px; font-size: 13px; border-radius: 8px; flex: 0 0 auto; }
