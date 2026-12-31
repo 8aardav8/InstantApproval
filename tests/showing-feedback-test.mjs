@@ -119,6 +119,11 @@ eq('…or with a wrong state (the 12/30 preview hid the Reserve button)', ctx.sh
 eq('…two homes on one street: the ZIP decides', ctx.showingListing('9 Elm Ave, Belleville, MO 62220')?.id, 'c');
 eq('…two homes on one street and no ZIP match: no guess', ctx.showingListing('9 Elm Ave, Somewhere'), null);
 eq('the questions are bold, to skim', /\.showing-ask \{[^}]*font-weight: 700/.test(CSS), true);
+// Refresh (Aaron 2026-12-30: "Show me the old version ... Pulling Down to Refresh doesn't work").
+const SW = readFileSync(new URL('../docs/sw.js', import.meta.url), 'utf8');
+eq('the offline helper asks for fresh site files every time', /fetch\(event\.request, \{ cache: "no-cache" \}\)/.test(SW), true);
+eq('the Pull to refresh banner shows above the card', z('.pull-refresh-indicator') > z('#showing-overlay'), true);
+eq('pull-to-refresh works on the card, and keeps its link', APP.includes('closest("#showing-overlay")') && /!\/\^#showing\\\/\/\.test\(location\.hash\)/.test(APP), true);
 eq('the page uses no helper that only exists inside the property page', /function openShowingFeedback[\s\S]*?\nfunction closeShowingFeedback/.exec(APP)[0].includes('ICON_KEY'), false);
 console.log(`\n${fail ? `${fail} failed` : 'all passed'}`);
 process.exit(fail ? 1 : 0);

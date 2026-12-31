@@ -2228,7 +2228,11 @@ function initPullToRefresh() {
       // Never from inside a pop-up (2026-11-13, Aaron: scrolling up in the
       // Reserve pop-up refreshed the page and dropped him on the list).
       // Covers every lightbox, since they all use .id-lightbox-overlay.
-      if (e.target && e.target.closest && e.target.closest(".id-lightbox-overlay")) return;
+      // Except the after-showing card (2026-12-30): it fills the screen, so there is nowhere else to pull; only when the
+      // card itself is at its top, and the reload keeps the #showing link so the card comes back.
+      const inShowing = e.target && e.target.closest && e.target.closest("#showing-overlay");
+      if (inShowing) { const card = inShowing.querySelector(".showing-content"); if (card && card.scrollTop > 0) return; }
+      else if (e.target && e.target.closest && e.target.closest(".id-lightbox-overlay")) return;
       startY = e.touches[0].clientY;
       pulling = true;
       indicator.classList.add("dragging");
@@ -2268,7 +2272,8 @@ function initPullToRefresh() {
       // standing preference -- a fresh visit/tab should still land on
       // Homes normally. Added 2026-09-11 per Aaron's direct request.
       const active = getActiveTabName();
-      if (active) sessionStorage.setItem(PULL_REFRESH_RESTORE_TAB_KEY, active);
+      // Not on the after-showing card: restoring the tab would clear its #showing link, and the card would not come back.
+      if (active && !/^#showing\//.test(location.hash)) sessionStorage.setItem(PULL_REFRESH_RESTORE_TAB_KEY, active);
       location.reload();
       return; // leave the indicator showing through the reload
     }
