@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:51:54.006989+00:00",
+  "generatedAt": "2026-12-31T00:52:59.001139+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -8514,8 +8514,8 @@
     {
       "id": "304-gilbert-st-rossville-il-60963",
       "address": "304 Gilbert St. Rossville IL 60963",
-      "onMarketDate": "3/19/1900",
-      "lastUpdate": "11/30/2026",
+      "onMarketDate": "12/30/2026",
+      "lastUpdate": "12/30/2026",
       "area": "IL - Rural",
       "down": "$3,000",
       "monthly": "$1,000",
@@ -30198,9 +30198,9 @@
       "down": "$1,500",
       "monthly": "$860",
       "picsLink": "https://drive.google.com/drive/folders/1rOa3v4rtQ94wnH1KsVjWM9qs49uoow04?usp=drive_link",
-      "beds": "",
-      "baths": "",
-      "sqft": "",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "780",
       "status": "Available",
       "livability": 0,
       "lat": 39.8605441,
