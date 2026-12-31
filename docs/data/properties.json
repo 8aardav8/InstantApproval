@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T00:44:19.809388+00:00",
+  "generatedAt": "2026-12-31T00:45:00.947049+00:00",
   "listings": [
     {
       "id": "200-e-garrison-street-dorchester-in-62033",
@@ -1032,7 +1032,7 @@
       "id": "1127-26th-st-newport-news-va-23607",
       "address": "1127 26th St, Newport News, VA 23607",
       "onMarketDate": "12/19/2026",
-      "lastUpdate": "12/19/2026",
+      "lastUpdate": "12/29/2026",
       "area": "Virginia",
       "down": "$4,500",
       "monthly": "$1,345",
@@ -14089,7 +14089,7 @@
       "beds": "2",
       "baths": "1",
       "sqft": "896",
-      "status": "Sold",
+      "status": "Available",
       "livability": 0,
       "lat": 40.4931829,
       "lng": -90.0464768
