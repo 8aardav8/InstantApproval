@@ -462,13 +462,21 @@ const balReq = (paid, due = '2099-01-01') => [{ uid: 'DEP', request_type: 'DEPOS
   eq('health: Aaron sent it -> tab says Sent', depRow(w)[2], 'Sent'); }
 { const w = world(); w.tabs['Square Deposits'].push(['t', 'INVX', 'Sent', 'production', PHONE, 'Pat', 'p@e.com', A, 'ROW-A', 'IL', '$3,000', '$1,500', '', '', '', '', '']);
   w.sqState.INVX = { status: 'CANCELED', payment_requests: balReq(0) };
-  eq('health: canceled in Square but open in the tab -> reported', (await health(w, PROD, { daily: false })).problems.some((x) => x.includes('canceled')), true); }
+  // TASK-001094 (2026-12-30): nothing paid -> the check sets the tab to Canceled itself and says so.
+  const r = await health(w, PROD, { daily: false }); const row = w.tabs['Square Deposits'].find((x) => x[1] === 'INVX');
+  eq('health: canceled in Square, nothing paid -> tab set to Canceled, reported as fixed', [row[2], r.fixed.some((x) => x.includes('now says Canceled')), r.problems.length], ['Canceled', true, 0]);
+  eq('health: a Canceled row is not checked again', (await health(w, PROD, { daily: false })).fixed.length, 0); }
+{ const w = world(); w.tabs['Square Deposits'].push(['t', 'INVY', 'Sent', 'production', PHONE, 'Pat', 'p@e.com', A, 'ROW-A', 'IL', '$3,000', '$1,500', '', '$500', '', '', '']);
+  w.sqState.INVY = { status: 'CANCELED', payment_requests: balReq(0) };
+  const r = await health(w, PROD, { daily: false }); const row = w.tabs['Square Deposits'].find((x) => x[1] === 'INVY');
+  eq('health: canceled but the tab shows money paid -> left for Aaron', [row[2], r.problems.some((x) => x.includes('canceled'))], ['Sent', true]); }
 { // Aaron deletes the drafts he doesn't use: not a problem. All of them gone is.
   const w = world(); await call(w, '/reserve-request', { listingId: LID, inspected: true }, { env: PROD });
   w.sqState.INV1 = { status: 'UNPAID', payment_requests: balReq(0) }; w.gone.INV3 = 1;
   eq('health: unused Full draft deleted -> quiet', (await health(w, PROD, { daily: false })).problems, []);
   w.gone.INV1 = 1; w.gone.INV2 = 1;
-  eq('health: all three deleted but the tab is open -> reported', (await health(w, PROD, { daily: false })).problems.some((x) => x.includes('all its invoices are not found')), true); }
+  const rd = await health(w, PROD, { daily: false });
+  eq('health: all three deleted, nothing paid -> tab set to Canceled', [depRow(w)[2], rd.fixed.some((x) => x.includes('all its invoices were deleted'))], ['Canceled', true]); }
 { // A card declined on an open reservation (Aaron 2026-12-30): reported once, in plain words.
   const kv = new Map(); const KV = { get: async (k) => kv.get(k) ?? null, put: async (k, v) => { kv.set(k, v); } };
   const w = world(); await call(w, '/reserve-request', { listingId: LID, inspected: true }, { env: PROD });

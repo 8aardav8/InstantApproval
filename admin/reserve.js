@@ -1006,7 +1006,15 @@ export function createReserve(deps) {
         }
         if (readFailed) continue;
         const alive = Object.values(invs);
-        if (!alive.length) { problems.push(`${who}: ${ids.all.length > 1 ? "all its invoices are" : "invoice"} not found in Square (deleted?), but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
+        // TASK-001094 (Aaron 2026-12-30: "Can we have it set automatically if square sees it as paid?"; Earline Betts' row still
+        // said Sent after the invoice was canceled): with nothing paid, a row whose invoices are all canceled, refunded or deleted
+        // is set to "Canceled" here. If any money was paid, it stays a problem for Aaron (a refund is his call).
+        const markCanceled = async (why) => {
+          if (parseMoneyCents(rec[c("iah.dep.amountPaid")]) > 0 || !/^(Draft|Sent)$/.test(st)) return false;
+          try { await putCell(token, layout.tab(D), i + 1, c("iah.dep.status"), "Canceled"); fixed.push(`${who}: ${why} in Square, so the Square Deposits tab now says Canceled.`); return true; }
+          catch (e) { problems.push(`${who}: ${why} in Square; setting the tab to Canceled FAILED: ${String(e).slice(0, 120)}`); return true; }
+        };
+        if (!alive.length) { if (await markCanceled(ids.all.length > 1 ? "all its invoices were deleted" : "the invoice was deleted")) continue; problems.push(`${who}: ${ids.all.length > 1 ? "all its invoices are" : "invoice"} not found in Square (deleted?), but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
         for (const inv of alive) if (inv.order_id) openOrders.set(inv.order_id, who);
         const downCents = parseMoneyCents(rec[c("iah.dep.down")]) || 0;
         const paidCents = alive.reduce((s, inv) => s + paidOn(inv), 0);
@@ -1021,7 +1029,7 @@ export function createReserve(deps) {
           continue;
         }
         const live = alive.filter((inv) => inv.status !== "CANCELED" && inv.status !== "REFUNDED");
-        if (!live.length) { problems.push(`${who}: ${alive[0].status.toLowerCase()} in Square, but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
+        if (!live.length) { if (paidCents === 0 && await markCanceled(`${alive.length > 1 ? "every invoice is" : "the invoice is"} ${alive[0].status.toLowerCase()}`)) continue; problems.push(`${who}: ${alive[0].status.toLowerCase()} in Square, but the Square Deposits tab still says "${st}". Update the tab.`); continue; }
         if (live.every((inv) => inv.status === "DRAFT")) {
           counts.draft++;
           const hours = (now - Date.parse(rec[c("iah.dep.requestedAt")] || "")) / 36e5;
