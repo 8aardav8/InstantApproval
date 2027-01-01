@@ -23,3 +23,11 @@ id = "13fb166935504b7abf7bfc860bb03fae"
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+# HQ app Inbox copy of each site alert (2027-01-01): finance-core's InboxPost entrypoint; the source name decides the
+# allowed chat (Filler Updates only).
+[[services]]
+binding = "INBOX"
+service = "finance-core"
+entrypoint = "InboxPost"
+props = { source = "instant-approval-site" }

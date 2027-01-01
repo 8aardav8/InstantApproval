@@ -31,6 +31,14 @@ boom = false; tries = [];
 check('6 no group id set: straight to his own chat', (await sendAlert({ TELEGRAM_BOT_TOKEN: 't' }, 'hi', 'OWN')) === true && tries.length === 1 && tries[0].chat_id === 'OWN');
 check('7 no bot token: false, logged, nothing sent', (await sendAlert({}, 'hi', 'OWN')) === false && tries.length === 1);
 
+// HQ app Inbox copy (Aaron 2027-01-01: "everything that was in telegram should be in the app"); Telegram stays the backup.
+for (const mode of ['ok', 'throw', 'refuse']) {
+  tries = []; refuse = {}; boom = false; const calls = [];
+  const INBOX = { post: async (a) => { calls.push(a); if (mode === 'throw') throw new Error('down'); return mode === 'refuse' ? { ok: false, error: 'no' } : { ok: true }; } };
+  const ok = await sendAlert({ ...env, INBOX }, 'Reserve click', 'OWN');
+  check(`10 inbox ${mode}: Telegram still sent, one copy to filler without the Worker line`, ok === true && tries.length === 1 && calls.length === 1 && calls[0].chat === 'filler' && calls[0].text === 'Reserve click');
+}
+
 // Guard: no other file talks to Telegram directly, so a new alert can't skip the checks or the FILLING group.
 const dir = new URL('../admin/', import.meta.url);
 const direct = readdirSync(dir).filter((f) => f.endsWith('.js') && f !== 'telegram.js' && readFileSync(new URL(f, dir), 'utf8').includes('api.telegram.org'));

@@ -11,6 +11,7 @@
 // The first line names the sender, as the other Filling workers do (Aaron 2026-10-12: "I want to know if it's a
 // watcher, worker, Nathan, etc who sends me messages.").
 export async function sendAlert(env, alertText, ownChatId) {
+  await toInbox(env, alertText);
   const text = `Worker\n${alertText}`;
   if (!env.TELEGRAM_BOT_TOKEN) { console.error("telegram: no bot token; not sent:", String(text).slice(0, 200)); return false; }
   const send = async (chat_id, body) => {
@@ -26,4 +27,15 @@ export async function sendAlert(env, alertText, ownChatId) {
   if (ownChatId && await send(ownChatId, `(Couldn't post this in the FILLING group.)\n${text}`)) return true;
   console.error("telegram: NOT SENT anywhere:", String(text).slice(0, 300));
   return false;
+}
+
+// HQ app Inbox copy (Aaron 2027-01-01: "everything that was in telegram should be in the app"). INBOX is a service
+// binding to finance-core's InboxPost entrypoint; props.source (instant-approval-site) allows only the Filler Updates
+// chat. Telegram stays the backup: this never throws and never holds up the alert.
+export async function toInbox(env, text) {
+  try {
+    if (!env.INBOX) return;
+    const r = await env.INBOX.post({ chat: "filler", text: String(text) });
+    if (!r?.ok) console.error("inbox copy refused:", r?.error);
+  } catch (e) { console.error("inbox copy failed:", String(e).slice(0, 200)); }
 }
