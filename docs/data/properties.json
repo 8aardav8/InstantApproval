@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T00:36:04.992327+00:00",
+  "generatedAt": "2027-01-01T00:38:23.979466+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -33604,7 +33604,7 @@
       "baths": "",
       "sqft": "",
       "status": "Available",
-      "livability": 0,
+      "livability": 3,
       "priceReducedOn": "2026-12-29",
       "lat": 38.7539379,
       "lng": -90.2690241
