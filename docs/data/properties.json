@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T21:07:15.322374+00:00",
+  "generatedAt": "2027-01-01T21:08:50.899388+00:00",
   "listings": [
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
@@ -18300,7 +18300,7 @@
       "id": "3520-paris-ave-saint-louis-mo-63115",
       "address": "3520 Paris Ave, Saint Louis, MO 63115",
       "onMarketDate": "8/19/2026",
-      "lastUpdate": "10/16/2026",
+      "lastUpdate": "1/1/2027",
       "area": "MO - St. Louis",
       "down": "$1,000",
       "monthly": "$650",
@@ -18308,7 +18308,7 @@
       "beds": "3",
       "baths": "1",
       "sqft": "1700",
-      "status": "Available",
+      "status": "Sold",
       "livability": 2,
       "lat": 38.668541,
       "lng": -90.23829669999999
