@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T05:28:08.775456+00:00",
+  "generatedAt": "2027-01-02T06:05:55.457252+00:00",
   "listings": [
     {
       "id": "70-reasor-dr-saint-louis-mo-63135",
@@ -8012,7 +8012,6 @@
       "sqft": "",
       "status": "Available",
       "livability": 3,
-      "priceReducedOn": "2026-12-19",
       "lat": 38.7026157,
       "lng": -90.2492243
     },
@@ -24246,7 +24245,6 @@
       "sqft": "",
       "status": "Sold",
       "livability": 3,
-      "priceReducedOn": "2026-12-19",
       "lat": 38.7208018,
       "lng": -90.2757568
     },
@@ -25292,16 +25290,17 @@
       "id": "2125-68th-st-saint-louis-mo-63121",
       "address": "2125 68th St, Saint Louis, MO 63121",
       "onMarketDate": "10/1/2026",
-      "lastUpdate": "12/25/2026",
+      "lastUpdate": "1/1/2027",
       "area": "MO - St. Louis",
-      "down": "$1,900",
-      "monthly": "$775",
+      "down": "$1,700",
+      "monthly": "$765",
       "picsLink": "https://share.icloud.com/photos/0a4nmaDyBTNFiPFmprj4Z5rQA",
       "beds": "2",
       "baths": "1",
       "sqft": "1000",
       "status": "Available",
       "livability": 2,
+      "priceReducedOn": "2027-01-02",
       "lat": 38.6886335,
       "lng": -90.29179309999999
     },
