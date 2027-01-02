@@ -6335,7 +6335,7 @@ function renderBuyerDetail(buyer) {
         ${suggested.length ? `<div class="buyer-snippet-chips">${suggested.map((s) => `<button type="button" class="btn-outline buyer-snippet-chip" data-snippet="${escapeAttr(s.id)}">⭐ ${escapeHtml(s.label)}</button>`).join("")}</div>` : ""}
         <button type="button" class="btn-outline buyer-snippet-edit">✏️ Edit snippets</button>
         <select id="buyer-snippet-select"><option value="">More snippets…</option>${MESSAGE_SNIPPETS.map((s) => `<option value="${escapeAttr(s.id)}" data-snippet="${escapeAttr(s.id)}">${escapeHtml(s.label)}</option>`).join("")}</select>
-        <textarea id="buyer-compose-text" rows="3" placeholder="Type a message…"></textarea>
+        <textarea id="buyer-compose-text" rows="3" placeholder="Type a message…">${escapeHtml(readComposeDraft(buyer.phone))}</textarea>
         ${buyer.dnc ? `<p class="buyer-send-blocked">Marked Do Not Contact: sending is off for this buyer.</p>` : `<button id="buyer-send-btn" data-phone="${escapeAttr(buyer.phone)}" class="btn-primary">Send</button>`}
         <div id="buyer-send-status"></div>
       </div>
@@ -6369,11 +6369,14 @@ function renderBuyerDetail(buyer) {
     relabel();
     section.addEventListener("toggle", () => { if (section.open) { loadSnippetTexts(true); relabel(); if (!loaded) { loaded = true; loadBuyerMessages(buyer.phone); } } });
     const textEl = container.querySelector("#buyer-compose-text");
+    // Kept on this device until the send is confirmed, so a redraw of this page can't lose it (L355).
+    textEl.addEventListener("input", () => saveComposeDraft(buyer.phone, textEl.value));
     const insert = async (id) => {
       const s = MESSAGE_SNIPPETS.find((x) => x.id === id);
       if (!s) return;
       const saved = (await loadSnippetTexts())[id];
       textEl.value = fillSnippet((saved && saved.text) || s.text, snippetFirstName, snippetCtx);
+      saveComposeDraft(buyer.phone, textEl.value);
       textEl.focus();
     };
     container.querySelector(".buyer-snippet-edit").addEventListener("click", () => {
@@ -7576,6 +7579,20 @@ function fillSnippet(text, firstName, c) {
     .replace(/\{\{?date\}\}?/g, nice(viewing && viewing.date) || "the scheduled day");
 }
 
+// A typed message to a buyer is kept on this device (per phone) from the first keystroke until
+// the server confirms the send (lesson L355): the buyer page redraws often (a Quo name refresh, a
+// stage or DNC change), and a redraw must never lose words Aaron typed.
+const COMPOSE_DRAFT_PREFIX = "iah_compose_draft:";
+function readComposeDraft(phone) {
+  try { return localStorage.getItem(COMPOSE_DRAFT_PREFIX + phone) || ""; } catch (e) { return ""; }
+}
+function saveComposeDraft(phone, text) {
+  try {
+    if (String(text || "").trim()) localStorage.setItem(COMPOSE_DRAFT_PREFIX + phone, text);
+    else localStorage.removeItem(COMPOSE_DRAFT_PREFIX + phone);
+  } catch (e) { /* storage off: the box still holds it */ }
+}
+
 async function sendBuyerMessage(phone) {
   const token = getStoredAdminToken();
   const textEl = document.getElementById("buyer-compose-text");
@@ -7587,6 +7604,9 @@ async function sendBuyerMessage(phone) {
   const label = (buyer && (buyer.quoName || buyer.phone)) || phone;
   if (!confirm(`Send this text to ${label} (${phone})?\n\n"${content}"`)) return;
 
+  saveComposeDraft(phone, textEl.value); // kept until the send is confirmed (L355)
+  // The page may redraw while this is sending: write the result to whatever status line is showing now.
+  const say = (t) => { const el = document.getElementById("buyer-send-status"); if (el) el.textContent = t; else statusEl.textContent = t; };
   statusEl.textContent = "Sending…";
   try {
     const res = await fetch(`${BUYERS_API_URL}/send-message`, {
@@ -7595,12 +7615,17 @@ async function sendBuyerMessage(phone) {
       body: JSON.stringify({ to: phone, content }),
     });
     const data = await res.json();
-    if (!res.ok || !data.ok) { statusEl.textContent = `Failed: ${(data && (data.error || JSON.stringify(data.detail))) || "unknown error"}`; return; }
-    statusEl.textContent = "Sent.";
-    textEl.value = "";
+    if (!res.ok || !data.ok) { say(`Failed: ${(data && (data.error || JSON.stringify(data.detail))) || "unknown error"}. Your message is kept.`); return; }
+    saveComposeDraft(phone, ""); // confirmed: only now is the kept copy dropped
+    const box = document.getElementById("buyer-compose-text");
+    if (box && CURRENT_BUYER_DETAIL_PHONE === phone) {
+      if (box.value.trim() === content) box.value = "";
+      else saveComposeDraft(phone, box.value); // typed more while it was sending: keep that
+    }
+    say("Sent.");
     loadBuyerMessages(phone); // refresh the feed so the new message shows immediately
   } catch (err) {
-    statusEl.textContent = `Failed: ${err}`;
+    say(`Failed: ${err}. Your message is kept.`);
   }
 }
 
