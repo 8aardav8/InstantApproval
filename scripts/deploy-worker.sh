@@ -45,6 +45,7 @@ node tests/page-width-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the top bar 
 node tests/search-clear-test.mjs >/dev/null 2>&1 || { echo "REFUSING: a search box lost its clear (X) button. Run: node tests/search-clear-test.mjs" >&2; exit 1; }
 node tests/carousel-swipe-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the carousel swipe rules broke (pull-to-refresh, tap flash or blur). Run: node tests/carousel-swipe-test.mjs" >&2; exit 1; }
 node tests/signin-renew-test.mjs >/dev/null 2>&1 || { echo "REFUSING: a sign-in renewal could redraw what Aaron is typing (L351). Run: node tests/signin-renew-test.mjs" >&2; exit 1; }
+node tests/reduced-banner-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the price-drop banner wording changed. Run: node tests/reduced-banner-test.mjs" >&2; exit 1; }
 node tests/activity-stamp-test.mjs >/dev/null 2>&1 || { echo "REFUSING: activity-stamp test failed. Run: node tests/activity-stamp-test.mjs" >&2; exit 1; }
 node tests/id-filename-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID filename test failed. Run: node tests/id-filename-test.mjs" >&2; exit 1; }
 node tests/snippet-names-test.mjs >/dev/null 2>&1 || { echo "REFUSING: snippet-name test failed. Run: node tests/snippet-names-test.mjs" >&2; exit 1; }

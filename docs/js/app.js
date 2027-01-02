@@ -678,7 +678,7 @@ function buildListingCard(listing) {
 
 // Card extras (2026-11-21), on every card in every list: the Featured border
 // and pill (Aaron: "Put the border and pill on the property in the full list
-// as well"), Aaron's own Card Banner, then "Price reduced [date]" for 14 days
+// as well"), Aaron's own Card Banner, then "Reduced! - [m/d/yyyy]" for 14 days
 // after a drop ("Both, yours first"; ribbons along the photo's bottom).
 const PRICE_REDUCED_DAYS = 14;
 function priceReducedLabel(listing) {
@@ -687,7 +687,8 @@ function priceReducedLabel(listing) {
   const [y, m, d] = on.split("-").map(Number);
   const ageDays = (Date.now() - new Date(y, m - 1, d).getTime()) / 864e5;
   if (ageDays < 0 || ageDays >= PRICE_REDUCED_DAYS) return "";
-  return `Price reduced ${m}/${d}`;
+  // Aaron 2027-01-02: 'The price reduced banner should just say "Reduced! - {date}". Include the year.' (was "Price reduced 1/2").
+  return `Reduced! - ${m}/${d}/${y}`;
 }
 // The same banners on the property page, along the bottom of the photo (Aaron 2026-12-01).
 function detailRibbonsHtml(listing) {
