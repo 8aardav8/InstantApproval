@@ -3648,9 +3648,16 @@ function startAdminTokenRefreshTimer() {
 }
 
 function handleAdminCredentialResponse(response) {
+  // A renewal (still signed in; the 45-minute silent prompt) only saves the new
+  // token. Redrawing the open home page, buyer page or grids here wiped whatever
+  // Aaron was typing (lesson L351, from HQ: "It deletes my response and hides my
+  // keyboard mid-typing"; checked here 2027-01-02). The admin view is already
+  // showing, and the next request picks up the new token.
+  const renewal = !!getStoredAdminToken();
   localStorage.setItem(ADMIN_TOKEN_STORAGE_KEY, response.credential);
   updateAdminButtonState();
   document.getElementById("admin-login-popover").classList.add("hidden");
+  if (renewal) return;
   // Appointment/favorite badges, added 2026-08-29 -- fetch the bulk view
   // now that a real admin token exists, then re-render both grids so the
   // badges appear immediately rather than waiting for the next reload.
