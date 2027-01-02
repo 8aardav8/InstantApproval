@@ -39,7 +39,7 @@ const noLink = JSON.stringify({ ...panel, link: '' });
 eq('panel: no URL, data: or image field apart from the one link', /https?:|data:|dropbox|\.jpe?g|\.png|\.heic|idLink/i.test(noLink), false);
 eq('panel: the ID expiry date never shows', JSON.stringify(panel).includes(idExp), false);
 eq('link opens the buyer page', panel.link, `https://instantapprovalhomes.com/#buyer/${encodeURIComponent(P)}`);
-eq('two controls: outcome select and reschedule datetime', panel.actions.map((a) => [a.id, a.kind]), [['outcome', 'select'], ['reschedule', 'datetime']]);
+eq('two controls: outcome select and reschedule date picker', panel.actions.map((a) => [a.id, a.kind, a.value]), [['outcome', 'select', 'none'], ['reschedule', 'date', later]]);
 // System Security condition 4: the control says before the tap whether the buyer gets a text.
 const auto = buildPanel(found, { lockbox: '', today, modes: { showing_completed: 'Auto', appointment_canceled: 'Auto', appointment_booked: 'Auto' } });
 eq('Auto: both controls say they will text the buyer', auto.actions.map((a) => (a.confirm.match(/This will text the buyer/g) || []).length), [2, 1]);

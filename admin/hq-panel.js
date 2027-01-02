@@ -98,7 +98,7 @@ export function buildPanel(a, { lockbox, today, modes = {} }) {
       confirm: `Shown: ${textEffect("showing_completed", modes.showing_completed)} Canceled: ${textEffect("appointment_canceled", modes.appointment_canceled)}`,
     },
     {
-      id: "reschedule", kind: "datetime", label: "Reschedule (date only)", value: `${a.date}T12:00`,
+      id: "reschedule", kind: "date", label: "Reschedule", value: a.date, // HQ's date picker (YYYY-MM-DD), 2027-01-02
       options: [],
       confirm: `Moves this showing to the new date. ${textEffect("appointment_booked", modes.appointment_booked)}`,
     },
