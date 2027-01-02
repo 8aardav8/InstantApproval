@@ -3236,6 +3236,18 @@ document.getElementById("filter-clear").addEventListener("click", () => {
 });
 document.getElementById("copy-link-btn").addEventListener("click", copyResultsLink);
 document.getElementById("search-box").addEventListener("input", refreshCardGridAndMap);
+// The X in every search box (homes, Buyers, Appointments; Aaron 2027-01-02):
+// empties it and sends the same "input" event typing does, so every listener
+// (results, map, saved search, sync) updates as if the text had been deleted.
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".search-clear");
+  if (!btn) return;
+  const box = btn.parentElement.querySelector('input[type="search"]');
+  if (!box) return;
+  box.value = "";
+  box.dispatchEvent(new Event("input", { bubbles: true }));
+  box.focus();
+});
 document.getElementById("show-map-btn").addEventListener("click", toggleMapAccordion);
 
 // ---------- admin sign-in (Aaron only) ----------
