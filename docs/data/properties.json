@@ -1,6 +1,23 @@
 {
-  "generatedAt": "2027-01-01T21:09:29.007185+00:00",
+  "generatedAt": "2027-01-02T04:42:34.304064+00:00",
   "listings": [
+    {
+      "id": "70-reasor-dr-saint-louis-mo-63135",
+      "address": "70 Reasor Dr, Saint Louis, MO 63135",
+      "onMarketDate": "1/1/2027",
+      "lastUpdate": "1/1/2027",
+      "area": "MO - St. Louis",
+      "down": "$5,000",
+      "monthly": "$1,100",
+      "picsLink": "https://drive.google.com/drive/folders/1SkQrLLYZRgOFRJXJxzfoJkIM5SutYWxh",
+      "beds": "2",
+      "baths": "1",
+      "sqft": "944",
+      "status": "Available",
+      "livability": 0,
+      "lat": 38.7616075,
+      "lng": -90.31525959999999
+    },
     {
       "id": "3217-kemp-dr-saint-louis-mo-63121",
       "address": "3217 Kemp Dr, Saint Louis, MO 63121",
