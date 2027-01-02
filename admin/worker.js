@@ -3,6 +3,7 @@ import { sendAlert } from "./telegram.js";
 import { createShowingLink, handleShowingFeedback, DEFAULT_TEMPLATE as SHOWING_TEXT_DEFAULT, streetOf } from "./showing-feedback.js";
 import { fetch } from "./sheets-fetch.js"; // Sheets reads wait out a 429 (L187)
 import { followupTarget } from "./followups.js";
+import { REF_RE, findAppt, buildPanel, planAct, stageAfterShown, actNote } from "./hq-panel.js";
 import { LC, LL, PC, PL, APPT, TABS, LAST, LOGINS_GID, refreshLayout, colLetter, loginsRowRange, loginsRowsRange, loginsFullWidthRange, loginsCell, cellOf, loginsCellsData, propsRowsRange, propOf, sysRowsRange, sysColRange, sysCell, sysRow, sysCellsData, sysAppendRow, sysSheetId, PRIVATE_SHEET_ID } from "./layout.js";
 // Instant-Approval Home Financing -- Admin API + Login-Gate Lead Capture
 // (Cloudflare Worker)
@@ -1333,6 +1334,27 @@ async function handleAdminSetFeatured(request, env) {
   }
 }
 
+// Address -> lockbox code from PROPERTIES (admin-only: never in the public feed). Best-effort: a failed read returns {}
+// and appointments still load. Shared by the Appointments tab and the HQ Inbox panel (2027-01-02).
+async function readLockboxByAddress(accessToken) {
+  const lockboxByAddress = {};
+  try {
+    const lockboxRange = encodeURIComponent(propsRowsRange(1)); // address + lockbox by tag (TASK-000844)
+    const lockboxRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${lockboxRange}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+    if (lockboxRes.ok) {
+      const lockboxData = await lockboxRes.json();
+      for (const row of (lockboxData.values || []).slice(1)) {
+        const address = propOf(row, "address").trim();
+        const code = propOf(row, "lockbox").trim();
+        if (address && code) lockboxByAddress[address] = code;
+      }
+    }
+  } catch (e) {
+    // Swallowed -- see comment above.
+  }
+  return lockboxByAddress;
+}
+
 // ---------- job 6: admin bulk activity lookup (2026-08-29) ----------
 // Aaron's request, admin-only: a small badge on every card showing how many
 // people have an appointment scheduled AND a separate badge for how many
@@ -1440,21 +1462,7 @@ async function handleAdminActivity(request, env) {
     // information, so it only ever goes out through this same OAuth-gated
     // endpoint the rest of the Appointments tab's admin data already uses,
     // never the public site.
-    const lockboxByAddress = {};
-    try {
-      const lockboxRange = encodeURIComponent(propsRowsRange(1)); // address + lockbox by tag (TASK-000844)
-      const lockboxRes = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${lockboxRange}`, { headers: { Authorization: `Bearer ${accessToken}` } });
-      if (lockboxRes.ok) {
-        const lockboxData = await lockboxRes.json();
-        for (const row of (lockboxData.values || []).slice(1)) {
-          const address = propOf(row, "address").trim();
-          const code = propOf(row, "lockbox").trim();
-          if (address && code) lockboxByAddress[address] = code;
-        }
-      } // best-effort -- a failed read just means no codes show, appointments themselves still load fine
-    } catch (e) {
-      // Swallowed -- see comment above.
-    }
+    const lockboxByAddress = await readLockboxByAddress(accessToken);
 
     return jsonResponse({ appointments, favorites, lockboxByAddress });
   } catch (e) {
@@ -2574,7 +2582,15 @@ async function handleAdminUpdateAppointment(request, env) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return jsonResponse({ error: "date must be YYYY-MM-DD" }, 400);
   if (!Number.isInteger(slot) || slot < 1 || slot > APPOINTMENT_SLOT_COUNT) return jsonResponse({ error: "invalid slot" }, 400);
   if (status && status !== "Canceled" && status !== "Completed") return jsonResponse({ error: "invalid status" }, 400);
+  const out = await applyAppointmentUpdate(env, { phone, slot, address, date, status });
+  const { httpStatus, ...body2 } = out;
+  return jsonResponse(body2, httpStatus || 200);
+}
 
+// The one slot write behind the admin page's Reschedule/Cancel/Outcome and the HQ Inbox panel (HqPanel.act,
+// 2027-01-02): inputs already checked by the caller. Returns { ok, ... } or { error, httpStatus }.
+async function applyAppointmentUpdate(env, { phone, slot, address, date, status }) {
+  const jsonResponse = (body, httpStatus) => (httpStatus && httpStatus !== 200 ? { ...body, httpStatus } : body);
   try {
     const accessToken = await getSheetsAccessToken(env);
     const row = await findLoginsRowByPhone(accessToken, phone);
@@ -6819,6 +6835,63 @@ const { WorkerEntrypoint } = await import("cloudflare:workers").catch(() => ({
 }));
 export class FillingStatus extends WorkerEntrypoint {
   rows() { return readFillingStatus(this.env); }
+}
+
+// HQ Inbox appointment panel (admin/hq-panel.js). Reachable only over a service binding (finance-core's IAH_PANEL);
+// it has no URL. Both methods read the Sheet live and never throw.
+async function hqPanelLoad(env, ref) {
+  if (!REF_RE.test(String(ref || ""))) return { error: "bad ref" };
+  await ensureLayout(env);
+  const accessToken = await getSheetsAccessToken(env);
+  const res = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${SHEET_ID}/values/${encodeURIComponent(loginsRowsRange(1))}`, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!res.ok) throw new Error(`logins read failed: ${res.status}`);
+  const rows = (await res.json()).values || [];
+  const buyers = rows.slice(1).map((r, i) => ({
+    row: i + 2, phone: toE164((cellOf(r, "phone") || "").trim()), name: (cellOf(r, "name") || "").trim(),
+    idLink: (cellOf(r, "idLink") || "").trim(), idExp: (cellOf(r, "idExp") || "").trim(), stage: (cellOf(r, "stage") || "").trim(),
+    cells: APPT.cols.map((c) => r[c] || ""),
+  }));
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Chicago" });
+  const appt = await findAppt(buyers, ref, today);
+  if (!appt) return { error: "that showing is no longer on the Sheet" };
+  const lockbox = (await readLockboxByAddress(accessToken))[appt.address] || "";
+  const tpl = (await readSysRows(accessToken, "templates", "text-templates")).slice(1);
+  const modes = Object.fromEntries(["appointment_booked", "appointment_canceled", "showing_completed"].map((k) => [k, autoSendValue(k, (tpl.find((r) => (r[0] || "").trim() === k) || [])[5])]));
+  return { appt, today, accessToken, panel: buildPanel(appt, { lockbox, today, modes }) };
+}
+export class HqPanel extends WorkerEntrypoint {
+  async panel({ ref } = {}) {
+    try {
+      const got = await hqPanelLoad(this.env, ref);
+      return got.error ? { ok: false, error: got.error } : got.panel;
+    } catch (e) {
+      console.error("HqPanel.panel failed:", e);
+      return { ok: false, error: "couldn't read the Sheet; try again" };
+    }
+  }
+  // System Security condition 3: only Aaron acts, and every action is logged (who, control, choice, time; never the code).
+  async act({ ref, action, value, by } = {}) {
+    if (by !== "Aaron") { console.log(`HqPanel.act ${new Date().toISOString()} refused: by ${JSON.stringify(String(by ?? "").slice(0, 40))}`); return { ok: false, error: "only Aaron can change a showing" }; }
+    try {
+      const got = await hqPanelLoad(this.env, ref);
+      if (got.error) return { ok: false, error: got.error };
+      const { appt, today, accessToken, panel } = got;
+      const plan = planAct(appt, panel, String(action || ""), String(value ?? ""), today);
+      if (plan.error) return { ok: false, error: plan.error };
+      if (plan.same) return { ok: true, note: "No change." };
+      console.log(`HqPanel.act ${new Date().toISOString()} by Aaron: ${action} = ${plan.status || "scheduled"} on ${plan.date}, ${ref} slot ${appt.slot}`);
+      const res = await applyAppointmentUpdate(this.env, { phone: appt.phone, slot: appt.slot, address: appt.address, date: plan.date, status: plan.status });
+      if (!res.ok) return { ok: false, error: res.error || "couldn't save" };
+      if (plan.status === "Completed") {
+        const next = stageAfterShown(appt.stage, STAGE_VALUES);
+        if (next) { try { await writeStage(accessToken, appt.row, next); res.stage = next; } catch (e) { console.error("HqPanel stage write failed:", e); } }
+      }
+      return { ok: true, note: actNote(plan, res) };
+    } catch (e) {
+      console.error("HqPanel.act failed:", e);
+      return { ok: false, error: "couldn't save; try again" };
+    }
+  }
 }
 
 export default {

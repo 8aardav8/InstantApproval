@@ -69,4 +69,5 @@ node tests/followups-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls 
 node tests/followups-sheet-test.mjs >/dev/null 2>&1 || { echo "REFUSING: missed calls must go to the IAH Follow-ups sheet, not the Agent System Database. Run: node tests/followups-sheet-test.mjs" >&2; exit 1; }
 node tests/deploy-guard-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the deploy script no longer refuses copies or edited versions of itself. Run: node tests/deploy-guard-test.mjs" >&2; exit 1; }
 node tests/filling-status-test.mjs >/dev/null 2>&1 || { echo "REFUSING: Filling Status link test failed (status/address only, never lockbox or contacts). Run: node tests/filling-status-test.mjs" >&2; exit 1; }
+node tests/hq-panel-test.mjs >/dev/null 2>&1 || { echo "REFUSING: HQ Inbox appointment panel test failed (only offered choices, texts follow the Templates page). Run: node tests/hq-panel-test.mjs" >&2; exit 1; }
 npx wrangler deploy -c wrangler-admin.toml
