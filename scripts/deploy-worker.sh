@@ -43,6 +43,7 @@ node tests/telegram-alert-test.mjs >/dev/null 2>&1 || { echo "REFUSING: site ale
 node tests/showing-feedback-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the after-showing text or feedback page is broken. Run: node tests/showing-feedback-test.mjs" >&2; exit 1; }
 node tests/page-width-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the top bar or install banner is no longer as wide as the page. Run: node tests/page-width-test.mjs" >&2; exit 1; }
 node tests/search-clear-test.mjs >/dev/null 2>&1 || { echo "REFUSING: a search box lost its clear (X) button. Run: node tests/search-clear-test.mjs" >&2; exit 1; }
+node tests/carousel-swipe-test.mjs >/dev/null 2>&1 || { echo "REFUSING: the carousel swipe rules broke (pull-to-refresh, tap flash or blur). Run: node tests/carousel-swipe-test.mjs" >&2; exit 1; }
 node tests/activity-stamp-test.mjs >/dev/null 2>&1 || { echo "REFUSING: activity-stamp test failed. Run: node tests/activity-stamp-test.mjs" >&2; exit 1; }
 node tests/id-filename-test.mjs >/dev/null 2>&1 || { echo "REFUSING: ID filename test failed. Run: node tests/id-filename-test.mjs" >&2; exit 1; }
 node tests/snippet-names-test.mjs >/dev/null 2>&1 || { echo "REFUSING: snippet-name test failed. Run: node tests/snippet-names-test.mjs" >&2; exit 1; }

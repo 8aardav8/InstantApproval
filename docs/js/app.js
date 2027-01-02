@@ -798,9 +798,8 @@ function updateSliderArrows(section) {
   const looping = Number(row.dataset.loop) > 0;
   const total = looping ? Number(row.dataset.loop) : row.querySelectorAll(".card").length;
   const overflow = row.scrollWidth > row.clientWidth + 2;
-  // Blur the cards cut off at either edge (CSS .slider-partial).
-  const rb = row.getBoundingClientRect();
-  for (const c of row.querySelectorAll(".card")) { const r = c.getBoundingClientRect(); c.classList.toggle("slider-partial", r.right > rb.left + 2 && r.left < rb.right - 2 && (r.left < rb.left - 2 || r.right > rb.right + 2)); }
+  // The blurred edges (CSS .featured-wrap::before/::after) show only when there is more to scroll to (2027-01-02).
+  const wrap = row.parentElement; if (wrap && wrap.classList.contains("has-overflow") !== overflow) wrap.classList.toggle("has-overflow", overflow);
   if (!overflow) { prev.classList.add("hidden"); next.classList.add("hidden"); count.textContent = ""; return; }
   // Count only the cards fully in view, so a half card at either edge isn't counted.
   const rr = row.getBoundingClientRect(), cards = [...row.querySelectorAll(".card")];
@@ -2200,6 +2199,9 @@ function initPullToRefresh() {
   if (!indicator || !text) return;
 
   let startY = null;
+  let startX = null;
+  // null until the finger has clearly moved, then "down" or "side" (2027-01-02).
+  let direction = null;
   let pulling = false;
   let currentPull = 0;
 
@@ -2234,6 +2236,8 @@ function initPullToRefresh() {
       if (inShowing) { const card = inShowing.querySelector(".showing-content"); if (card && card.scrollTop > 0) return; }
       else if (e.target && e.target.closest && e.target.closest(".id-lightbox-overlay")) return;
       startY = e.touches[0].clientY;
+      startX = e.touches[0].clientX;
+      direction = null;
       pulling = true;
       indicator.classList.add("dragging");
     },
@@ -2245,6 +2249,17 @@ function initPullToRefresh() {
     (e) => {
       if (!pulling || startY === null || e.touches.length !== 1) return;
       const deltaY = e.touches[0].clientY - startY;
+      // Sideways swipes belong to the page (the Featured Deals carousel sits at
+      // the top, where this listens). Aaron 2027-01-02: the carousel "doesn't
+      // swipe smoothly": a swipe drifting a few pixels down was taken as a pull
+      // and preventDefault stopped the sideways scroll. Decide once, on the
+      // first clear move: mostly sideways lets the whole gesture go.
+      if (direction === null) {
+        const deltaX = e.touches[0].clientX - startX;
+        if (Math.abs(deltaX) < 8 && Math.abs(deltaY) < 8) return; // too small to tell yet; nothing claimed
+        direction = Math.abs(deltaX) > Math.abs(deltaY) ? "side" : "down";
+        if (direction === "side") { reset(); return; }
+      }
       // Genuinely pulling down from the top -- claim the gesture (prevents
       // any residual native scroll/selection behavior while dragging) and
       // move the indicator. A negative/zero delta (finger moving up, or a

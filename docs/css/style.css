@@ -1538,9 +1538,30 @@ main { padding: 16px; max-width: 640px; margin: 0 auto; }
 /* Half cards at the edges are blurred so the whole cards in the middle stand
    out and the arrows read clearly on top (Aaron 2026-12-14: "make the half
    cards on either side a little bit blurry. so it centers whatever's in the
-   middle"). updateSliderArrows() in app.js marks them .slider-partial. */
-.featured-row > .card { transition: filter 0.2s, opacity 0.2s; }
-.featured-row > .card.slider-partial { filter: blur(2px); opacity: 0.7; }
+   middle").  Since 2027-01-02 a blur gradient over each edge (below). */
+/* A blur gradient over each half card instead of blurring the whole card
+   (Aaron 2027-01-02: "don't use as much blur. Make it subtle", then "have the
+   half cards' blur be a gradient"; was blur(2px) + opacity 0.7 on the card).
+   One soft layer per edge, a half card wide, strongest at the outer edge and
+   fading to clear toward the middle. It stays put while the row scrolls under
+   it, so nothing is re-marked during a swipe. Under the arrows (z 6). */
+.featured-wrap { --half: calc((100% - 32px) / 8); }
+@media (max-width: 599px) { .featured-wrap { --half: calc((100% - 16px) / 4); } }
+.similar-homes .featured-wrap { --half: calc((100% - 16px) / 4); }
+.featured-wrap::before, .featured-wrap::after {
+  content: ""; position: absolute; top: 0; bottom: 6px; width: var(--half); z-index: 5; pointer-events: none;
+  -webkit-backdrop-filter: blur(1.5px); backdrop-filter: blur(1.5px);
+}
+.featured-wrap::before { left: 0; -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
+.featured-wrap::after { right: 0; -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
+/* Only when the row actually overflows (set by updateSliderArrows), so a short row of whole cards has no blurred edges. */
+.featured-wrap:not(.has-overflow)::before, .featured-wrap:not(.has-overflow)::after { display: none; }
+/* A swipe that starts on a card scrolls the row: no gray tap flash, no text
+   selection or long-press menu, no dragging the photo (Aaron 2027-01-02: a
+   touch on the cards "selects them somehow and doesn't easily swipe"). */
+.featured-row > .card { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.featured-row img { -webkit-user-drag: none; }
+.featured-row { overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
 /* Similar Homes cards are wide again (one whole card plus halves), so their
    text goes back to the regular card size. */
 .similar-homes .featured-row .card-body { padding: 10px 12px 14px; }
